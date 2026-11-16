@@ -1,11 +1,13 @@
-# Prestama — 9 Post Aktivasi
+# Prestama Education: 9 Post Aktivasi
+
+Les privat SD & SMP. Tentor datang ke rumah, atau belajar online. Metode menyesuaikan gaya belajar tiap anak.
 
 Urutan upload: 01 → 09 (post 09 akan berada di pojok kiri atas grid).
-File gambar ada di `output/` (1080×1350). Bagian bertanda ⚠️ perlu dicek atau diisi data asli.
+Gambar ada di `output/` (1080×1350). Bagian bertanda ⚠️ perlu dicek atau diisi data asli.
 
 Hashtag dasar (pakai 3–5 per post):
-`#Prestama #BimbelSD #BimbelSMP #LangkahPastiMenujuPrestasi #GayaBelajarAnak #BimbelOnline #TKA2027`
-⚠️ Tambahkan hashtag kota, misalnya `#Bimbel[Kota]`.
+`#PrestamaEducation #LesPrivat #LesPrivatSD #LesPrivatSMP #LangkahPastiMenujuPrestasi #GayaBelajarAnak #TKA2027`
+⚠️ Tambahkan hashtag kota, misalnya `#LesPrivat[Kota]`.
 
 ---
 
@@ -14,7 +16,7 @@ File: `p01-01.png`
 
 Setiap anak bisa berprestasi. Yang membedakan adalah langkah yang ditempuh untuk sampai ke sana.
 
-Di Prestama, kami mendampingi murid SD dan SMP dengan pendekatan yang disesuaikan dengan gaya belajar masing-masing, baik di kelas maupun secara online.
+Prestama Education adalah les privat untuk murid SD dan SMP. Tentor kami datang ke rumah (atau mengajar online), lalu menyusun cara belajar yang mengikuti gaya belajar anak.
 
 Karena langkah yang tepat adalah langkah yang pasti.
 
@@ -31,18 +33,18 @@ Ada juga yang baru benar-benar mengerti setelah mencoba sendiri.
 
 Bukan karena yang satu lebih pintar dari yang lain, melainkan karena cara belajarnya berbeda.
 
-Di Prestama, cara belajar anak adalah titik awal kami. Dari sana, kami menyusun langkah belajar yang paling sesuai untuknya.
+Di Prestama Education, cara belajar anak adalah titik awal kami. Karena belajarnya privat, setiap langkah bisa disesuaikan sepenuhnya untuk si kecil.
 
 ---
 
-## 03 · Mengapa Prestama
+## 03 · Mengapa Prestama Education
 File: `p03-01.png`
 
-Belajar yang menyesuaikan anak, bukan sebaliknya.
+Les privat yang menyesuaikan anak, bukan sebaliknya.
 
-01 — Metode personal. Pendekatan belajar disusun berdasarkan gaya belajar tiap murid.
-02 — Tentor berpengalaman. Terbiasa mendampingi beragam karakter murid.
-03 — Offline & online. Belajar di kelas Prestama atau dari rumah.
+01: Privat & personal. Satu tentor fokus pada satu murid.
+02: Tentor berpengalaman. Terbiasa mendampingi beragam karakter murid.
+03: Datang ke rumah. Anak belajar di tempat paling nyaman baginya. Tersedia juga online.
 
 Ingin tahu lebih lanjut? Tim kami siap berdiskusi dengan Ayah dan Bunda. Tautan WhatsApp ada di bio.
 
@@ -66,9 +68,9 @@ File: `p05-01.png`, `p05-02.png`
 
 Sebelum mengajar, kami mengenal terlebih dulu.
 
-Setiap murid Prestama menjalani empat langkah: mengenali, merancang, mendampingi, dan mengevaluasi. Dengan begitu, setiap sesi belajar punya arah yang jelas dan sesuai dengan kebutuhan anak.
+Setiap murid Prestama Education menjalani empat langkah: mengenali, merancang, mendampingi, dan mengevaluasi. Semua berlangsung di rumah, bersama satu tentor yang sama, sehingga setiap sesi punya arah yang jelas.
 
-⚠️ Pastikan alur ini sesuai dengan proses di Prestama, terutama tahap asesmen awal (01) dan laporan ke orang tua (04).
+⚠️ Pastikan alur ini sesuai proses Prestama, terutama asesmen gaya belajar di awal (01) dan laporan perkembangan ke orang tua (04).
 
 ---
 
@@ -79,10 +81,10 @@ Tantangan pertama untuk si kecil! 🧠
 
 Ibu membeli 2½ kg gula, lalu memakai ¾ kg untuk membuat kue. Berapa sisa gula Ibu?
 
-Tulis jawabanmu di kolom komentar. Pembahasan lengkap akan kami bagikan di Story besok.
+Tulis jawabanmu di kolom komentar. Pembahasan lengkap kami bagikan di Story besok.
 
 Jawaban: B (1¾ kg). Jangan ditulis di caption, cukup di Story.
-Bahan pembahasan untuk Story: 2½ = 10/4, lalu 10/4 − 3/4 = 7/4 = 1¾ kg.
+Pembahasan untuk Story: 2½ = 10/4, lalu 10/4 − 3/4 = 7/4 = 1¾ kg.
 
 ---
 
@@ -91,9 +93,9 @@ File: `p07-01.png`
 
 Ada murid yang aktif dan sulit diam. Ada yang pemalu. Ada yang cepat bosan, dan ada yang butuh waktu lebih untuk memahami.
 
-Tentor Prestama berpengalaman mendampingi beragam karakter murid, sehingga setiap anak mendapat pendampingan yang sesuai dengan dirinya.
+Tentor Prestama Education berpengalaman mendampingi beragam karakter murid. Karena datang langsung ke rumah, tentor bisa mengenal anak di lingkungan yang paling nyaman baginya.
 
-⚠️ Opsional: tambahkan slide berisi foto dan profil singkat tentor asli. Ini sangat menambah kepercayaan.
+⚠️ Opsional: tambahkan slide berisi foto dan profil singkat tentor asli.
 
 ---
 
@@ -112,15 +114,15 @@ Simpan jadwalnya dan bagikan kepada sesama orang tua murid kelas 6 dan kelas 9 �
 
 ---
 
-## 09 · Program Belajar Offline & Online
+## 09 · Tentor Datang ke Rumah, atau Online
 File: `p09-01.png`
 
-Di kelas atau dari rumah, langkahnya tetap pasti.
+Tidak perlu antar-jemput ke tempat les.
 
-Prestama membuka kelas offline dan online untuk murid SD dan SMP, dengan pendekatan yang sama: menyesuaikan gaya belajar setiap anak.
+Tentor Prestama Education datang langsung ke rumah, sehingga anak belajar di tempat yang paling nyaman baginya. Lebih fleksibel lagi, tersedia juga les privat online dengan pendampingan tentor yang sama.
 
 Konsultasi dan pendaftaran:
 📲 WhatsApp 08xx-xxxx-xxxx ⚠️
-📍 [Alamat Prestama] ⚠️
+📍 Area layanan: [kota/kecamatan] ⚠️
 
 Langkah Pasti Menuju Prestasi ✨

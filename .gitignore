@@ -1,2 +1,7 @@
 node_modules/
+char/node_modules/
+char/build/
+char/out/
+char/sheet.html
+char/faces.html
 .DS_Store
