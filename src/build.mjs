@@ -213,8 +213,8 @@ body{background:#ddd;font-family:Inter,sans-serif}
 .wm{display:flex;flex-direction:column;font-family:Montserrat,sans-serif;font-weight:800;line-height:.92;letter-spacing:.01em}
 .wm1{font-size:27px;color:var(--orange)}
 .wm2{font-size:21.8px;color:var(--blue);letter-spacing:.035em}
-.orange .wm1{color:#fff}.orange .wm2{color:var(--blue-d)}
-.blue .wm1{color:#FFB547}.blue .wm2{color:#fff}
+.orange .wm1,.orange .wm2{color:#fff}
+.blue .wm1,.blue .wm2{color:#fff}
 .page{margin-left:auto;font:600 22px/1 'Inter Tight';opacity:.6}
 .footer{position:absolute;left:96px;bottom:66px;font:500 20px/1 'Inter Tight';opacity:.6;z-index:6}
 .eyebrow{font:600 28px/1.2 'Inter Tight';color:var(--orange-d);margin-bottom:22px;position:relative;z-index:3}
