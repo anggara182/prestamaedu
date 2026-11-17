@@ -124,6 +124,94 @@
       "y": 0,
       "page": "bahas-soal",
       "is_interactive": true
+    },
+    "W1-SEN.dc.html": {
+      "h": 1350,
+      "title": "Senin · Motivasi",
+      "w": 1080,
+      "x": 0,
+      "y": 0,
+      "page": "minggu-1"
+    },
+    "W1-SEL-1.dc.html": {
+      "h": 1350,
+      "title": "Selasa · 1/3 Cover",
+      "w": 1080,
+      "x": 1160,
+      "y": 0,
+      "page": "minggu-1"
+    },
+    "W1-SEL-2.dc.html": {
+      "h": 1350,
+      "title": "Selasa · 2/3 Lima tanda",
+      "w": 1080,
+      "x": 2320,
+      "y": 0,
+      "page": "minggu-1"
+    },
+    "W1-SEL-3.dc.html": {
+      "h": 1350,
+      "title": "Selasa · 3/3 Langkah",
+      "w": 1080,
+      "x": 3480,
+      "y": 0,
+      "page": "minggu-1"
+    },
+    "W1-RAB.dc.html": {
+      "h": 1350,
+      "title": "Rabu · Tantangan #2",
+      "w": 1080,
+      "x": 4640,
+      "y": 0,
+      "page": "minggu-1"
+    },
+    "W1-JUM-1.dc.html": {
+      "h": 1350,
+      "title": "Jumat · 1/2 Mitos",
+      "w": 1080,
+      "x": 0,
+      "y": 1770,
+      "page": "minggu-1"
+    },
+    "W1-JUM-2.dc.html": {
+      "h": 1350,
+      "title": "Jumat · 2/2 Fakta",
+      "w": 1080,
+      "x": 1160,
+      "y": 1770,
+      "page": "minggu-1"
+    },
+    "W1-SAB-1.dc.html": {
+      "h": 1350,
+      "title": "Sabtu · 1/3 Cover",
+      "w": 1080,
+      "x": 2320,
+      "y": 1770,
+      "page": "minggu-1"
+    },
+    "W1-SAB-2.dc.html": {
+      "h": 1350,
+      "title": "Sabtu · 2/3 Matematika",
+      "w": 1080,
+      "x": 3480,
+      "y": 1770,
+      "page": "minggu-1"
+    },
+    "W1-SAB-3.dc.html": {
+      "h": 1350,
+      "title": "Sabtu · 3/3 Bahasa Indonesia",
+      "w": 1080,
+      "x": 4640,
+      "y": 1770,
+      "page": "minggu-1"
+    },
+    "W1-MIN.dc.html": {
+      "h": 1350,
+      "title": "Minggu · Soft promo",
+      "w": 1080,
+      "x": 5800,
+      "y": 1770,
+      "page": "minggu-1"
     }
   },
   "createdOnFiles": {
@@ -138,7 +226,10 @@
     "t1",
     "t2",
     "t3",
-    "vo1"
+    "vo1",
+    "w1t1",
+    "w1t2",
+    "w1kam"
   ],
   "notes": {
     "t1": {
@@ -173,6 +264,31 @@
       "fill": "orange",
       "size": "m",
       "text": "Naskah VO Bahas Soal #1 (VO: Siti lewat ai33, 57 detik)\n\nHook: Dua setengah kilo, dikurangi tiga perempat kilo. Banyak yang jawab dua seperempat. Padahal salah!\nSoal: Ibu beli dua setengah kilo gula, terus dipakai tiga perempat kilo buat bikin kue. Sisanya berapa?\nCara 1: Cara pertama, kita lihat gambarnya. Ubah dulu semuanya jadi perempat. Satu kilo itu empat perempat, jadi dua setengah kilo itu sepuluh perempat. Dipakai tiga perempat, berarti tiga kotak kita ambil. Sisanya, tujuh perempat.\nCara 2: Cara kedua. Ambil gelas takar seperempat kilo di dapur. Isi sepuluh gelas, lalu ambil tiga. Tinggal tujuh gelas, alias tujuh perempat kilo.\nJawaban: Tujuh perempat itu sama dengan satu tiga per empat kilo. Jadi jawabannya, B! Triknya: samakan penyebut dulu, baru kurangi.\nCTA: Hayo, kamu tadi bener nggak? Follow biar nggak ketinggalan materi lain!\n\nKarakter hanya di hook dan CTA. Subtitle hanya di bagian pembahasan. Layout aman untuk Reels dan Story."
+    },
+    "w1t1": {
+      "kind": "title1",
+      "maxW": 5720,
+      "text": "Minggu 1 · Senin–Rabu",
+      "x": 0,
+      "y": -280,
+      "page": "minggu-1"
+    },
+    "w1t2": {
+      "kind": "title1",
+      "maxW": 6880,
+      "text": "Minggu 1 · Jumat–Minggu",
+      "x": 0,
+      "y": 1490,
+      "page": "minggu-1"
+    },
+    "w1kam": {
+      "x": 5800,
+      "y": 0,
+      "w": 900,
+      "page": "minggu-1",
+      "fill": "blue",
+      "size": "m",
+      "text": "KAMIS · Bahas Soal #2 (Reels, template final). Produksi video menunggu oke.\n\nHook: Banyak yang jawab A, karena ada di kalimat pertama. Padahal salah!\nSoal: Baca paragrafnya. Dika rajin merawat tanaman cabai. Gagasan utamanya yang mana?\nCara 1 · Lihat polanya: Kalimat satu sampai tiga itu rincian: menyiram, memupuk, memotong daun. Kalimat terakhir merangkum semuanya. Jadi gagasan utamanya ada di akhir.\nCara 2 · Coba langsung: Kasih judul untuk paragraf ini. Judul yang cocok untuk semua kalimat, itulah gagasan utamanya.\nJawaban: Jadi jawabannya, C! Triknya: cari kalimat yang merangkum kalimat lainnya.\nCTA: Hayo, kamu tadi bener nggak? Follow biar nggak ketinggalan materi lain!"
     }
   },
   "order": [
@@ -192,7 +308,18 @@
     "P08-1.dc.html",
     "P08-2.dc.html",
     "BS01.dc.html",
-    "BS01-video.dc.html"
+    "BS01-video.dc.html",
+    "W1-SEN.dc.html",
+    "W1-SEL-1.dc.html",
+    "W1-SEL-2.dc.html",
+    "W1-SEL-3.dc.html",
+    "W1-RAB.dc.html",
+    "W1-JUM-1.dc.html",
+    "W1-JUM-2.dc.html",
+    "W1-SAB-1.dc.html",
+    "W1-SAB-2.dc.html",
+    "W1-SAB-3.dc.html",
+    "W1-MIN.dc.html"
   ],
   "pages": [
     {
@@ -202,6 +329,10 @@
     {
       "id": "bahas-soal",
       "name": "Bahas Soal"
+    },
+    {
+      "id": "minggu-1",
+      "name": "Minggu 1"
     }
   ],
   "title": "Prestama Education · Post Aktivasi"

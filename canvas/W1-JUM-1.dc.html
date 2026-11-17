@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Minggu 1 Jumat Mitos</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=Inter:wght@400;500;600&amp;family=Inter+Tight:wght@400;500;600;700&amp;family=Montserrat:wght@800&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0}
+h1,h3,p,ul{margin:0;padding:0}
+.slide{position:relative;width:1080px;height:1350px;overflow:hidden;padding:200px 96px 150px;font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased}
+.cream{background:#FBF8F3;color:#1D1D1F}
+.header{position:absolute;top:70px;left:96px;right:96px;display:flex;align-items:center;gap:14px;z-index:6}
+.logo{height:52px}
+.wm{display:flex;flex-direction:column;font-family:Montserrat,sans-serif;font-weight:800;line-height:.92;letter-spacing:.01em}
+.wm1{font-size:27px;color:#F39A1E}.wm2{font-size:21.8px;color:#1F7FC4;letter-spacing:.035em}
+.page{margin-left:auto;font:600 22px/1 'Inter Tight',sans-serif;opacity:.6}
+.footer{position:absolute;left:96px;bottom:66px;font:500 20px/1 'Inter Tight',sans-serif;opacity:.6;z-index:6}
+.badge{display:inline-flex;align-items:center;gap:14px;padding:14px 26px 14px 16px;border-radius:999px;background:#FBE3E1;color:#B3261E;font:800 30px/1 'Inter Tight',sans-serif;letter-spacing:.06em;margin-bottom:34px}
+.h1{font-family:'Inter Tight',sans-serif;font-weight:700;letter-spacing:-.045em;line-height:.98;margin-bottom:36px;position:relative;z-index:3}
+.h1 em{font:italic 400 1.04em/1 'DM Serif Display',serif;letter-spacing:-.01em;color:#1F7FC4}
+.lead{font:400 32px/1.42 Inter,sans-serif;letter-spacing:-.01em;color:#6B6F76;position:relative;z-index:3}
+.char{position:absolute}
+.disc{position:absolute;border-radius:50%;z-index:1}
+.swipe{position:absolute;left:96px;bottom:150px;font:600 26px/1 'Inter Tight',sans-serif;color:#1F7FC4;z-index:3}
+</style>
+</helmet>
+<div class="slide cream">
+  <div class="header"><img class="logo" src="/_blob/5ab6fb1a8223d874f1ee032cf6aed74c" alt="Logo Prestama Education"><div class="wm"><span class="wm1">PRESTAMA</span><span class="wm2">EDUCATION</span></div><span class="page">1 / 2</span></div>
+  <div class="badge"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#B3261E"></circle><path d="M13 13 L27 27 M27 13 L13 27" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"></path></svg>MITOS</div>
+  <h1 class="h1" style="font-size: 96px; max-width: 900px">"Les privat cuma untuk anak yang <em>nilainya jelek.</em>"</h1>
+  <p class="lead" style="max-width: 480px">Banyak orang tua masih berpikir begitu. Benarkah?</p>
+  <div class="disc" style="left: 560px; top: 880px; width: 540px; height: 540px; background: #FDEBD3"></div>
+  <img class="char" src="/_blob/e7b321e21f119cdd0c2dc3f588688401" alt="Murid SMP membaca buku" style="left: 560px; top: 730px; height: 620px; z-index: 2">
+  <div class="swipe">Geser untuk faktanya  →</div>
+  <div class="footer">Langkah Pasti Menuju Prestasi</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1080,"height":1350}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
