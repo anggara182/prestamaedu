@@ -405,17 +405,21 @@ const Jawab: React.FC = () => {
       <div style={{ position: "absolute", left: 0, right: 0, top: 520, textAlign: "center", font: `700 230px/1 ${DISPLAY}`, letterSpacing: "-.05em", color: C.blue, opacity: m, transform: `scale(${0.4 + 0.6 * m})` }}>
         1<span style={{ fontFamily: SERIF, fontStyle: "italic", fontWeight: 400 }}>¾</span> kg
       </div>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 850, display: "flex", justifyContent: "center" }}>
-        <div style={{
-          display: "flex", alignItems: "center", gap: 26, padding: "26px 48px 26px 28px", borderRadius: 999, background: C.blue, color: "#fff",
-          font: `700 60px ${DISPLAY}`, letterSpacing: "-.02em", opacity: bOn, transform: `scale(${0.5 + 0.5 * bOn})`,
-          boxShadow: `0 22px 50px rgba(31,127,196,${0.35 * bOn})`,
-        }}>
-          <span style={{ display: "grid", placeItems: "center", width: 96, height: 96, borderRadius: "50%", background: "#fff", color: C.blue, font: `800 56px ${DISPLAY}` }}>B</span>
-          Jawaban benar
-        </div>
+      <div style={{ position: "absolute", left: 72, right: 72, top: 850, display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 18 }}>
+        {"ABCD".split("").map((L, i) => {
+          const p = pop(t, tJadi + i * 0.08);
+          const isB = L === "B";
+          return (
+            <div key={L} style={{
+              display: "grid", placeItems: "center", height: 150, borderRadius: 28, font: `700 64px ${DISPLAY}`,
+              background: isB ? `rgba(31,127,196,${bOn})` : "#fff", color: isB && bOn > 0.5 ? "#fff" : C.ink, border: `2px solid ${isB && bOn > 0.5 ? C.blue : C.line}`,
+              opacity: p * (isB ? 1 : 1 - 0.55 * bOn), transform: `scale(${(0.6 + 0.4 * p) * (isB ? 1 + 0.14 * bOn : 1)})`,
+              boxShadow: isB ? `0 20px 44px rgba(31,127,196,${0.35 * bOn})` : "none",
+            }}>{L}</div>
+          );
+        })}
       </div>
-      <Confetti t={t} start={tB} x={540} y={920} />
+      <Confetti t={t} start={tB} x={420} y={925} />
       <div style={{ position: "absolute", left: 72, right: 120, top: 1080, background: C.tintB, borderRadius: 36, padding: "46px 52px", opacity: trik, transform: `translateY(${(1 - trik) * 120}px)` }}>
         <div style={{ font: `700 28px ${DISPLAY}`, letterSpacing: ".07em", color: C.blueD, marginBottom: 18 }}>TRIK CEPAT</div>
         <div style={{ font: `700 62px/1.15 ${DISPLAY}`, letterSpacing: "-.03em", color: C.ink }}>
