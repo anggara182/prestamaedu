@@ -94,7 +94,7 @@ const Pill: React.FC<{ t: number; start: number; label: string; sub: string; bg:
   return (
     <div style={{ position: "absolute", left: 72, top: 370, transform: `translateX(${(1 - p) * -120}px)`, opacity: p }}>
       <span style={{ display: "inline-block", padding: "18px 30px", borderRadius: 999, background: bg, color: fg, font: `700 30px ${DISPLAY}`, letterSpacing: ".04em" }}>{label}</span>
-      <div style={{ marginTop: 18, font: `500 32px ${DISPLAY}`, color: C.muted }}>{sub}</div>
+      {sub ? <div style={{ marginTop: 18, font: `500 32px ${DISPLAY}`, color: C.muted }}>{sub}</div> : null}
     </div>
   );
 };
@@ -147,7 +147,6 @@ const CHUNKS: Chunk[] = (() => {
   });
   return out;
 })();
-const SUB_HIDE_FROM = at("l6", "Prestama");
 const Subtitles: React.FC = () => {
   const t = useT();
   // captions only during the explanation (light background); none on the orange title and CTA
@@ -237,7 +236,7 @@ const Soal: React.FC = () => {
           Ibu membeli <Mark t={t} start={at("l2", "dua")}>2½ kg</Mark> gula, lalu memakai <Mark t={t} start={at("l2", "tiga")}>¾ kg</Mark> untuk membuat kue. <Mark t={t} start={t0}>Berapa sisa gula Ibu?</Mark>
         </p>
       </div>
-      <div style={{ position: "absolute", left: 72, right: 120, top: 1040, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 22 }}>
+      <div style={{ position: "absolute", left: 72, right: 72, top: 900, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 22 }}>
         {opts.map((o, i) => {
           const p = pop(t, t0 + 0.12 * i);
           return (
@@ -274,7 +273,7 @@ const Visual: React.FC = () => {
   const eq3 = pop(t, tLeft);
   return (
     <Scene win={S.visual}>
-      <Pill t={t} start={S.visual[0] + 0.15} label="CARA 1 · LIHAT GAMBARNYA" sub="Untuk anak visual" bg={C.tintB} fg={C.blueD} />
+      <Pill t={t} start={S.visual[0] + 0.15} label="CARA 1 · LIHAT GAMBARNYA" sub="" bg={C.tintB} fg={C.blueD} />
       <div style={{ position: "absolute", left: 160, top: 540 }}>
         {rows.map((r, ri) => {
           const grow = ease(t, tGrow + ri * 0.18, tGrow + ri * 0.18 + 0.6);
@@ -335,7 +334,7 @@ const Praktik: React.FC = () => {
   const t74 = pop(t, tAlias);
   return (
     <Scene win={S.praktik}>
-      <Pill t={t} start={S.praktik[0] + 0.15} label="CARA 2 · COBA LANGSUNG" sub="Untuk anak kinestetik" bg={C.tintO} fg="#9A5400" />
+      <Pill t={t} start={S.praktik[0] + 0.15} label="CARA 2 · COBA LANGSUNG" sub="" bg={C.tintO} fg="#9A5400" />
       {/* hero cup */}
       <div style={{ position: "absolute", left: 540 - 150, top: 620, transform: `scale(${heroIn * 2 * (1 - heroOut)})`, transformOrigin: "50% 50%", opacity: 1 - heroOut }}>
         <div style={{ width: 300, display: "flex", flexDirection: "column", alignItems: "center" }}>
@@ -356,8 +355,7 @@ const Praktik: React.FC = () => {
           );
         })}
       </div>
-      <Char name="sd-boy-point-med" x={290} bottom={1932} h={900} ar={660 / 760} enter={at("l4", "buat")} from="left" />
-      <div style={{ position: "absolute", left: 520, top: 1010, width: 400, font: `700 64px/1.15 ${DISPLAY}`, letterSpacing: "-.03em", color: C.ink }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 1030, textAlign: "center", font: `700 72px/1.15 ${DISPLAY}`, letterSpacing: "-.03em", color: C.ink }}>
         <div style={{ opacity: t7, transform: `translateY(${(1 - t7) * 30}px)` }}>Sisa <span style={{ color: C.orangeD }}>7 gelas</span></div>
         <div style={{ opacity: t74, transform: `translateY(${(1 - t74) * 30}px)`, marginTop: 8 }}>= <span style={{ fontFamily: SERIF, fontStyle: "italic", fontWeight: 400, color: C.blue }}>7/4 kg</span></div>
       </div>
@@ -434,7 +432,7 @@ const Jawab: React.FC = () => {
 /* ---------- scene 6: CTA ---------- */
 const Cta: React.FC = () => {
   const t = useT();
-  const head = ["Kamu", "bener", "nggak,", "hayoo?"];
+  const head = ["Hayo,", "kamu", "tadi", "bener", "nggak?"];
   const tFollow = at("l6", "Follow");
   const btn = pop(t, tFollow - 0.15);
   const tTap = tFollow + 0.4;
@@ -443,17 +441,16 @@ const Cta: React.FC = () => {
   const flip = pop(t, tTap + 0.12, { damping: 12, stiffness: 240, mass: 0.5 });
   const tBiar = at("l6", "biar");
   const biar = pop(t, tBiar);
-  const pill = pop(t, at("l6", "Prestama"));
-  const brand = pop(t, at("l6", "langkah"));
+
   return (
     <Scene win={S.cta}>
-      <div style={{ position: "absolute", left: 72, right: 72, top: 380, textAlign: "center", font: `700 110px/1.02 ${DISPLAY}`, letterSpacing: "-.045em", color: "#fff" }}>
+      <div style={{ position: "absolute", left: 72, right: 72, top: 520, textAlign: "center", font: `700 110px/1.02 ${DISPLAY}`, letterSpacing: "-.045em", color: "#fff" }}>
         {head.map((w, i) => {
           const p = pop(t, at("l6", w));
           return <span key={w} style={{ display: "inline-block", margin: "0 14px", opacity: p, transform: `translateY(${(1 - p) * 60}px) scale(${0.7 + 0.3 * p})` }}>{w}</span>;
         })}
       </div>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 640, display: "flex", justifyContent: "center", opacity: btn, transform: `scale(${(0.5 + 0.5 * btn) * press})` }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 800, display: "flex", justifyContent: "center", opacity: btn, transform: `scale(${(0.5 + 0.5 * btn) * press})` }}>
         <div style={{
           display: "flex", alignItems: "center", gap: 18, padding: "26px 54px", borderRadius: 999, font: `700 54px ${DISPLAY}`, letterSpacing: "-.02em",
           background: followed ? C.blue : "#fff", color: followed ? "#fff" : C.blue, boxShadow: "0 18px 40px rgba(120,60,0,.25)",
@@ -466,24 +463,11 @@ const Cta: React.FC = () => {
           {followed ? "Following" : "Follow"}
         </div>
       </div>
-      <div style={{ position: "absolute", left: 72, right: 72, top: 790, textAlign: "center", font: `600 46px/1.25 ${DISPLAY}`, color: "#fff", opacity: biar, transform: `translateY(${(1 - biar) * 30}px)` }}>
+      <div style={{ position: "absolute", left: 72, right: 72, top: 950, textAlign: "center", font: `600 46px/1.25 ${DISPLAY}`, color: "#fff", opacity: biar, transform: `translateY(${(1 - biar) * 30}px)` }}>
         biar nggak ketinggalan materi lain
       </div>
-      <Char name="tutor-wave-med" x={350} bottom={1932} h={874} ar={660 / 760} enter={at("l6", "Follow") + 0.6} />
-      <Char name="sd-hijab-book-med" x={775} bottom={1932} h={745} ar={660 / 760} enter={at("l6", "Follow") + 0.85} ph={1.3} />
-      <div style={{ position: "absolute", left: 72, right: 72, top: 880, display: "flex", justifyContent: "center", opacity: pill, transform: `translateY(${(1 - pill) * 80}px)` }}>
-        <div style={{ background: "#fff", borderRadius: 30, padding: "26px 34px", font: `700 37px ${DISPLAY}`, letterSpacing: "-.02em", color: C.ink, whiteSpace: "nowrap" }}>
-          Les privat SD &amp; SMP · <span style={{ color: C.blue }}>Tentor datang ke rumah</span>
-        </div>
-      </div>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 1000, display: "flex", justifyContent: "center", alignItems: "center", gap: 18, opacity: brand, transform: `translateY(${(1 - brand) * 40}px)` }}>
-        <Img src={staticFile("logo-white.png")} style={{ height: 64 }} />
-        <div style={{ display: "flex", flexDirection: "column", fontFamily: "Montserrat", fontWeight: 800, lineHeight: 0.92, color: "#fff" }}>
-          <span style={{ fontSize: 34 }}>PRESTAMA</span><span style={{ fontSize: 27.4, letterSpacing: ".035em" }}>EDUCATION</span>
-        </div>
-        <div style={{ width: 2, height: 56, background: "rgba(255,255,255,.6)", margin: "0 8px" }} />
-        <div style={{ font: `600 34px ${DISPLAY}`, color: "#fff" }}>Langkah Pasti Menuju Prestasi</div>
-      </div>
+      <Char name="tutor-wave-med" x={360} bottom={1932} h={800} ar={660 / 760} enter={S.cta[0] + 0.5} />
+      <Char name="sd-hijab-book-med" x={760} bottom={1932} h={680} ar={660 / 760} enter={S.cta[0] + 0.75} ph={1.3} />
     </Scene>
   );
 };

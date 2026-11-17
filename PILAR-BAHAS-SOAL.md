@@ -24,9 +24,11 @@ Tag seri di kiri atas: `BAHAS SOAL #N`.
 1. **Hook (0–3 dtk):** soal dan jebakannya langsung di layar. Contoh: "Banyak yang jawab 2¼ kg. Padahal salah."
 2. **Soal (3–8 dtk):** soal utuh dan pilihan jawaban, cukup lama untuk dibaca.
 3. **Cara 1, visual (8–25 dtk):** diagram animasi, misalnya batang pecahan.
-4. **Cara 2, praktik (25–40 dtk):** benda nyata, misalnya kantong gula dibagi-bagi. Label kecil: "cocok untuk anak kinestetik".
+4. **Cara 2, praktik (25–40 dtk):** benda nyata, misalnya gelas takar di dapur. Langsung masuk ("Cara kedua. Ambil…"), tanpa kalimat pengantar.
 5. **Jawaban + trik cepat (40–50 dtk):** jawaban dan satu kalimat trik yang mudah diingat.
-6. **CTA (50–60 dtk):** "Kamu bener nggak, hayoo? Follow biar nggak ketinggalan materi lain!" dengan tombol Follow yang ditekan di layar. Ditutup "Les privat SD & SMP · Tentor datang ke rumah" dan tagline.
+6. **CTA (±5 dtk):** "Hayo, kamu tadi bener nggak? Follow biar nggak ketinggalan materi lain!" Elemen minimal di tengah: judul + tombol Follow yang ditekan, karakter di bawah. Tanpa pill layanan, logo besar, atau slogan.
+
+Aturan visual: karakter hanya di hook dan CTA, bagian pembahasan bersih tanpa karakter. Subtitle hanya di bagian pembahasan (latar terang). Layout aman untuk Reels dan Story.
 
 ## Alur mingguan
 
@@ -61,14 +63,14 @@ Soal dari post Tantangan #1: *Ibu membeli 2½ kg gula, memakai ¾ kg. Sisa?* Jaw
 | 8–24 | Batang: 2½ kg dipecah jadi 10 kotak seperempat, 3 kotak menghilang, sisa 7 kotak | "Ubah dulu ke perempat. 2½ itu 10 perempat. Dipakai 3, sisa 7 perempat." |
 | 24–38 | Karakter murid menuang gula ke 10 gelas takar kecil, 3 gelas diambil | "Kalau anakmu lebih paham lewat praktik, pakai gelas takar di dapur." |
 | 38–48 | 7/4 berubah jadi 1¾, pilihan B menyala | "7 perempat sama dengan 1¾ kilo. Jawabannya B." |
-| 53–62 | "Kamu bener nggak, hayoo?", tombol Follow berubah jadi Following, lalu pill "Les privat SD & SMP · Tentor datang ke rumah" dan wordmark + tagline | "Kamu bener nggak, hayoo? Follow biar nggak ketinggalan materi lain! Prestama Education, langkah pasti menuju prestasi." |
+| 51–56 | "Hayo, kamu tadi bener nggak?" di tengah, tombol Follow berubah jadi Following, tentor dan murid di bawah | "Hayo, kamu tadi bener nggak? Follow biar nggak ketinggalan materi lain!" |
 
 Caption: hook + "Simpan buat latihan TKA" + pertanyaan komentar + 3 hashtag (`#BahasSoal #TKA2027 #LesPrivatSD`).
 
 ## Produksi (episode 1)
 
 - VO: ai33, suara **Siti** (`elevenlabs_WAotVoK2Yv2ufjocfYYs`), speed 1.05, satu take untuk seluruh naskah agar natural.
-  Timing per kata dari ElevenLabs forced alignment. Biaya ai33: 992 + 132 kredit (CTA diganti).
+  Timing per kata dari ElevenLabs forced alignment. Biaya ai33: 992 + 132 + 850 kredit (revisi naskah cara 2 dan CTA).
 - Musik: ElevenLabs Music, instrumental ceria (ukulele, glockenspiel, marimba), di-duck otomatis di bawah VO.
 - Render: Remotion `video/`, output `output/video/bahas-soal-01.mp4`, loudness −14 LUFS.
 - Ikuti aturan antrean ai33 bersama (cek task pending, jarak submit ≥15 detik).
