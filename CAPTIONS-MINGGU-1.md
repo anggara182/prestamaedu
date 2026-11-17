@@ -16,7 +16,9 @@ Si kecil biasanya belajar jam berapa, Bun? Cerita di komentar ya 👇
 
 ---
 
-## Selasa · Teman Belajar Bunda (carousel 3)
+## Selasa · Teman Belajar Bunda (carousel 7)
+Slide: cover → 5 tanda (satu ilustrasi per tanda, anak yang sama dengan cover) → langkah pertama + WA.
+
 **5 tanda anak butuh bantuan belajar (bukan malas).**
 
 Kadang yang terlihat seperti malas sebenarnya tanda anak sedang kesulitan. Kenali lima tandanya, lalu cari tahu penyebabnya sebelum menambah jam belajar.

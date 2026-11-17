@@ -135,7 +135,7 @@
     },
     "W1-SEL-1.dc.html": {
       "h": 1350,
-      "title": "Selasa · 1/3 Cover",
+      "title": "Selasa · 1/7 Cover",
       "w": 1080,
       "x": 1160,
       "y": 0,
@@ -143,7 +143,7 @@
     },
     "W1-SEL-2.dc.html": {
       "h": 1350,
-      "title": "Selasa · 2/3 Lima tanda",
+      "title": "Selasa · 2/7 Tanda 1 · PR lama",
       "w": 1080,
       "x": 2320,
       "y": 0,
@@ -151,7 +151,7 @@
     },
     "W1-SEL-3.dc.html": {
       "h": 1350,
-      "title": "Selasa · 3/3 Langkah",
+      "title": "Selasa · 3/7 Tanda 2 · Menghindari",
       "w": 1080,
       "x": 3480,
       "y": 0,
@@ -161,7 +161,7 @@
       "h": 1350,
       "title": "Rabu · Tantangan #2",
       "w": 1080,
-      "x": 4640,
+      "x": 9280,
       "y": 0,
       "page": "minggu-1"
     },
@@ -217,10 +217,42 @@
       "h": 1920,
       "title": "Kamis · Bahas Soal #2 (video, VO Siti)",
       "w": 1080,
-      "x": 7020,
+      "x": 11420,
       "y": 0,
       "page": "minggu-1",
       "is_interactive": true
+    },
+    "W1-SEL-4.dc.html": {
+      "h": 1350,
+      "title": "Selasa · 4/7 Tanda 3 · Nilai turun",
+      "w": 1080,
+      "x": 4640,
+      "y": 0,
+      "page": "minggu-1"
+    },
+    "W1-SEL-5.dc.html": {
+      "h": 1350,
+      "title": "Selasa · 5/7 Tanda 4 · Nggak bisa",
+      "w": 1080,
+      "x": 5800,
+      "y": 0,
+      "page": "minggu-1"
+    },
+    "W1-SEL-6.dc.html": {
+      "h": 1350,
+      "title": "Selasa · 6/7 Tanda 5 · Frustrasi",
+      "w": 1080,
+      "x": 6960,
+      "y": 0,
+      "page": "minggu-1"
+    },
+    "W1-SEL-7.dc.html": {
+      "h": 1350,
+      "title": "Selasa · 7/7 Langkah",
+      "w": 1080,
+      "x": 8120,
+      "y": 0,
+      "page": "minggu-1"
     }
   },
   "createdOnFiles": {
@@ -276,8 +308,8 @@
     },
     "w1t1": {
       "kind": "title1",
-      "maxW": 5720,
-      "text": "Minggu 1 · Senin–Rabu",
+      "maxW": 12500,
+      "text": "Minggu 1 · Senin–Kamis",
       "x": 0,
       "y": -280,
       "page": "minggu-1"
@@ -291,7 +323,7 @@
       "page": "minggu-1"
     },
     "w1kam": {
-      "x": 5800,
+      "x": 10440,
       "y": 0,
       "w": 900,
       "page": "minggu-1",
@@ -322,6 +354,10 @@
     "W1-SEL-1.dc.html",
     "W1-SEL-2.dc.html",
     "W1-SEL-3.dc.html",
+    "W1-SEL-4.dc.html",
+    "W1-SEL-5.dc.html",
+    "W1-SEL-6.dc.html",
+    "W1-SEL-7.dc.html",
     "W1-RAB.dc.html",
     "W1-JUM-1.dc.html",
     "W1-JUM-2.dc.html",
