@@ -12,6 +12,8 @@ Komponen bersama: `video/src/kit.tsx` (header, subtitle, tombol Follow, musik, S
 | Sabtu | **Trik Kilat** | `TRIK KILAT #N` | ±35 dtk, satu trik, **3 contoh** demo close-up (penanda ●●●), CTA: coba soal di komentar + follow | `TrikKilat01.tsx` (perkalian 9 pakai jari: 9×3, 9×7, 9×9) |
 
 Satu tema per minggu menyatukan ketiganya (Minggu 2: soal cerita).
+Soal cerita (di pilar mana pun) selalu diberi adegan cerita beranimasi saat soalnya dibacakan: `video/src/story.tsx`
+(`RaniStory` untuk Tips Ngajar #1, `IbuStory` untuk Bahas Soal #3).
 Nada selalu positif: tidak menyalahkan orang tua atau anak. Jangan pakai kata "hayo" di VO (pelafalannya aneh).
 
 ## Produksi

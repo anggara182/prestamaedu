@@ -2,6 +2,7 @@
 import React from "react";
 import { AbsoluteFill } from "remotion";
 import timing from "./timing-bs03.json";
+import { IbuStory } from "./story";
 import {
   C, DISPLAY, SERIF, makeTiming, useT, pop, ease, Scene, Char, Pill, Background, Header, Subtitles, Badge, Confetti,
   FollowButton, FONT_CSS, useFonts, Soundtrack, Timing,
@@ -72,20 +73,23 @@ const Soal: React.FC = () => {
   const hl = ease(t, at("l2", "sisa"), at("l2", "sisa") + 0.4);
   return (
     <Scene win={S.soal}>
-      <div style={{ position: "absolute", left: 72, right: 72, top: 400, background: "#fff", borderRadius: 40, padding: "46px 48px", boxShadow: "0 24px 60px rgba(29,29,31,.08)" }}>
-        <div style={{ font: `700 26px ${DISPLAY}`, letterSpacing: ".07em", color: C.orangeD, marginBottom: 20 }}>SOAL CERITA</div>
-        <p style={{ margin: "0 0 26px", font: `500 40px/1.45 ${DISPLAY}`, letterSpacing: "-.01em", color: C.ink }}>
+      <div style={{ position: "absolute", left: 72, right: 72, top: 390, height: 400, borderRadius: 32, overflow: "hidden", boxShadow: "0 24px 60px rgba(29,29,31,.12)" }}>
+        <IbuStory t={t} T={{ a0: SEG.l2.start - 0.15, boxes: at("l2", "empat"), kotak: at("l2", "kotak"), b0: at("l2", "Setiap") - 0.1, lid: at("l2", "Setiap") + 0.1, six: at("l2", "enam"), c0: at("l2", "Sembilan") - 0.1, nine: at("l2", "Sembilan"), tetangga: at("l2", "tetangga"), sisa: at("l2", "sisa"), end: SEG.l3.start }} />
+      </div>
+      <div style={{ position: "absolute", left: 72, right: 72, top: 818, background: "#fff", borderRadius: 36, padding: "32px 40px", boxShadow: "0 24px 60px rgba(29,29,31,.08)" }}>
+        <div style={{ font: `700 24px ${DISPLAY}`, letterSpacing: ".07em", color: C.orangeD, marginBottom: 14 }}>SOAL CERITA</div>
+        <p style={{ margin: "0 0 18px", font: `500 36px/1.42 ${DISPLAY}`, letterSpacing: "-.01em", color: C.ink }}>
           Ibu membeli <b>4 kotak</b> donat. Setiap kotak berisi <b>6 donat</b>. Sebanyak <b>9 donat</b> dibagikan ke tetangga.
         </p>
-        <p style={{ margin: 0, font: `700 44px/1.3 ${DISPLAY}`, letterSpacing: "-.02em", color: C.ink }}>
+        <p style={{ margin: 0, font: `700 40px/1.3 ${DISPLAY}`, letterSpacing: "-.02em", color: C.ink }}>
           Berapa <span style={{ backgroundImage: "linear-gradient(transparent 58%, rgba(243,154,30,.45) 58%)", backgroundRepeat: "no-repeat", backgroundSize: `${hl * 100}% 100%` }}>sisa donat</span> Ibu?
         </p>
       </div>
-      <div style={{ position: "absolute", left: 72, right: 72, top: 900, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+      <div style={{ position: "absolute", left: 72, right: 72, top: 1178, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
         {OPTS.map((o, i) => {
           const p = pop(t, tOpts + 0.12 * i);
           return (
-            <div key={i} style={{ display: "flex", alignItems: "center", gap: 18, padding: "18px 22px", borderRadius: 24, background: "#fff", border: `2px solid ${C.line}`, font: `700 38px/1.2 ${DISPLAY}`, letterSpacing: "-.02em", opacity: p, transform: `translateY(${(1 - p) * 40}px)` }}>
+            <div key={i} style={{ display: "flex", alignItems: "center", gap: 18, padding: "14px 22px", borderRadius: 24, background: "#fff", border: `2px solid ${C.line}`, font: `700 36px/1.2 ${DISPLAY}`, letterSpacing: "-.02em", opacity: p, transform: `translateY(${(1 - p) * 40}px)` }}>
               <Badge L={"ABCD"[i]} />{o}
             </div>
           );

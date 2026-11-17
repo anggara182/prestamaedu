@@ -48,6 +48,9 @@ Referensi: `video/src/BahasSoal01.tsx`, output `output/video/bahas-soal-01.mp4`,
 
 1. **Hook** (latar oranye, tanpa subtitle): **jangan kaitkan dengan pilihan A–D.** Pakai mitos/anggapan umum yang dibantah, mis. "Gagasan utama pasti ada di kalimat pertama. Yakin? Belum tentu!" Kata kunci mitos dicoret + cap (BELUM TENTU!/SALAH). Karakter murid boleh.
 2. **Soal** (latar terang): kartu soal di atas, pilihan A–D tepat di bawah kartu.
+   **Soal cerita:** saat soal dibacakan, tampilkan **adegan cerita beranimasi** sesuai konteks (tokoh bergerak, benda
+   muncul/berpindah mengikuti kata VO, chip angka besar). Komponen `video/src/story.tsx` (rig hidup dari `video/src/rig/`,
+   salinan `char/Figure.tsx`, `cast.tsx`, `sets.tsx`; kalau rig di `char/` diubah, salin ulang). Panel di atas kartu soal.
 3. **Cara 1 · Lihat polanya/gambarnya**: **pakai ilustrasi atau adegan, jangan terasa textbook.** Mis. panel komik per kalimat soal (Dika menyiram, memupuk, …) atau diagram benda nyata. Tanpa karakter "presenter", tanpa keterangan "untuk anak visual". Karakter di dalam ilustrasi cerita boleh.
 4. **Cara 2 · Coba langsung**: VO langsung "Cara kedua. …" (tanpa kalimat pengantar). Benda nyata/aktivitas (mis. gelas takar, memberi judul = sampul buku cerita). Hasil di tengah.
    **Penjelasan tetap komprehensif:** sebutkan konsep/istilahnya (mis. rincian vs kesimpulan, paragraf induktif vs deduktif) dengan visual pendukung (diagram sederhana).

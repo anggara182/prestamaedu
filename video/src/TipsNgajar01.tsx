@@ -2,6 +2,7 @@
 import React from "react";
 import { AbsoluteFill, Img, staticFile } from "remotion";
 import timing from "./timing-tn01.json";
+import { RaniStory } from "./story";
 import {
   C, DISPLAY, SERIF, makeTiming, useT, pop, ease, bob, Scene, Char, Pill, Background, Header, Subtitles, Check,
   FollowButton, FONT_CSS, useFonts, Soundtrack, Timing,
@@ -89,8 +90,14 @@ const Soal: React.FC = () => {
   const known = pop(t, at("l3", "dua") + 0.2);
   const asked = pop(t, at("l3", "sisa") + 0.2);
   const read = ease(t, at("l3", "baca"), end("l3", "bersama."));
+  const story = ease(t, SEG.l2.start - 0.1, SEG.l2.start + 0.35) * (1 - ease(t, SEG.l3.start - 0.25, SEG.l3.start + 0.2));
   return (
     <Scene win={S.soal}>
+      {story > 0.01 ? (
+        <div style={{ position: "absolute", left: 72, right: 72, top: 975, height: 420, borderRadius: 32, overflow: "hidden", opacity: story, transform: `translateY(${(1 - story) * 40}px)`, boxShadow: "0 24px 60px rgba(29,29,31,.12)" }}>
+          <RaniStory t={t} T={{ a0: SEG.l2.start, n24: at("l2", "dua"), b0: at("l2", "Ia") - 0.1, give: [at("l2", "lima"), at("l2", "masing-masing"), at("l2", "tiga")], c0: at("l2", "Berapa") - 0.1, q: at("l2", "Berapa") + 0.2, sisa: at("l2", "sisa"), end: SEG.l3.start }} />
+        </div>
+      ) : null}
       <Pill t={t} start={S.soal[0] + 0.15} label="CONTOH SOAL" bg={C.tintO} fg="#9A5400" />
       {t >= step1 ? <Pill t={t} start={step1 + 0.05} label="LANGKAH 1 · BACA & LINGKARI" bg={C.blue} fg="#fff" /> : null}
       <div style={{ position: "absolute", left: 72, right: 72, top: 470, background: "#fff", borderRadius: 40, padding: "48px 50px", boxShadow: "0 24px 60px rgba(29,29,31,.08)" }}>

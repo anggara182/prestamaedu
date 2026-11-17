@@ -4,32 +4,11 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { writeFileSync, mkdirSync } from "node:fs";
 import { Figure, Rig } from "./Figure";
 import { look, base } from "./cast";
-import { Room, Desk, OpenBook, Lamp, Timer, Pencil, PencilCup, BookStack } from "./sets";
+import { Room, Desk, OpenBook, Lamp, Timer, Pencil, PencilCup, BookStack, Donut, DonutBox } from "./sets";
 
 const at = (x: number, y: number, id: string, rig: Rig) => <g transform={`translate(${x} ${y})`}><Figure look={look(id)} rig={rig} /></g>;
 
 /* ---------- extra props ---------- */
-export const Donut: React.FC<{ x: number; y: number; r?: number; c?: string }> = ({ x, y, r = 34, c = "#F28CB1" }) => (
-  <g transform={`translate(${x} ${y})`}>
-    <ellipse cx="0" cy={r * 0.5} rx={r} ry={r * 0.3} fill="#000" opacity="0.08" />
-    <circle r={r} fill="#E0A45E" />
-    <path d={`M${-r * 0.92} ${-r * 0.1} Q${-r} ${-r * 0.95} 0 ${-r * 0.96} Q${r} ${-r * 0.95} ${r * 0.92} ${-r * 0.1} Q${r * 0.5} ${r * 0.25} 0 ${r * 0.05} Q${-r * 0.5} ${r * 0.25} ${-r * 0.92} ${-r * 0.1}Z`} fill={c} />
-    <circle r={r * 0.3} fill="#FFFDF7" />
-    {[[-0.5, -0.5, 20], [0.3, -0.62, -30], [0.62, -0.2, 60], [-0.68, -0.15, -60]].map(([dx, dy, rot], i) => (
-      <rect key={i} x={dx * r - 4} y={dy * r - 2} width="8" height="4" rx="2" fill={["#FFFFFF", "#1F7FC4", "#FFE27A", "#2EB872"][i]} transform={`rotate(${rot} ${dx * r} ${dy * r})`} />
-    ))}
-  </g>
-);
-/** Open donut box (6 donuts, 3x2), seen from the front-top. */
-export const DonutBox: React.FC<{ x: number; y: number; s?: number; open?: boolean; lid?: boolean }> = ({ x, y, s = 1, open = true, lid = true }) => (
-  <g transform={`translate(${x} ${y}) scale(${s})`}>
-    {open && lid ? <path d="M-150 -70 L150 -70 L170 -190 L-170 -190Z" fill="#F6E7CF" stroke="#E2CDAA" strokeWidth="4" /> : null}
-    <rect x="-150" y="-70" width="300" height="140" rx="10" fill="#FFF6E8" stroke="#E2CDAA" strokeWidth="4" />
-    {open ? [-90, 0, 90].flatMap((dx, i) => [<Donut key={`a${i}`} x={dx} y={-30} r={36} c={["#F28CB1", "#7B4A2E", "#FFE27A"][i]} />, <Donut key={`b${i}`} x={dx} y={30} r={36} c={["#7B4A2E", "#F28CB1", "#9FD3F5"][i]} />]) : null}
-    <rect x="-150" y="40" width="300" height="34" rx="6" fill="#F39A1E" />
-    <text x="0" y="65" textAnchor="middle" fontFamily="Inter Tight, sans-serif" fontWeight="800" fontSize="22" letterSpacing="3" fill="#FFFFFF">DONAT</text>
-  </g>
-);
 const ClosedBox: React.FC<{ y: number }> = ({ y }) => (
   <g transform={`translate(0 ${y})`}>
     <rect x="-150" y="-46" width="300" height="92" rx="10" fill="#FFF6E8" stroke="#E2CDAA" strokeWidth="4" />
