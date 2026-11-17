@@ -33,6 +33,8 @@ Setiap kali menyebut area layanan Jogja, sebutkan juga opsi online untuk yang di
 - Teks tidak boleh menutupi wajah.
 - **Stok karakter (20):** `char/cast.tsx` (tentor, murid SD/SMP seragam/Pramuka/baju rumah, orang tua). `render-cast.tsx` menghasilkan 6 pose × med/full
   ke `char/out-cast/` dan lembar per grup (kanvas page "Karakter"). Set/properti adegan bersama di `char/sets.tsx`.
+- **Reels tidak ditampilkan di grid utama** (matikan "tampilkan di grid profil" saat posting). Cover Reels khusus, **warna per pilar**:
+  Tips Ngajar = oranye, Bahas Soal = biru, Trik Kilat = putih/cream. File: `output/cover-reels/` (1080×1920, judul besar + karakter).
 - **Warna grid selang-seling** (disetujui): dua post berturut-turut tidak boleh sewarna (oranye/cream/biru), dan tiap post
   beda warna dengan post 3 sebelumnya (yang tepat di atasnya di grid). Cover Reels diatur warnanya untuk menjaga pola.
 - **Komposisi feed** (dari referensi adrian): karakter/adegan jadi pusat frame (40–60%), judul pendek dan besar, satu properti yang bercerita,
