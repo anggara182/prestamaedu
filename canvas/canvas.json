@@ -1,0 +1,198 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Main.dc.html": {
+      "h": 1350,
+      "title": "01 · Langkah Pasti",
+      "w": 1080,
+      "x": 0,
+      "y": 0
+    },
+    "P02.dc.html": {
+      "h": 1350,
+      "title": "02 · Filosofi",
+      "w": 1080,
+      "x": 1160,
+      "y": 0
+    },
+    "P03.dc.html": {
+      "h": 1350,
+      "title": "03 · Mengapa Prestama",
+      "w": 1080,
+      "x": 2320,
+      "y": 0
+    },
+    "P04-1.dc.html": {
+      "h": 1350,
+      "title": "04 · 1/5 Cover",
+      "w": 1080,
+      "x": 0,
+      "y": 1770
+    },
+    "P04-2.dc.html": {
+      "h": 1350,
+      "title": "04 · 2/5 Visual",
+      "w": 1080,
+      "x": 1160,
+      "y": 1770
+    },
+    "P04-3.dc.html": {
+      "h": 1350,
+      "title": "04 · 3/5 Auditori",
+      "w": 1080,
+      "x": 2320,
+      "y": 1770
+    },
+    "P04-4.dc.html": {
+      "h": 1350,
+      "title": "04 · 4/5 Kinestetik",
+      "w": 1080,
+      "x": 3480,
+      "y": 1770
+    },
+    "P04-5.dc.html": {
+      "h": 1350,
+      "title": "04 · 5/5 CTA",
+      "w": 1080,
+      "x": 4640,
+      "y": 1770
+    },
+    "P05-1.dc.html": {
+      "h": 1350,
+      "title": "05 · 1/2 Cover",
+      "w": 1080,
+      "x": 0,
+      "y": 3540
+    },
+    "P05-2.dc.html": {
+      "h": 1350,
+      "title": "05 · 2/2 Empat Langkah",
+      "w": 1080,
+      "x": 1160,
+      "y": 3540
+    },
+    "P06.dc.html": {
+      "h": 1350,
+      "title": "06 · Tantangan #1",
+      "w": 1080,
+      "x": 3480,
+      "y": 0
+    },
+    "P07.dc.html": {
+      "h": 1350,
+      "title": "07 · Tentor",
+      "w": 1080,
+      "x": 4640,
+      "y": 0
+    },
+    "P08-1.dc.html": {
+      "h": 1350,
+      "title": "08 · 1/2 Cover",
+      "w": 1080,
+      "x": 2560,
+      "y": 3540
+    },
+    "P08-2.dc.html": {
+      "h": 1350,
+      "title": "08 · 2/2 Jadwal",
+      "w": 1080,
+      "x": 3720,
+      "y": 3540
+    },
+    "P09.dc.html": {
+      "h": 1350,
+      "title": "09 · Datang ke Rumah",
+      "w": 1080,
+      "x": 5800,
+      "y": 0
+    },
+    "BS01.dc.html": {
+      "h": 1920,
+      "title": "Bahas Soal #1 · Reels 60 detik",
+      "w": 1080,
+      "x": 0,
+      "y": 0,
+      "page": "bahas-soal",
+      "is_interactive": true
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-11-16T09:40:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "noteOrder": [
+    "t1",
+    "t2",
+    "t3",
+    "vo1"
+  ],
+  "notes": {
+    "t1": {
+      "kind": "title1",
+      "maxW": 6880,
+      "text": "Single post · 01, 02, 03, 06, 07, 09",
+      "w": 240,
+      "x": 0,
+      "y": -280
+    },
+    "t2": {
+      "kind": "title1",
+      "maxW": 5720,
+      "text": "Post 04 · Carousel gaya belajar",
+      "w": 240,
+      "x": 0,
+      "y": 1490
+    },
+    "t3": {
+      "kind": "title1",
+      "maxW": 4800,
+      "text": "Post 05 & 08 · Carousel",
+      "w": 240,
+      "x": 0,
+      "y": 3260
+    },
+    "vo1": {
+      "x": 1180,
+      "y": 0,
+      "w": 760,
+      "page": "bahas-soal",
+      "fill": "orange",
+      "size": "m",
+      "text": "Naskah VO Bahas Soal #1 (60 detik)\n\n0–3,5: Banyak yang jawab 2¼ kg. Padahal salah.\n3,5–9: Ibu beli 2½ kilo gula, dipakai ¾ kilo. Sisanya berapa?\n9–25: Cara pertama: lihat gambarnya. Ubah dulu ke perempat. 2½ kilo itu 10 perempat. Dipakai ¾, berarti 3 perempat diambil. Sisanya 7 perempat.\n25–39: Cara kedua, untuk anak yang paham lewat praktik: pakai gelas takar ¼ kilo. Isi 10 gelas, lalu ambil 3. Tinggal 7 gelas, alias 7 perempat kilo.\n39–49: 7 perempat sama dengan 1¾ kilo. Jawabannya B. Samakan penyebut dulu, baru kurangi.\n49–60: Mau dibahas soal apa lagi? Tulis di kolom komentar. Les privat SD dan SMP, tentor datang ke rumah.\n\nVO idealnya suara tentor asli. Tombol Putar ulang hanya untuk preview di kanvas."
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "P02.dc.html",
+    "P03.dc.html",
+    "P06.dc.html",
+    "P07.dc.html",
+    "P09.dc.html",
+    "P04-1.dc.html",
+    "P04-2.dc.html",
+    "P04-3.dc.html",
+    "P04-4.dc.html",
+    "P04-5.dc.html",
+    "P05-1.dc.html",
+    "P05-2.dc.html",
+    "P08-1.dc.html",
+    "P08-2.dc.html",
+    "BS01.dc.html"
+  ],
+  "pages": [
+    {
+      "id": "aktivasi",
+      "name": "Post Aktivasi"
+    },
+    {
+      "id": "bahas-soal",
+      "name": "Bahas Soal"
+    }
+  ],
+  "title": "Prestama Education · Post Aktivasi"
+}

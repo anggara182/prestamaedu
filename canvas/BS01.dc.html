@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Bahas Soal 1 Reels</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=Inter:wght@400;500;600&amp;family=Inter+Tight:wght@500;600;700&amp;family=Montserrat:wght@800&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0}
+h1,h2,h3,p{margin:0}
+.reel{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif;color:#1D1D1F;-webkit-font-smoothing:antialiased;transition:background .5s}
+.abs{position:absolute}
+.in{animation:up .7s cubic-bezier(.2,.8,.2,1) both}
+.pop{animation:pop .6s cubic-bezier(.2,1.4,.4,1) both}
+.d1{animation-delay:.25s}.d2{animation-delay:.5s}.d3{animation-delay:.75s}.d4{animation-delay:1s}.d5{animation-delay:1.25s}
+.stamp{animation:stamp .45s cubic-bezier(.2,1.2,.4,1) 1.2s both}
+@keyframes up{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+@keyframes stamp{from{opacity:0;transform:scale(2.2) rotate(-12deg)}to{opacity:1;transform:scale(1) rotate(-12deg)}}
+@media (prefers-reduced-motion: reduce){.in,.pop,.stamp{animation:none}}
+.tag{font:700 30px/1 'Inter Tight',sans-serif;letter-spacing:.02em;padding:16px 26px;border-radius:999px}
+.wm{display:flex;flex-direction:column;font-family:Montserrat,sans-serif;font-weight:800;line-height:.92}
+.pill{display:inline-block;font:700 28px/1 'Inter Tight',sans-serif;letter-spacing:.04em;padding:16px 26px;border-radius:999px;background:#E3F0FA;color:#0F4E86}
+.hint{font:500 30px/1.3 Inter,sans-serif;color:#6B6F76;margin-top:18px}
+.card{background:#fff;border-radius:40px;box-shadow:0 24px 60px rgba(29,29,31,.08)}
+.opt{display:flex;align-items:center;gap:22px;padding:28px 30px;border:2px solid #E9E2D6;border-radius:24px;font:600 48px/1 'Inter Tight',sans-serif;letter-spacing:-.02em;background:#fff;transition:all .5s}
+.opt b{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#E3F0FA;color:#1F7FC4;font:700 30px/1 'Inter Tight',sans-serif}
+.big{font-family:'Inter Tight',sans-serif;font-weight:700;letter-spacing:-.05em;line-height:1}
+.rowlabel{font:600 30px/1 'Inter Tight',sans-serif;color:#6B6F76;margin-bottom:14px}
+.eq{font:700 66px/1.15 'Inter Tight',sans-serif;letter-spacing:-.03em}
+.eq em{font:italic 400 1.05em/1 'DM Serif Display',serif;color:#1F7FC4}
+.sub{position:absolute;left:72px;right:72px;top:1490px;text-align:center;background:#fff;border-radius:30px;padding:30px 40px;font:600 46px/1.3 Inter,sans-serif;letter-spacing:-.01em;color:#1D1D1F;box-shadow:0 14px 40px rgba(29,29,31,.10)}
+.replay{position:absolute;right:72px;top:1810px;border:0;border-radius:999px;padding:16px 26px;font:600 24px/1 'Inter Tight',sans-serif;background:rgba(29,29,31,.08);color:inherit;cursor:pointer}
+.replay:focus-visible{outline:4px solid #1F7FC4;outline-offset:3px}
+</style>
+</helmet>
+<div class="reel" style="{{ reelStyle }}">
+
+  <!-- progress + header -->
+  <div class="abs" style="left: 72px; right: 72px; top: 72px; height: 8px; border-radius: 8px; background: rgba(29,29,31,0.10); overflow: hidden"><div style="{{ progressStyle }}"></div></div>
+  <sc-if value="{{ onColor }}" hint-placeholder-val="{{ false }}">
+    <div class="abs tag" style="left: 72px; top: 118px; background: #FFFFFF; color: #C96F00">BAHAS SOAL #1</div>
+    <div class="abs" style="right: 72px; top: 112px; display: flex; align-items: center; gap: 12px"><img src="/_blob/b82c6701e9cf3e412d1358fce5851ece" alt="Logo Prestama Education" style="height: 46px"><div class="wm"><span style="font-size: 24px; color: #FFFFFF">PRESTAMA</span><span style="font-size: 19.4px; letter-spacing: .035em; color: #FFFFFF">EDUCATION</span></div></div>
+  </sc-if>
+  <sc-if value="{{ onCream }}" hint-placeholder-val="{{ true }}">
+    <div class="abs tag" style="left: 72px; top: 118px; background: #F39A1E; color: #FFFFFF">BAHAS SOAL #1</div>
+    <div class="abs" style="right: 72px; top: 112px; display: flex; align-items: center; gap: 12px"><img src="/_blob/5ab6fb1a8223d874f1ee032cf6aed74c" alt="Logo Prestama Education" style="height: 46px"><div class="wm"><span style="font-size: 24px; color: #F39A1E">PRESTAMA</span><span style="font-size: 19.4px; letter-spacing: .035em; color: #1F7FC4">EDUCATION</span></div></div>
+  </sc-if>
+
+  <!-- 1 · hook -->
+  <sc-if value="{{ s1 }}" hint-placeholder-val="{{ true }}">
+    <div class="abs" style="left: 72px; top: 250px; font: 600 34px/1.2 'Inter Tight', sans-serif; color: #FFFFFF; opacity: 0.9">TKA SD · Matematika · Pecahan</div>
+    <div class="abs big in" style="left: 0; right: 0; top: 430px; text-align: center; font-size: 200px; color: #FFFFFF">2½ − ¾ = ?</div>
+    <div class="abs big in d2" style="left: 0; right: 0; top: 700px; text-align: center; font-size: 140px; color: rgba(255,255,255,0.78); text-decoration: line-through; text-decoration-color: #B3261E; text-decoration-thickness: 12px">2¼ kg</div>
+    <div class="abs stamp" style="left: 640px; top: 640px; padding: 14px 30px; border: 8px solid #B3261E; border-radius: 18px; background: rgba(255,255,255,0.92); color: #B3261E; font: 800 64px/1 Montserrat, sans-serif">SALAH</div>
+    <img class="abs in d3" src="/_blob/ba22595247653e11b0f08c8aacd6e63f" alt="Murid SD sedang berpikir" style="left: 314px; top: 920px; height: 520px">
+  </sc-if>
+
+  <!-- 2 · soal -->
+  <sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
+    <div class="abs card in" style="left: 72px; right: 72px; top: 300px; padding: 64px 56px">
+      <div style="font: 700 28px/1 'Inter Tight', sans-serif; letter-spacing: .06em; color: #C96F00; margin-bottom: 28px">SOAL</div>
+      <p style="font: 500 56px/1.38 Inter, sans-serif; letter-spacing: -.015em">Ibu membeli 2½ kg gula, lalu memakai ¾ kg untuk membuat kue. Berapa sisa gula Ibu?</p>
+    </div>
+    <div class="abs" style="left: 72px; right: 72px; top: 900px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px">
+      <div class="opt in d1"><b>A</b>1½ kg</div>
+      <div class="opt in d2"><b>B</b>1¾ kg</div>
+      <div class="opt in d3"><b>C</b>2¼ kg</div>
+      <div class="opt in d4"><b>D</b>1¼ kg</div>
+    </div>
+  </sc-if>
+
+  <!-- 3 · cara visual -->
+  <sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}">
+    <div class="abs in" style="left: 72px; top: 250px"><span class="pill">CARA 1 · LIHAT GAMBARNYA</span><div class="hint">Cocok untuk anak visual</div></div>
+    <div class="abs" style="left: 112px; top: 470px">
+      <div class="rowlabel">1 kg</div>
+      <div style="{{ rowStyle }}">
+        <sc-for list="{{ row1 }}" as="b" hint-placeholder-count="4"><div style="{{ b.style }}"></div></sc-for>
+      </div>
+      <div class="rowlabel" style="margin-top: 30px">1 kg</div>
+      <div style="{{ rowStyle }}">
+        <sc-for list="{{ row2 }}" as="b" hint-placeholder-count="4"><div style="{{ b.style }}"></div></sc-for>
+      </div>
+      <div class="rowlabel" style="margin-top: 30px">½ kg</div>
+      <div style="{{ rowStyle }}">
+        <sc-for list="{{ row3 }}" as="b" hint-placeholder-count="2"><div style="{{ b.style }}"></div></sc-for>
+      </div>
+    </div>
+    <sc-if value="{{ split }}" hint-placeholder-val="{{ false }}">
+      <div class="abs eq in" style="left: 112px; top: 1150px">2½ kg = <em>10 perempat</em></div>
+    </sc-if>
+    <sc-if value="{{ s3res }}" hint-placeholder-val="{{ false }}">
+      <div class="abs eq in" style="left: 112px; top: 1250px">10 − 3 = <em>7 perempat</em></div>
+    </sc-if>
+  </sc-if>
+
+  <!-- 4 · cara praktik -->
+  <sc-if value="{{ s4 }}" hint-placeholder-val="{{ false }}">
+    <div class="abs in" style="left: 72px; top: 250px"><span class="pill" style="background: #FDEBD3; color: #9A5400">CARA 2 · COBA LANGSUNG</span><div class="hint">Cocok untuk anak kinestetik</div></div>
+    <div class="abs" style="left: 100px; top: 500px; width: 880px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 30px 22px">
+      <sc-for list="{{ cups }}" as="c" hint-placeholder-count="10">
+        <div style="{{ c.style }}">
+          <svg viewBox="0 0 150 180" width="150" height="180" aria-hidden="true">
+            <path d="M18 20 L132 20 L118 170 Q75 178 32 170 Z" fill="#E3F0FA" stroke="#9CC6E6" stroke-width="5"></path>
+            <path d="M26 70 L124 70 L118 166 Q75 174 32 166 Z" fill="#FFFDF7"></path>
+            <path d="M26 70 Q75 56 124 70" fill="#FFFFFF"></path>
+            <text x="75" y="132" text-anchor="middle" font-family="Inter Tight, sans-serif" font-weight="700" font-size="40" fill="#1F7FC4">¼</text>
+          </svg>
+        </div>
+      </sc-for>
+    </div>
+    <img class="abs in d2" src="/_blob/7ee968c9f8227d8820ef3bf2c345a688" alt="Murid SD menunjuk gelas takar" style="left: 40px; top: 1010px; height: 430px">
+    <div class="abs eq" style="left: 470px; top: 1110px; width: 540px; font-size: 56px">{{ cupText }}</div>
+  </sc-if>
+
+  <!-- 5 · jawaban -->
+  <sc-if value="{{ s5 }}" hint-placeholder-val="{{ false }}">
+    <sc-if value="{{ showFrac }}" hint-placeholder-val="{{ false }}">
+      <div class="abs big pop" style="left: 0; right: 0; top: 380px; text-align: center; font-size: 220px">7/4 kg</div>
+    </sc-if>
+    <sc-if value="{{ showMixed }}" hint-placeholder-val="{{ false }}">
+      <div class="abs big pop" style="left: 0; right: 0; top: 380px; text-align: center; font-size: 220px; color: #1F7FC4">1¾ kg</div>
+    </sc-if>
+    <div class="abs" style="left: 72px; right: 72px; top: 720px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px">
+      <div class="opt" style="justify-content: center; font-size: 38px"><b>A</b></div>
+      <div class="opt" style="{{ optBStyle }}"><b>B</b></div>
+      <div class="opt" style="justify-content: center; font-size: 38px"><b>C</b></div>
+      <div class="opt" style="justify-content: center; font-size: 38px"><b>D</b></div>
+    </div>
+    <sc-if value="{{ showTrick }}" hint-placeholder-val="{{ false }}">
+      <div class="abs in" style="left: 72px; right: 72px; top: 960px; background: #E3F0FA; border-radius: 36px; padding: 48px 52px">
+        <div style="font: 700 26px/1 'Inter Tight', sans-serif; letter-spacing: .07em; color: #0F4E86; margin-bottom: 18px">TRIK CEPAT</div>
+        <p style="font: 700 58px/1.15 'Inter Tight', sans-serif; letter-spacing: -.03em">Samakan penyebut dulu, <span style="font: italic 400 1.05em/1 'DM Serif Display', serif; color: #1F7FC4">baru kurangi.</span></p>
+      </div>
+    </sc-if>
+  </sc-if>
+
+  <!-- 6 · CTA -->
+  <sc-if value="{{ s6 }}" hint-placeholder-val="{{ false }}">
+    <div class="abs big in" style="left: 72px; right: 72px; top: 300px; text-align: center; font-size: 104px; color: #FFFFFF">Mau dibahas soal apa lagi?</div>
+    <div class="abs in d1" style="left: 72px; right: 72px; top: 560px; text-align: center; font: 500 52px/1.2 Inter, sans-serif; color: rgba(255,255,255,0.92)">Tulis di kolom komentar.</div>
+    <img class="abs in d2" src="/_blob/19d043bcffb9458601bbd4ce683a720c" alt="Kakak tentor melambai" style="left: 150px; top: 820px; height: 620px">
+    <img class="abs in d3" src="/_blob/a4487d13b86d13b073d8616e04bacd11" alt="Murid SD berjilbab membaca buku" style="left: 560px; top: 960px; height: 480px">
+    <div class="abs in d4" style="left: 72px; right: 72px; top: 1490px; text-align: center; background: #FFFFFF; border-radius: 30px; padding: 30px 40px; font: 600 42px/1.3 'Inter Tight', sans-serif; color: #1D1D1F">Les privat SD &amp; SMP · <span style="color: #1F7FC4">Tentor datang ke rumah</span></div>
+    <div class="abs in d5" style="left: 72px; right: 72px; top: 1660px; text-align: center; font: 600 34px/1 'Inter Tight', sans-serif; color: #FFFFFF; opacity: 0.85">Langkah Pasti Menuju Prestasi</div>
+  </sc-if>
+
+  <!-- subtitle -->
+  <sc-if value="{{ showSub }}" hint-placeholder-val="{{ true }}">
+    <div class="sub">{{ subtitle }}</div>
+  </sc-if>
+
+  <button class="replay" type="button" onClick="{{ restart }}">Putar ulang</button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1080,"height":1920}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    this.t0 = Date.now();
+    this.iv = setInterval(() => {
+      this.setState({ t: ((Date.now() - this.t0) / 1000) % 60 });
+    }, 100);
+  }
+  componentWillUnmount() {
+    clearInterval(this.iv);
+  }
+  renderVals() {
+    const t = (this.state && this.state.t) || 0;
+    const sc = t < 3.5 ? 1 : t < 9 ? 2 : t < 25 ? 3 : t < 39 ? 4 : t < 49 ? 5 : 6;
+    const onColor = sc === 1 || sc === 6;
+    const split = t >= 11.5, removed = t >= 15.5, s3res = t >= 19;
+    const box = (i) => {
+      const gone = removed && i >= 7;
+      return {
+        style: 'width:' + (split ? 178 : 190) + 'px;height:140px;border-radius:' + (split ? 18 : 0) + 'px;' +
+          'background:' + (gone ? 'transparent' : '#F39A1E') + ';border:4px ' + (gone ? 'dashed #E0A65A' : 'solid #F39A1E') + ';' +
+          'opacity:' + (gone ? 0.45 : 1) + ';transform:translateY(' + (gone ? -26 : 0) + 'px);transition:all .6s ease',
+      };
+    };
+    const taken = t >= 30.5;
+    const cups = [];
+    for (let i = 0; i < 10; i++) {
+      const out = taken && i >= 7;
+      cups.push({ style: 'transition:all .7s ease;transform:' + (out ? 'translateY(-70px) rotate(10deg)' : 'none') + ';opacity:' + (out ? 0.22 : 1) });
+    }
+    const subs = [
+      [3.5, 'Banyak yang jawab 2¼ kg. Padahal salah.'],
+      [9, 'Ibu beli 2½ kilo gula, dipakai ¾ kilo. Sisanya berapa?'],
+      [11.5, 'Cara pertama: lihat gambarnya.'],
+      [15.5, 'Ubah dulu ke perempat. 2½ kilo itu 10 perempat.'],
+      [19, 'Dipakai ¾, berarti 3 perempat diambil.'],
+      [25, 'Sisanya 7 perempat.'],
+      [30.5, 'Cara kedua, untuk anak yang paham lewat praktik: pakai gelas takar ¼ kilo.'],
+      [33.5, 'Isi 10 gelas, lalu ambil 3.'],
+      [39, 'Tinggal 7 gelas, alias 7 perempat kilo.'],
+      [43, '7 perempat sama dengan 1¾ kilo.'],
+      [49, 'Jawabannya B. Samakan penyebut dulu, baru kurangi.'],
+      [60, ''],
+    ];
+    let subtitle = '';
+    for (const [end, text] of subs) { if (t < end) { subtitle = text; break; } }
+    const cupText = t < 30.5 ? '1 gelas = ¼ kg. Ada 10 gelas.' : t < 33.5 ? 'Ambil 3 gelas.' : 'Sisa 7 gelas = 7 perempat.';
+    const bOn = t >= 43;
+    return {
+      reelStyle: 'background:' + (onColor ? 'radial-gradient(120% 80% at 80% 5%,#F8B04A 0%,#F39A1E 55%,#E8860C 100%)' : '#FBF8F3'),
+      progressStyle: 'height:100%;border-radius:8px;background:' + (onColor ? '#FFFFFF' : '#F39A1E') + ';width:' + (t / 60 * 100).toFixed(2) + '%',
+      onColor, onCream: !onColor,
+      s1: sc === 1, s2: sc === 2, s3: sc === 3, s4: sc === 4, s5: sc === 5, s6: sc === 6,
+      split, s3res,
+      rowStyle: 'display:flex;gap:' + (split ? 16 : 0) + 'px;transition:gap .6s ease',
+      row1: [0, 1, 2, 3].map(box), row2: [4, 5, 6, 7].map(box), row3: [8, 9].map(box),
+      cups, cupText,
+      showFrac: t < 41.5, showMixed: t >= 41.5, showTrick: t >= 45,
+      optBStyle: 'justify-content:center;font-size:38px;' + (bOn ? 'background:#1F7FC4;border-color:#1F7FC4;transform:scale(1.08);box-shadow:0 16px 36px rgba(31,127,196,.35)' : ''),
+      showSub: sc !== 6 && subtitle !== '',
+      subtitle,
+      restart: () => { this.t0 = Date.now(); this.setState({ t: 0 }); },
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>04 Ajakan Konsultasi</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=Inter:wght@400;500;600&amp;family=Inter+Tight:wght@400;500;600;700&amp;family=Montserrat:wght@800&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0}
+h1,h3,p,ul{margin:0;padding:0}
+.slide{position:relative;width:1080px;height:1350px;overflow:hidden;padding:200px 96px 150px;font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased}
+.blue{background:radial-gradient(120% 90% at 85% 0%,#3497DC 0%,#1F7FC4 55%,#166AAA 100%);color:#fff}
+.header{position:absolute;top:70px;left:96px;right:96px;display:flex;align-items:center;gap:14px;z-index:6}
+.logo{height:52px}
+.wm{display:flex;flex-direction:column;font-family:Montserrat,sans-serif;font-weight:800;line-height:.92;letter-spacing:.01em}
+.wm1{font-size:27px;color:#fff}
+.wm2{font-size:21.8px;color:#fff;letter-spacing:.035em}
+.page{margin-left:auto;font:600 22px/1 'Inter Tight',sans-serif;opacity:.6}
+.footer{position:absolute;left:96px;bottom:66px;font:500 20px/1 'Inter Tight',sans-serif;opacity:.6;z-index:6}
+.eyebrow{font:600 28px/1.2 'Inter Tight',sans-serif;color:#FFC266;margin-bottom:22px;position:relative;z-index:3}
+.h1{font-family:'Inter Tight',sans-serif;font-weight:700;letter-spacing:-.045em;line-height:.98;margin-bottom:36px;position:relative;z-index:3}
+.h1 em{font:italic 400 1.04em/1 'DM Serif Display',serif;letter-spacing:-.01em;color:#FFC266}
+.lead{font:400 32px/1.42 Inter,sans-serif;letter-spacing:-.01em;color:rgba(255,255,255,.85);position:relative;z-index:3}
+.char{position:absolute}
+.disc{position:absolute;border-radius:50%;z-index:1}
+.cta{display:inline-block;margin-top:40px;padding:26px 40px;border-radius:28px;background:#F39A1E;color:#fff;font:400 24px/1.4 'Inter Tight',sans-serif;position:relative;z-index:3}
+.cta b{font:700 32px/1.3 'Inter Tight',sans-serif;letter-spacing:-.02em}
+</style>
+</helmet>
+<div class="slide blue">
+  <div class="header"><img class="logo" src="/_blob/b82c6701e9cf3e412d1358fce5851ece" alt="Logo Prestama Education"><div class="wm"><span class="wm1">PRESTAMA</span><span class="wm2">EDUCATION</span></div><span class="page">5 / 5</span></div>
+  <div class="eyebrow">Langkah selanjutnya</div>
+  <h1 class="h1" style="font-size: 104px; max-width: 880px">Belum yakin? <em>Kenali bersama kami.</em></h1>
+  <p class="lead" style="max-width: 500px">Tentor Prestama Education membantu memetakan gaya belajar anak sebelum menyusun langkah belajarnya.</p>
+  <div class="cta">Konsultasi via WhatsApp<br><b>[08xx-xxxx-xxxx]</b></div>
+  <div class="disc" style="left: 570px; top: 890px; width: 520px; height: 520px; background: rgba(255,255,255,0.12)"></div>
+  <img class="char" src="/_blob/19d043bcffb9458601bbd4ce683a720c" alt="Kakak tentor melambai" style="left: 542px; top: 710px; height: 640px; z-index: 2">
+  <div class="footer">Langkah Pasti Menuju Prestasi</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1080,"height":1350}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
