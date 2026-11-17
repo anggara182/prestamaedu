@@ -344,6 +344,20 @@
       "w": 1080,
       "x": 0,
       "y": 0
+    },
+    "GRID-SEKARANG.dc.html": {
+      "h": 2720,
+      "title": "Preview grid · urutan sekarang (01 → 09)",
+      "w": 1080,
+      "x": 7040,
+      "y": 0
+    },
+    "GRID-USULAN.dc.html": {
+      "h": 2720,
+      "title": "Preview grid · urutan usulan (warna selang-seling)",
+      "w": 1080,
+      "x": 8200,
+      "y": 0
     }
   },
   "createdOnFiles": {
@@ -367,7 +381,9 @@
     "w2kam",
     "w2sab",
     "kt1",
-    "kinfo"
+    "kinfo",
+    "tgrid",
+    "ngrid"
   ],
   "notes": {
     "kinfo": {
@@ -483,6 +499,22 @@
       "w": 240,
       "x": 0,
       "y": -280
+    },
+    "tgrid": {
+      "kind": "title1",
+      "maxW": 3300,
+      "text": "Preview grid profil · aktivasi",
+      "w": 240,
+      "x": 7040,
+      "y": -280
+    },
+    "ngrid": {
+      "fill": "blue",
+      "size": 24,
+      "w": 900,
+      "x": 9360,
+      "y": 0,
+      "text": "Urutan posting usulan (grid jadi selang-seling: oranye diagonal, biru di sudut)\n\nHari 1: 01 Langkah Pasti · 02 Filosofi\nHari 2: 07 Tentor · 03 Mengapa Prestama\nHari 3: 04 Gaya belajar · 05 Kenali dulu\nHari 4: 08 TKA 2027 · 06 Tantangan #1\nHari 5: 09 Datang ke rumah (paling akhir, jadi pojok kiri atas)\n\nAturan untuk post berikutnya: dua post berturut-turut jangan sewarna, dan post ke-n beda warna dengan post ke-(n−3) (yang ada tepat di atasnya di grid).\n\nReels Bahas Soal #1 (pembahasan Tantangan #1): kalau opsinya ada, jangan tampilkan di grid profil supaya pola 3×3 tetap rapi; videonya tetap ada di tab Reels."
     }
   },
   "order": [
@@ -529,7 +561,9 @@
     "K-TENTOR.dc.html",
     "K-SD.dc.html",
     "K-SMP.dc.html",
-    "K-ORTU.dc.html"
+    "K-ORTU.dc.html",
+    "GRID-SEKARANG.dc.html",
+    "GRID-USULAN.dc.html"
   ],
   "pages": [
     {
