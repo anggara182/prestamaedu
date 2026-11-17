@@ -109,9 +109,18 @@
     },
     "BS01.dc.html": {
       "h": 1920,
-      "title": "Bahas Soal #1 · Reels 60 detik",
+      "title": "Bahas Soal #1 · Prototipe awal (versi lama)",
       "w": 1080,
       "x": 0,
+      "y": 0,
+      "page": "bahas-soal",
+      "is_interactive": true
+    },
+    "BS01-video.dc.html": {
+      "h": 1920,
+      "title": "Bahas Soal #1 · Video final (VO Siti, Reels & Story)",
+      "w": 1080,
+      "x": 2020,
       "y": 0,
       "page": "bahas-soal",
       "is_interactive": true
@@ -163,7 +172,7 @@
       "page": "bahas-soal",
       "fill": "orange",
       "size": "m",
-      "text": "Naskah VO Bahas Soal #1 (60 detik)\n\n0–3,5: Banyak yang jawab 2¼ kg. Padahal salah.\n3,5–9: Ibu beli 2½ kilo gula, dipakai ¾ kilo. Sisanya berapa?\n9–25: Cara pertama: lihat gambarnya. Ubah dulu ke perempat. 2½ kilo itu 10 perempat. Dipakai ¾, berarti 3 perempat diambil. Sisanya 7 perempat.\n25–39: Cara kedua, untuk anak yang paham lewat praktik: pakai gelas takar ¼ kilo. Isi 10 gelas, lalu ambil 3. Tinggal 7 gelas, alias 7 perempat kilo.\n39–49: 7 perempat sama dengan 1¾ kilo. Jawabannya B. Samakan penyebut dulu, baru kurangi.\n49–60: Mau dibahas soal apa lagi? Tulis di kolom komentar. Les privat SD dan SMP, tentor datang ke rumah.\n\nVO idealnya suara tentor asli. Tombol Putar ulang hanya untuk preview di kanvas."
+      "text": "Naskah VO Bahas Soal #1 (VO: Siti lewat ai33, 62,8 detik)\n\nHook: Dua setengah kilo, dikurangi tiga perempat kilo. Banyak yang jawab dua seperempat. Padahal salah!\nSoal: Ibu beli dua setengah kilo gula, terus dipakai tiga perempat kilo buat bikin kue. Sisanya berapa?\nCara 1: Cara pertama, kita lihat gambarnya. Ubah dulu semuanya jadi perempat. Satu kilo itu empat perempat, jadi dua setengah kilo itu sepuluh perempat. Dipakai tiga perempat, berarti tiga kotak kita ambil. Sisanya, tujuh perempat.\nCara 2: Cara kedua, buat anak yang lebih paham lewat praktik. Ambil gelas takar seperempat kilo di dapur. Isi sepuluh gelas, lalu ambil tiga. Tinggal tujuh gelas, alias tujuh perempat kilo.\nJawaban: Tujuh perempat itu sama dengan satu tiga per empat kilo. Jadi jawabannya, B! Triknya: samakan penyebut dulu, baru kurangi.\nCTA: Kamu bener nggak, hayoo? Follow biar nggak ketinggalan materi lain! Prestama Education, langkah pasti menuju prestasi.\n\nSubtitle hanya di bagian pembahasan (latar terang). Layout aman untuk Reels dan Story."
     }
   },
   "order": [
@@ -182,7 +191,8 @@
     "P05-2.dc.html",
     "P08-1.dc.html",
     "P08-2.dc.html",
-    "BS01.dc.html"
+    "BS01.dc.html",
+    "BS01-video.dc.html"
   ],
   "pages": [
     {
