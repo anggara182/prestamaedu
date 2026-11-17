@@ -122,7 +122,7 @@ Tidak perlu antar-jemput ke tempat les.
 Tentor Prestama Education datang langsung ke rumah, sehingga anak belajar di tempat yang paling nyaman baginya. Lebih fleksibel lagi, tersedia juga les privat online dengan pendampingan tentor yang sama.
 
 Konsultasi dan pendaftaran:
-📲 WhatsApp 08xx-xxxx-xxxx ⚠️
+📲 WhatsApp 0857-2926-9143
 📍 Area layanan: [kota/kecamatan] ⚠️
 
 Langkah Pasti Menuju Prestasi ✨

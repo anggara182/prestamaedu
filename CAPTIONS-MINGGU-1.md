@@ -1,6 +1,6 @@
 # Prestama Education · Minggu 1 (setelah 9 post aktivasi)
 
-Desain: kanvas page "Minggu 1". Data yang masih placeholder ditandai ⚠️.
+Desain: kanvas page "Minggu 1". Data yang masih placeholder (area layanan) ditandai ⚠️.
 Hashtag dasar: `#PrestamaEducation #LesPrivat #LesPrivatSD #LesPrivatSMP` + 1–2 hashtag topik.
 
 ---
@@ -25,7 +25,7 @@ Kadang yang terlihat seperti malas sebenarnya tanda anak sedang kesulitan. Kenal
 
 Simpan post ini dan bagikan ke sesama orang tua 📌
 
-Butuh teman diskusi? Konsultasi via WhatsApp di bio. ⚠️ nomor WA
+Butuh teman diskusi? Konsultasi via WhatsApp 0857-2926-9143.
 
 `#ParentingBelajar #TipsOrangTua`
 
@@ -89,7 +89,7 @@ Simpan sebagai panduan belajar 📌
 Tanpa antar-jemput, satu tentor fokus pada satu anak, dengan metode yang disesuaikan gaya belajarnya. Tersedia juga les privat online.
 
 Konsultasi & pendaftaran:
-📲 WhatsApp 08xx-xxxx-xxxx ⚠️
+📲 WhatsApp 0857-2926-9143
 📍 Area layanan: [kota/kecamatan] ⚠️
 
 Langkah Pasti Menuju Prestasi ✨
