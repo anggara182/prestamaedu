@@ -1,7 +1,7 @@
 # Prestama Education · Minggu 1 (setelah 9 post aktivasi)
 
-Desain: kanvas page "Minggu 1". Data yang masih placeholder (area layanan) ditandai ⚠️.
-Hashtag dasar: `#PrestamaEducation #LesPrivat #LesPrivatSD #LesPrivatSMP` + 1–2 hashtag topik.
+Desain: kanvas page "Minggu 1". Area layanan: Kota Jogja dan sekitarnya.
+Hashtag dasar: `#PrestamaEducation #LesPrivatJogja #LesPrivatSD #LesPrivatSMP` + 1–2 hashtag topik.
 
 ---
 
@@ -90,7 +90,7 @@ Tanpa antar-jemput, satu tentor fokus pada satu anak, dengan metode yang disesua
 
 Konsultasi & pendaftaran:
 📲 WhatsApp 0857-2926-9143
-📍 Area layanan: [kota/kecamatan] ⚠️
+📍 Area layanan: Kota Jogja dan sekitarnya (les online bisa dari mana saja)
 
 Langkah Pasti Menuju Prestasi ✨
 

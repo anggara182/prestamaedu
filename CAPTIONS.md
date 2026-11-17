@@ -7,7 +7,7 @@ Gambar ada di `output/` (1080×1350). Bagian bertanda ⚠️ perlu dicek atau di
 
 Hashtag dasar (pakai 3–5 per post):
 `#PrestamaEducation #LesPrivat #LesPrivatSD #LesPrivatSMP #LangkahPastiMenujuPrestasi #GayaBelajarAnak #TKA2027`
-⚠️ Tambahkan hashtag kota, misalnya `#LesPrivat[Kota]`.
+Hashtag kota (pilih 1–2 per post): `#LesPrivatJogja #LesPrivatYogyakarta #BimbelJogja`
 
 ---
 
@@ -123,6 +123,6 @@ Tentor Prestama Education datang langsung ke rumah, sehingga anak belajar di tem
 
 Konsultasi dan pendaftaran:
 📲 WhatsApp 0857-2926-9143
-📍 Area layanan: [kota/kecamatan] ⚠️
+📍 Area layanan: Kota Jogja dan sekitarnya (les online bisa dari mana saja)
 
 Langkah Pasti Menuju Prestasi ✨
