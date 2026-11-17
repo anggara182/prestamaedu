@@ -44,7 +44,8 @@ Les privat yang menyesuaikan anak, bukan sebaliknya.
 
 01: Privat & personal. Satu tentor fokus pada satu murid.
 02: Tentor berpengalaman. Terbiasa mendampingi beragam karakter murid.
-03: Datang ke rumah. Anak belajar di tempat paling nyaman baginya. Tersedia juga online.
+03: Datang ke rumah. Untuk Kota Jogja dan sekitarnya, anak belajar di tempat paling nyaman baginya.
+04: Online dari mana saja. Di luar Jogja? Tetap les privat, lewat layar.
 
 Ingin tahu lebih lanjut? Tim kami siap berdiskusi dengan Ayah dan Bunda. Tautan WhatsApp ada di bio.
 
@@ -123,6 +124,7 @@ Tentor Prestama Education datang langsung ke rumah, sehingga anak belajar di tem
 
 Konsultasi dan pendaftaran:
 📲 WhatsApp 0857-2926-9143
-📍 Area layanan: Kota Jogja dan sekitarnya (les online bisa dari mana saja)
+📍 Les privat ke rumah: Kota Jogja dan sekitarnya
+💻 Di luar Jogja? Bisa les privat online dari mana saja
 
 Langkah Pasti Menuju Prestasi ✨

@@ -10,6 +10,15 @@ Tagline: **Langkah Pasti Menuju Prestasi**. Peran Claude di repo ini: content st
 - Tipografi: judul Inter Tight 700 rapat (gaya Apple), kata kunci DM Serif Display italic. Teks isi Inter/Inter Tight.
 - Kesan: clean, profesional, elegan, well-educated. Hindari props ramai.
 
+## Value pilar (post 03 "Mengapa Prestama")
+
+1. **Privat & personal**: satu tentor fokus pada satu murid, metode sesuai gaya belajarnya.
+2. **Tentor berpengalaman**: terbiasa mendampingi beragam karakter murid.
+3. **Datang ke rumah**: Kota Jogja dan sekitarnya.
+4. **Online dari mana saja**: untuk yang di luar Jogja.
+
+Setiap kali menyebut area layanan Jogja, sebutkan juga opsi online untuk yang di luar Jogja.
+
 ## Karakter
 
 - Rig flat SVG di `char/` (diadaptasi dari cast-bank repo wni), 100% kode, tanpa gambar AI.
@@ -44,5 +53,5 @@ Aturan teknis:
 ## Konten feed
 
 - 9 post aktivasi di kanvas Design (page "Post Aktivasi"), sumber di `canvas/` dan `src/build.mjs`.
-- Caption di `CAPTIONS.md`. WhatsApp konsultasi & pendaftaran: **0857-2926-9143** (link: wa.me/6285729269143). Area layanan: **Kota Jogja dan sekitarnya** (les online dari mana saja); hashtag kota `#LesPrivatJogja`. Data lain yang belum ada tetap placeholder `[...]`, jangan dikarang.
+- Caption di `CAPTIONS.md`. WhatsApp konsultasi & pendaftaran: **0857-2926-9143** (link: wa.me/6285729269143). Area layanan: **Kota Jogja dan sekitarnya** untuk les ke rumah; di luar Jogja lewat les online. Hashtag kota `#LesPrivatJogja`. Data lain yang belum ada tetap placeholder `[...]`, jangan dikarang.
 - Klaim/tanggal (mis. jadwal TKA) harus bersumber; tandai bila belum resmi.
