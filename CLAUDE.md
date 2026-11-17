@@ -72,3 +72,9 @@ Aturan teknis:
 - 9 post aktivasi di kanvas Design (page "Post Aktivasi"), sumber di `canvas/` dan `src/build.mjs`.
 - Caption di `CAPTIONS.md`. WhatsApp konsultasi & pendaftaran: **0857-2926-9143** (link: wa.me/6285729269143). Area layanan: **Kota Jogja dan sekitarnya** untuk les ke rumah; di luar Jogja lewat les online. Hashtag kota `#LesPrivatJogja`. Data lain yang belum ada tetap placeholder `[...]`, jangan dikarang.
 - Klaim/tanggal (mis. jadwal TKA) harus bersumber; tandai bila belum resmi.
+
+## Repliz (penjadwalan)
+
+- Kunci `REPLIZ_ACCESS_KEY`/`REPLIZ_SECRET_KEY` di environment membuka workspace yang juga berisi akun WNI dan akun horor.
+  **Jangan pernah menyentuh akun selain Prestama.** Akun Prestama belum ditautkan (cek 17 Nov 2026).
+- Sebelum menjadwalkan apa pun, kirim usulan jadwal (tanggal, jam, akun) dan tunggu persetujuan.
