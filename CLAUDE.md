@@ -19,6 +19,11 @@ Tagline: **Langkah Pasti Menuju Prestasi**. Peran Claude di repo ini: content st
 
 Setiap kali menyebut area layanan Jogja, sebutkan juga opsi online untuk yang di luar Jogja.
 
+## Nada konten
+
+- Selalu positif dan memberdayakan. **Jangan pernah** terkesan mengejek, menyindir, atau menyalahkan orang tua maupun anak
+  (tidak ada format "jangan bilang X", tidak ada kalimat merendahkan yang dicoret). Tawarkan hal yang bisa langsung dipraktikkan.
+
 ## Karakter
 
 - Rig flat SVG di `char/` (diadaptasi dari cast-bank repo wni), 100% kode, tanpa gambar AI.
