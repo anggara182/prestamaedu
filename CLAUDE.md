@@ -33,6 +33,8 @@ Setiap kali menyebut area layanan Jogja, sebutkan juga opsi online untuk yang di
 - Teks tidak boleh menutupi wajah.
 - **Stok karakter (20):** `char/cast.tsx` (tentor, murid SD/SMP seragam/Pramuka/baju rumah, orang tua). `render-cast.tsx` menghasilkan 6 pose × med/full
   ke `char/out-cast/` dan lembar per grup (kanvas page "Karakter"). Set/properti adegan bersama di `char/sets.tsx`.
+- **Warna grid selang-seling** (disetujui): dua post berturut-turut tidak boleh sewarna (oranye/cream/biru), dan tiap post
+  beda warna dengan post 3 sebelumnya (yang tepat di atasnya di grid). Cover Reels diatur warnanya untuk menjaga pola.
 - **Komposisi feed** (dari referensi adrian): karakter/adegan jadi pusat frame (40–60%), judul pendek dan besar, satu properti yang bercerita,
   bingkai brand konsisten (logo atas, tagline/kontak bawah).
 - Adegan still real-life (kamar belajar, teras rumah) untuk post feed: `char/render-scenes-w1.tsx` → `assets/char/scene-*.svg`. Dipakai sebagai tile bersudut bulat (radius 36) di bawah judul. Siku duduk di meja pakai `elbows` manual supaya tidak mekar ke samping.

@@ -2,7 +2,16 @@
 
 Les privat SD & SMP. Tentor datang ke rumah, atau belajar online. Metode menyesuaikan gaya belajar tiap anak.
 
-Urutan upload: 01 → 09 (post 09 akan berada di pojok kiri atas grid).
+Urutan upload (disetujui, supaya warna grid selang-seling): **01 → 02 → 07 → 03 → 04 → 05 → 08 → 06 → 09**.
+Post 09 paling akhir, jadi ada di pojok kiri atas grid. Preview: `output/preview/grid-urutan-usulan.png`.
+
+| Hari | 11.30 | 19.00 |
+|---|---|---|
+| 1 | 01 · Langkah Pasti | 02 · Filosofi |
+| 2 | 07 · Tentor | 03 · Mengapa Prestama |
+| 3 | 04 · Gaya belajar | 05 · Kenali dulu |
+| 4 | 08 · TKA 2027 | 06 · Tantangan #1 |
+| 5 | 🎬 Bahas Soal #1 (cover biru) | 09 · Datang ke rumah |
 Gambar ada di `output/` (1080×1350). Bagian bertanda ⚠️ perlu dicek atau diisi data asli.
 
 Hashtag dasar (pakai 3–5 per post):
