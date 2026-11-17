@@ -1,0 +1,46 @@
+# Prestama Education: konten Instagram
+
+Les privat SD & SMP. Tentor datang ke rumah, atau online. Value utama: metode menyesuaikan gaya belajar tiap anak.
+Tagline: **Langkah Pasti Menuju Prestasi**. Peran Claude di repo ini: content strategist, copywriter, graphic designer.
+
+## Brand (sudah disetujui)
+
+- Palet dari logo: oranye `#F39A1E`, biru `#1F7FC4`, biru gelap `#0F4E86`, cream `#FBF8F3`, ink `#1D1D1F`.
+- Wordmark: PRESTAMA (oranye) di atas EDUCATION (biru), Montserrat 800. Di latar oranye/biru: wordmark dan logo **putih semua**.
+- Tipografi: judul Inter Tight 700 rapat (gaya Apple), kata kunci DM Serif Display italic. Teks isi Inter/Inter Tight.
+- Kesan: clean, profesional, elegan, well-educated. Hindari props ramai.
+
+## Karakter
+
+- Rig flat SVG di `char/` (diadaptasi dari cast-bank repo wni), 100% kode, tanpa gambar AI.
+- Murid SD (putih-merah, dasi), SMP (putih-biru, celana panjang), kakak tentor berhijab.
+- **Karakter berhijab wajib menutup aurat:** kerudung menutup leher sampai dada, lengan panjang, rok panjang, kaki bersepatu.
+- Framing bervariasi (close-up, medium, full) dan pose sesuai konteks. Skala konsisten; medium shot menempel ke tepi bawah frame.
+- Teks tidak boleh menutupi wajah.
+
+## Template video BAHAS SOAL (Reels + Story) — final, ikuti persis
+
+Referensi: `video/src/BahasSoal01.tsx`, output `output/video/bahas-soal-01.mp4`, detail di `PILAR-BAHAS-SOAL.md`.
+
+1. **Hook** (latar oranye, tanpa subtitle): angka soal muncul per kata, jawaban jebakan dicoret + cap SALAH. Karakter murid boleh.
+2. **Soal** (latar terang): kartu soal di atas, pilihan A–D tepat di bawah kartu.
+3. **Cara 1 · Lihat gambarnya**: diagram animasi (mis. batang pecahan). Tanpa karakter, tanpa keterangan "untuk anak visual".
+4. **Cara 2 · Coba langsung**: VO langsung "Cara kedua. …" (tanpa kalimat pengantar). Benda nyata (mis. gelas takar). Tanpa karakter, hasil di tengah.
+5. **Jawaban**: angka hasil besar, pilihan A–D muncul lalu jawaban menyala + confetti, lalu kartu "Trik cepat".
+6. **CTA** (latar oranye, tanpa subtitle, elemen minimal, di tengah): "Hayo, kamu tadi bener nggak?" → tombol Follow ditekan jadi Following → "biar nggak ketinggalan materi lain". Tentor + murid di bawah, muncul sejak awal CTA. **Tanpa** pill layanan, logo besar, atau slogan.
+
+Aturan teknis:
+- 1080×1920, 30 fps, ±55–60 detik, −14 LUFS. Area aman gabungan Reels & Story: konten penting di y 260–1580, sisi kanan bawah bebas untuk ikon Reels. Tidak ada progress bar buatan.
+- Header tetap: pill `BAHAS SOAL #N` kiri + wordmark kanan, di y ±270.
+- **Subtitle hanya di bagian pembahasan (latar terang)**: gaya Apple (kata muncul dari blur), bold biru gelap `#0F4E86`, tanpa kotak, maks 4 kata per baris, di y ±1495.
+- Semua animasi dikunci ke timing kata VO.
+- Latar terang: cream polos dengan gradasi halus, tanpa lingkaran dekoratif.
+- VO: ai33, suara **Siti** (`elevenlabs_WAotVoK2Yv2ufjocfYYs`), speed 1.05, seluruh naskah satu take. Timing kata via ElevenLabs forced alignment.
+  Patuhi antrean ai33 bersama: cek task pending (`/v3/tasks`) sebelum submit, jarak submit ≥15 detik.
+- Musik: instrumental ceria, di-duck otomatis di bawah VO. SFX ringan (pop, whoosh, ding).
+
+## Konten feed
+
+- 9 post aktivasi di kanvas Design (page "Post Aktivasi"), sumber di `canvas/` dan `src/build.mjs`.
+- Caption di `CAPTIONS.md`. Data yang belum ada (nomor WA, area layanan) tetap placeholder `[...]`, jangan dikarang.
+- Klaim/tanggal (mis. jadwal TKA) harus bersumber; tandai bila belum resmi.
