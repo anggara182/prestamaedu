@@ -44,10 +44,11 @@ Jawaban: **C** (jangan ditulis di caption).
 ---
 
 ## Kamis · Bahas Soal #2 (Reels + Story)
-Naskah ada di sticky note biru di kanvas (template video final). ⚠️ produksi video menunggu oke.
+Video: `output/video/bahas-soal-02.mp4` (71 detik, VO Siti, panel ilustrasi). Naskah di sticky note biru di kanvas.
 
 Caption:
-Jawaban Tantangan #2 ada di sini! Banyak yang terkecoh karena gagasan utama nggak selalu ada di kalimat pertama 👀
+Gagasan utama pasti di kalimat pertama? Belum tentu! 👀
+Ini pembahasan Tantangan #2, lengkap dengan paragraf induktif dan deduktif.
 Simpan buat latihan TKA, dan follow biar nggak ketinggalan materi lain.
 
 `#BahasSoal #TKA2027 #LesPrivatSD`

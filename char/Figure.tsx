@@ -100,6 +100,7 @@ export type Look = {
   longPants?: boolean;
   longSleeve?: boolean;
   longSkirt?: boolean;
+  casual?: boolean; // kaos at home: round neckline, no collar/badge
   tie?: string;
   tieShade?: string;
 };
@@ -636,11 +637,17 @@ export const Figure: React.FC<{ look: Look; rig: Rig }> = ({ look, rig }) => {
     <g>
       <path d={`M${-SH} ${shY + 20} Q${-SH} ${shY} ${-SH + 30} ${shY - 6} L${SH - 30} ${shY - 6} Q${SH} ${shY} ${SH} ${shY + 20} L84 ${hipY - 40} L-84 ${hipY - 40}Z`} fill={look.shirt} />
       <path d={`M${SH - 40} ${shY} Q${SH} ${shY} ${SH} ${shY + 20} L84 ${hipY - 40} L44 ${hipY - 40}Z`} fill={look.shirtShade} opacity="0.7" />
-      <path d={`M-40 ${shY - 6} L0 ${shY + 50} L40 ${shY - 6}`} fill="none" stroke={look.shirtShade} strokeWidth="5" />
-      <path d={`M-44 ${shY - 8} L-8 ${shY + 44} L-60 ${shY + 30}Z`} fill="#fff" stroke={look.shirtShade} strokeWidth="3" />
-      <path d={`M44 ${shY - 8} L8 ${shY + 44} L60 ${shY + 30}Z`} fill="#fff" stroke={look.shirtShade} strokeWidth="3" />
-      <line x1="0" y1={shY + 52} x2="0" y2={hipY - 44} stroke={look.shirtShade} strokeWidth="3" />
-      <rect x="30" y={shY + 70} width="44" height="15" rx="2" fill={look.tie ?? "#C62828"} />
+      {look.casual ? (
+        <path d={`M-38 ${shY - 6} Q0 ${shY + 30} 38 ${shY - 6}`} fill={look.skin} stroke={look.shirtShade} strokeWidth="6" />
+      ) : (
+        <>
+          <path d={`M-40 ${shY - 6} L0 ${shY + 50} L40 ${shY - 6}`} fill="none" stroke={look.shirtShade} strokeWidth="5" />
+          <path d={`M-44 ${shY - 8} L-8 ${shY + 44} L-60 ${shY + 30}Z`} fill="#fff" stroke={look.shirtShade} strokeWidth="3" />
+          <path d={`M44 ${shY - 8} L8 ${shY + 44} L60 ${shY + 30}Z`} fill="#fff" stroke={look.shirtShade} strokeWidth="3" />
+          <line x1="0" y1={shY + 52} x2="0" y2={hipY - 44} stroke={look.shirtShade} strokeWidth="3" />
+          <rect x="30" y={shY + 70} width="44" height="15" rx="2" fill={look.tie ?? "#C62828"} />
+        </>
+      )}
       {look.tie ? (
         <g>
           <path d={`M-15 ${shY + 30} L15 ${shY + 30} L10 ${shY + 58} L-10 ${shY + 58}Z`} fill={look.tieShade ?? look.tie} />

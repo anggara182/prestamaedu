@@ -22,10 +22,11 @@ Tagline: **Langkah Pasti Menuju Prestasi**. Peran Claude di repo ini: content st
 
 Referensi: `video/src/BahasSoal01.tsx`, output `output/video/bahas-soal-01.mp4`, detail di `PILAR-BAHAS-SOAL.md`.
 
-1. **Hook** (latar oranye, tanpa subtitle): angka soal muncul per kata, jawaban jebakan dicoret + cap SALAH. Karakter murid boleh.
+1. **Hook** (latar oranye, tanpa subtitle): **jangan kaitkan dengan pilihan A–D.** Pakai mitos/anggapan umum yang dibantah, mis. "Gagasan utama pasti ada di kalimat pertama. Yakin? Belum tentu!" Kata kunci mitos dicoret + cap (BELUM TENTU!/SALAH). Karakter murid boleh.
 2. **Soal** (latar terang): kartu soal di atas, pilihan A–D tepat di bawah kartu.
-3. **Cara 1 · Lihat gambarnya**: diagram animasi (mis. batang pecahan). Tanpa karakter, tanpa keterangan "untuk anak visual".
-4. **Cara 2 · Coba langsung**: VO langsung "Cara kedua. …" (tanpa kalimat pengantar). Benda nyata (mis. gelas takar). Tanpa karakter, hasil di tengah.
+3. **Cara 1 · Lihat polanya/gambarnya**: **pakai ilustrasi atau adegan, jangan terasa textbook.** Mis. panel komik per kalimat soal (Dika menyiram, memupuk, …) atau diagram benda nyata. Tanpa karakter "presenter", tanpa keterangan "untuk anak visual". Karakter di dalam ilustrasi cerita boleh.
+4. **Cara 2 · Coba langsung**: VO langsung "Cara kedua. …" (tanpa kalimat pengantar). Benda nyata/aktivitas (mis. gelas takar, memberi judul = sampul buku cerita). Hasil di tengah.
+   **Penjelasan tetap komprehensif:** sebutkan konsep/istilahnya (mis. rincian vs kesimpulan, paragraf induktif vs deduktif) dengan visual pendukung (diagram sederhana).
 5. **Jawaban**: angka hasil besar, pilihan A–D muncul lalu jawaban menyala + confetti, lalu kartu "Trik cepat".
 6. **CTA** (latar oranye, tanpa subtitle, elemen minimal, di tengah): "Hayo, kamu tadi bener nggak?" → tombol Follow ditekan jadi Following → "biar nggak ketinggalan materi lain". Tentor + murid di bawah, muncul sejak awal CTA. **Tanpa** pill layanan, logo besar, atau slogan.
 
