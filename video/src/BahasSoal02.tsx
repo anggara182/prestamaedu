@@ -471,7 +471,7 @@ const Jawab: React.FC = () => {
 /* ---------- scene 6: CTA ---------- */
 const Cta: React.FC = () => {
   const t = useT();
-  const head = ["Hayo,", "kamu", "tadi", "bener", "nggak?"];
+  const head = ["Jawabanmu", "tadi", "bener", "nggak?"];
   const tFollow = at("l6", "Follow");
   const btn = pop(t, tFollow - 0.15);
   const tTap = tFollow + 0.4;

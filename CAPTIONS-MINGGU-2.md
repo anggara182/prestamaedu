@@ -77,7 +77,7 @@ Apa pun tipenya, cara belajarnya bisa disesuaikan. Itu yang selalu dicari tentor
 
 ---
 
-## Sabtu · 🎬 Trik Kilat #1 (Reels + Story, 27 dtk)
+## Sabtu · 🎬 Trik Kilat #1 (Reels + Story, 35 dtk, 3 contoh: 9×3, 9×7, 9×9)
 Video: `output/video/trik-kilat-01.mp4`
 
 Perkalian 9 pakai jari, bisa banget! ✋🤚

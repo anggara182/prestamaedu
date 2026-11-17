@@ -9,10 +9,10 @@ Komponen bersama: `video/src/kit.tsx` (header, subtitle, tombol Follow, musik, S
 |---|---|---|---|---|
 | Senin | **Tips Ngajar di Rumah** | `TIPS NGAJAR #N` | Semi-parenting tapi akademik: cara Bunda menemani anak belajar satu materi. Hook masalah → contoh soal → 3 langkah → ringkasan → CTA simpan + follow | `TipsNgajar01.tsx` (soal cerita) |
 | Kamis | **Bahas Soal** | `BAHAS SOAL #N` | Template final di `CLAUDE.md`. Pasangan Tantangan feed hari Rabu | `BahasSoal03.tsx` |
-| Sabtu | **Trik Kilat** | `TRIK KILAT #N` | 20–30 dtk, satu trik, demo close-up, CTA: coba soal di komentar + follow | `TrikKilat01.tsx` (perkalian 9 pakai jari) |
+| Sabtu | **Trik Kilat** | `TRIK KILAT #N` | ±35 dtk, satu trik, **3 contoh** demo close-up (penanda ●●●), CTA: coba soal di komentar + follow | `TrikKilat01.tsx` (perkalian 9 pakai jari: 9×3, 9×7, 9×9) |
 
 Satu tema per minggu menyatukan ketiganya (Minggu 2: soal cerita).
-Nada selalu positif: tidak menyalahkan orang tua atau anak.
+Nada selalu positif: tidak menyalahkan orang tua atau anak. Jangan pakai kata "hayo" di VO (pelafalannya aneh).
 
 ## Produksi
 
@@ -27,4 +27,5 @@ dan normalisasi seperti di `README.md`.
 |---|---|
 | Tips Ngajar #1 | 864 |
 | Bahas Soal #3 | 807 |
-| Trik Kilat #1 | 422 |
+| Trik Kilat #1 | 422 (v1) + 526 (v2, 3 contoh) |
+| CTA Bahas Soal tanpa "hayo" (disambung ke #1–#3) | 78 |

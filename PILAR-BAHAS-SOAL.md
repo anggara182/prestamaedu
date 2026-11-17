@@ -26,7 +26,7 @@ Tag seri di kiri atas: `BAHAS SOAL #N`.
 3. **Cara 1, visual (8–25 dtk):** diagram animasi, misalnya batang pecahan.
 4. **Cara 2, praktik (25–40 dtk):** benda nyata, misalnya gelas takar di dapur. Langsung masuk ("Cara kedua. Ambil…"), tanpa kalimat pengantar.
 5. **Jawaban + trik cepat (40–50 dtk):** jawaban dan satu kalimat trik yang mudah diingat.
-6. **CTA (±5 dtk):** "Hayo, kamu tadi bener nggak? Follow biar nggak ketinggalan materi lain!" Elemen minimal di tengah: judul + tombol Follow yang ditekan, karakter di bawah. Tanpa pill layanan, logo besar, atau slogan.
+6. **CTA (±5 dtk):** "Jawabanmu tadi bener nggak? Follow biar nggak ketinggalan materi lain!" Elemen minimal di tengah: judul + tombol Follow yang ditekan, karakter di bawah. Tanpa pill layanan, logo besar, atau slogan.
 
 Aturan visual: karakter hanya di hook dan CTA, bagian pembahasan bersih tanpa karakter. Subtitle hanya di bagian pembahasan (latar terang). Layout aman untuk Reels dan Story.
 
@@ -63,7 +63,7 @@ Soal dari post Tantangan #1: *Ibu membeli 2½ kg gula, memakai ¾ kg. Sisa?* Jaw
 | 8–24 | Batang: 2½ kg dipecah jadi 10 kotak seperempat, 3 kotak menghilang, sisa 7 kotak | "Ubah dulu ke perempat. 2½ itu 10 perempat. Dipakai 3, sisa 7 perempat." |
 | 24–38 | Karakter murid menuang gula ke 10 gelas takar kecil, 3 gelas diambil | "Kalau anakmu lebih paham lewat praktik, pakai gelas takar di dapur." |
 | 38–48 | 7/4 berubah jadi 1¾, pilihan B menyala | "7 perempat sama dengan 1¾ kilo. Jawabannya B." |
-| 51–56 | "Hayo, kamu tadi bener nggak?" di tengah, tombol Follow berubah jadi Following, tentor dan murid di bawah | "Hayo, kamu tadi bener nggak? Follow biar nggak ketinggalan materi lain!" |
+| 51–56 | "Jawabanmu tadi bener nggak?" di tengah, tombol Follow berubah jadi Following, tentor dan murid di bawah | "Jawabanmu tadi bener nggak? Follow biar nggak ketinggalan materi lain!" |
 
 Caption: hook + "Simpan buat latihan TKA" + pertanyaan komentar + 3 hashtag (`#BahasSoal #TKA2027 #LesPrivatSD`).
 

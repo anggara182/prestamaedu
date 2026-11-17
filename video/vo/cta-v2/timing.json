@@ -1,0 +1,73 @@
+{
+ "total": 6.52,
+ "segments": [
+  {
+   "id": "l6",
+   "start": 0.24,
+   "end": 4.72
+  }
+ ],
+ "words": [
+  {
+   "w": "Jawabanmu",
+   "s": 0.24,
+   "e": 0.78,
+   "line": "l6"
+  },
+  {
+   "w": "tadi",
+   "s": 0.82,
+   "e": 1.22,
+   "line": "l6"
+  },
+  {
+   "w": "bener",
+   "s": 1.56,
+   "e": 1.8,
+   "line": "l6"
+  },
+  {
+   "w": "nggak?",
+   "s": 1.86,
+   "e": 2.06,
+   "line": "l6"
+  },
+  {
+   "w": "Follow",
+   "s": 2.46,
+   "e": 2.88,
+   "line": "l6"
+  },
+  {
+   "w": "biar",
+   "s": 3.08,
+   "e": 3.24,
+   "line": "l6"
+  },
+  {
+   "w": "nggak",
+   "s": 3.28,
+   "e": 3.44,
+   "line": "l6"
+  },
+  {
+   "w": "ketinggalan",
+   "s": 3.46,
+   "e": 3.98,
+   "line": "l6"
+  },
+  {
+   "w": "materi",
+   "s": 4.019,
+   "e": 4.36,
+   "line": "l6"
+  },
+  {
+   "w": "lain!",
+   "s": 4.4,
+   "e": 4.72,
+   "line": "l6"
+  }
+ ],
+ "voice": "ai33 elevenlabs_WAotVoK2Yv2ufjocfYYs (Siti)"
+}

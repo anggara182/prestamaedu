@@ -52,7 +52,7 @@ Referensi: `video/src/BahasSoal01.tsx`, output `output/video/bahas-soal-01.mp4`,
 4. **Cara 2 · Coba langsung**: VO langsung "Cara kedua. …" (tanpa kalimat pengantar). Benda nyata/aktivitas (mis. gelas takar, memberi judul = sampul buku cerita). Hasil di tengah.
    **Penjelasan tetap komprehensif:** sebutkan konsep/istilahnya (mis. rincian vs kesimpulan, paragraf induktif vs deduktif) dengan visual pendukung (diagram sederhana).
 5. **Jawaban**: angka hasil besar, pilihan A–D muncul lalu jawaban menyala + confetti, lalu kartu "Trik cepat".
-6. **CTA** (latar oranye, tanpa subtitle, elemen minimal, di tengah): "Hayo, kamu tadi bener nggak?" → tombol Follow ditekan jadi Following → "biar nggak ketinggalan materi lain". Tentor + murid di bawah, muncul sejak awal CTA. **Tanpa** pill layanan, logo besar, atau slogan.
+6. **CTA** (latar oranye, tanpa subtitle, elemen minimal, di tengah): "Jawabanmu tadi bener nggak?" (**jangan pakai "hayo"**, pelafalan TTS-nya aneh) → tombol Follow ditekan jadi Following → "biar nggak ketinggalan materi lain". Tentor + murid di bawah, muncul sejak awal CTA. **Tanpa** pill layanan, logo besar, atau slogan.
 
 Aturan teknis:
 - 1080×1920, 30 fps, ±55–60 detik, −14 LUFS. Area aman gabungan Reels & Story: konten penting di y 260–1580, sisi kanan bawah bebas untuk ikon Reels. Tidak ada progress bar buatan.

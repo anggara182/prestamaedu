@@ -2,6 +2,56 @@
   "v": 3,
   "attachments": {},
   "boards": {
+    "BS01-video.dc.html": {
+      "h": 1920,
+      "is_interactive": true,
+      "page": "bahas-soal",
+      "title": "Bahas Soal #1 · Video final (VO Siti, Reels & Story)",
+      "w": 1080,
+      "x": 2020,
+      "y": 0
+    },
+    "BS01.dc.html": {
+      "h": 1920,
+      "is_interactive": true,
+      "page": "bahas-soal",
+      "title": "Bahas Soal #1 · Prototipe awal (versi lama)",
+      "w": 1080,
+      "x": 0,
+      "y": 0
+    },
+    "K-ORTU.dc.html": {
+      "h": 750,
+      "page": "karakter",
+      "title": "Orang tua · 4 karakter",
+      "w": 1280,
+      "x": 1050,
+      "y": 1660
+    },
+    "K-SD.dc.html": {
+      "h": 750,
+      "page": "karakter",
+      "title": "Murid SD · 7 karakter",
+      "w": 2210,
+      "x": 0,
+      "y": 830
+    },
+    "K-SMP.dc.html": {
+      "h": 750,
+      "page": "karakter",
+      "title": "Murid SMP · 3 karakter",
+      "w": 970,
+      "x": 0,
+      "y": 1660
+    },
+    "K-TENTOR.dc.html": {
+      "h": 750,
+      "page": "karakter",
+      "title": "Tentor · 6 karakter",
+      "w": 1900,
+      "x": 0,
+      "y": 0
+    },
     "Main.dc.html": {
       "h": 1350,
       "title": "01 · Langkah Pasti",
@@ -107,243 +157,193 @@
       "x": 5800,
       "y": 0
     },
-    "BS01.dc.html": {
-      "h": 1920,
-      "title": "Bahas Soal #1 · Prototipe awal (versi lama)",
-      "w": 1080,
-      "x": 0,
-      "y": 0,
-      "page": "bahas-soal",
-      "is_interactive": true
-    },
-    "BS01-video.dc.html": {
-      "h": 1920,
-      "title": "Bahas Soal #1 · Video final (VO Siti, Reels & Story)",
-      "w": 1080,
-      "x": 2020,
-      "y": 0,
-      "page": "bahas-soal",
-      "is_interactive": true
-    },
-    "W1-SEN.dc.html": {
-      "h": 1350,
-      "title": "Senin · Motivasi",
-      "w": 1080,
-      "x": 0,
-      "y": 0,
-      "page": "minggu-1"
-    },
-    "W1-SEL-1.dc.html": {
-      "h": 1350,
-      "title": "Selasa · 1/7 Cover",
-      "w": 1080,
-      "x": 1160,
-      "y": 0,
-      "page": "minggu-1"
-    },
-    "W1-SEL-2.dc.html": {
-      "h": 1350,
-      "title": "Selasa · 2/7 Tanda 1 · PR lama",
-      "w": 1080,
-      "x": 2320,
-      "y": 0,
-      "page": "minggu-1"
-    },
-    "W1-SEL-3.dc.html": {
-      "h": 1350,
-      "title": "Selasa · 3/7 Tanda 2 · Menghindari",
-      "w": 1080,
-      "x": 3480,
-      "y": 0,
-      "page": "minggu-1"
-    },
-    "W1-RAB.dc.html": {
-      "h": 1350,
-      "title": "Rabu · Tantangan #2",
-      "w": 1080,
-      "x": 9280,
-      "y": 0,
-      "page": "minggu-1"
-    },
     "W1-JUM-1.dc.html": {
       "h": 1350,
+      "page": "minggu-1",
       "title": "Jumat · 1/2 Mitos",
       "w": 1080,
       "x": 0,
-      "y": 1770,
-      "page": "minggu-1"
+      "y": 1770
     },
     "W1-JUM-2.dc.html": {
       "h": 1350,
+      "page": "minggu-1",
       "title": "Jumat · 2/2 Fakta",
       "w": 1080,
       "x": 1160,
-      "y": 1770,
-      "page": "minggu-1"
-    },
-    "W1-SAB-1.dc.html": {
-      "h": 1350,
-      "title": "Sabtu · 1/3 Cover",
-      "w": 1080,
-      "x": 2320,
-      "y": 1770,
-      "page": "minggu-1"
-    },
-    "W1-SAB-2.dc.html": {
-      "h": 1350,
-      "title": "Sabtu · 2/3 Matematika",
-      "w": 1080,
-      "x": 3480,
-      "y": 1770,
-      "page": "minggu-1"
-    },
-    "W1-SAB-3.dc.html": {
-      "h": 1350,
-      "title": "Sabtu · 3/3 Bahasa Indonesia",
-      "w": 1080,
-      "x": 4640,
-      "y": 1770,
-      "page": "minggu-1"
-    },
-    "W1-MIN.dc.html": {
-      "h": 1350,
-      "title": "Minggu · Soft promo",
-      "w": 1080,
-      "x": 5800,
-      "y": 1770,
-      "page": "minggu-1"
+      "y": 1770
     },
     "W1-KAM-video.dc.html": {
       "h": 1920,
+      "is_interactive": true,
+      "page": "minggu-1",
       "title": "Kamis · Bahas Soal #2 (video, VO Siti)",
       "w": 1080,
       "x": 11420,
-      "y": 0,
+      "y": 0
+    },
+    "W1-MIN.dc.html": {
+      "h": 1350,
       "page": "minggu-1",
-      "is_interactive": true
+      "title": "Minggu · Soft promo",
+      "w": 1080,
+      "x": 5800,
+      "y": 1770
+    },
+    "W1-RAB.dc.html": {
+      "h": 1350,
+      "page": "minggu-1",
+      "title": "Rabu · Tantangan #2",
+      "w": 1080,
+      "x": 9280,
+      "y": 0
+    },
+    "W1-SAB-1.dc.html": {
+      "h": 1350,
+      "page": "minggu-1",
+      "title": "Sabtu · 1/3 Cover",
+      "w": 1080,
+      "x": 2320,
+      "y": 1770
+    },
+    "W1-SAB-2.dc.html": {
+      "h": 1350,
+      "page": "minggu-1",
+      "title": "Sabtu · 2/3 Matematika",
+      "w": 1080,
+      "x": 3480,
+      "y": 1770
+    },
+    "W1-SAB-3.dc.html": {
+      "h": 1350,
+      "page": "minggu-1",
+      "title": "Sabtu · 3/3 Bahasa Indonesia",
+      "w": 1080,
+      "x": 4640,
+      "y": 1770
+    },
+    "W1-SEL-1.dc.html": {
+      "h": 1350,
+      "page": "minggu-1",
+      "title": "Selasa · 1/7 Cover",
+      "w": 1080,
+      "x": 1160,
+      "y": 0
+    },
+    "W1-SEL-2.dc.html": {
+      "h": 1350,
+      "page": "minggu-1",
+      "title": "Selasa · 2/7 Tanda 1 · PR lama",
+      "w": 1080,
+      "x": 2320,
+      "y": 0
+    },
+    "W1-SEL-3.dc.html": {
+      "h": 1350,
+      "page": "minggu-1",
+      "title": "Selasa · 3/7 Tanda 2 · Menghindari",
+      "w": 1080,
+      "x": 3480,
+      "y": 0
     },
     "W1-SEL-4.dc.html": {
       "h": 1350,
+      "page": "minggu-1",
       "title": "Selasa · 4/7 Tanda 3 · Nilai turun",
       "w": 1080,
       "x": 4640,
-      "y": 0,
-      "page": "minggu-1"
+      "y": 0
     },
     "W1-SEL-5.dc.html": {
       "h": 1350,
+      "page": "minggu-1",
       "title": "Selasa · 5/7 Tanda 4 · Nggak bisa",
       "w": 1080,
       "x": 5800,
-      "y": 0,
-      "page": "minggu-1"
+      "y": 0
     },
     "W1-SEL-6.dc.html": {
       "h": 1350,
+      "page": "minggu-1",
       "title": "Selasa · 6/7 Tanda 5 · Frustrasi",
       "w": 1080,
       "x": 6960,
-      "y": 0,
-      "page": "minggu-1"
+      "y": 0
     },
     "W1-SEL-7.dc.html": {
       "h": 1350,
+      "page": "minggu-1",
       "title": "Selasa · 7/7 Langkah",
       "w": 1080,
       "x": 8120,
-      "y": 0,
-      "page": "minggu-1"
+      "y": 0
     },
-    "W2-SEN-video.dc.html": {
-      "h": 1920,
-      "title": "Senin · 🎬 Tips Ngajar #1 (Reels, 53 dtk)",
+    "W1-SEN.dc.html": {
+      "h": 1350,
+      "page": "minggu-1",
+      "title": "Senin · Motivasi",
       "w": 1080,
       "x": 0,
-      "y": 0,
-      "page": "minggu-2",
-      "is_interactive": true
-    },
-    "W2-SEL.dc.html": {
-      "h": 1350,
-      "title": "Selasa · Sudut belajar",
-      "w": 1080,
-      "x": 1160,
-      "y": 0,
-      "page": "minggu-2"
-    },
-    "W2-RAB.dc.html": {
-      "h": 1350,
-      "title": "Rabu · Tantangan #3",
-      "w": 1080,
-      "x": 2320,
-      "y": 0,
-      "page": "minggu-2"
-    },
-    "W2-KAM-video.dc.html": {
-      "h": 1920,
-      "title": "Kamis · 🎬 Bahas Soal #3 (Reels, 51 dtk)",
-      "w": 1080,
-      "x": 3480,
-      "y": 0,
-      "page": "minggu-2",
-      "is_interactive": true
+      "y": 0
     },
     "W2-JUM.dc.html": {
       "h": 1350,
+      "page": "minggu-2",
       "title": "Jumat · Kuis tipe anak",
       "w": 1080,
       "x": 4640,
-      "y": 0,
-      "page": "minggu-2"
+      "y": 0
     },
-    "W2-SAB-video.dc.html": {
+    "W2-KAM-video.dc.html": {
       "h": 1920,
-      "title": "Sabtu · 🎬 Trik Kilat #1 (Reels, 27 dtk)",
-      "w": 1080,
-      "x": 5800,
-      "y": 0,
+      "is_interactive": true,
       "page": "minggu-2",
-      "is_interactive": true
+      "title": "Kamis · 🎬 Bahas Soal #3 (Reels, 51 dtk)",
+      "w": 1080,
+      "x": 3480,
+      "y": 0
     },
     "W2-MIN.dc.html": {
       "h": 1350,
+      "page": "minggu-2",
       "title": "Minggu · Les online",
       "w": 1080,
       "x": 6960,
-      "y": 0,
-      "page": "minggu-2"
+      "y": 0
     },
-    "K-TENTOR.dc.html": {
-      "h": 750,
-      "title": "Tentor · 6 karakter",
-      "w": 1900,
+    "W2-RAB.dc.html": {
+      "h": 1350,
+      "page": "minggu-2",
+      "title": "Rabu · Tantangan #3",
+      "w": 1080,
+      "x": 2320,
+      "y": 0
+    },
+    "W2-SAB-video.dc.html": {
+      "h": 1920,
+      "is_interactive": true,
+      "page": "minggu-2",
+      "title": "Sabtu · 🎬 Trik Kilat #1 (Reels, 35 dtk)",
+      "w": 1080,
+      "x": 5800,
+      "y": 0
+    },
+    "W2-SEL.dc.html": {
+      "h": 1350,
+      "page": "minggu-2",
+      "title": "Selasa · Sudut belajar",
+      "w": 1080,
+      "x": 1160,
+      "y": 0
+    },
+    "W2-SEN-video.dc.html": {
+      "h": 1920,
+      "is_interactive": true,
+      "page": "minggu-2",
+      "title": "Senin · 🎬 Tips Ngajar #1 (Reels, 53 dtk)",
+      "w": 1080,
       "x": 0,
-      "y": 0,
-      "page": "karakter"
-    },
-    "K-SD.dc.html": {
-      "h": 750,
-      "title": "Murid SD · 7 karakter",
-      "w": 2210,
-      "x": 0,
-      "y": 830,
-      "page": "karakter"
-    },
-    "K-SMP.dc.html": {
-      "h": 750,
-      "title": "Murid SMP · 3 karakter",
-      "w": 970,
-      "x": 0,
-      "y": 1660,
-      "page": "karakter"
-    },
-    "K-ORTU.dc.html": {
-      "h": 750,
-      "title": "Orang tua · 4 karakter",
-      "w": 1280,
-      "x": 1050,
-      "y": 1660,
-      "page": "karakter"
+      "y": 0
     }
   },
   "createdOnFiles": {
@@ -370,6 +370,24 @@
     "kinfo"
   ],
   "notes": {
+    "kinfo": {
+      "fill": "blue",
+      "page": "karakter",
+      "size": 24,
+      "text": "Cara pakai stok karakter\n\nSetiap karakter punya 6 pose: berdiri, melambai, menunjuk, sorak, berpikir, pegang buku. Masing-masing dalam framing medium (setengah badan) dan full (badan penuh). File: char/out-cast/<id>-<pose>-<med|full>.svg (240 file).\n\nPrinsip komposisi (dari referensi):\n1. Karakter jadi pahlawan frame (40–60% kotak), boleh menimpa sebagian teks.\n2. Judul pendek, 2–4 kata, sangat besar.\n3. Satu properti yang bercerita (kalender, jam, kertas ulangan, laptop).\n4. Bingkai brand konsisten: logo atas, tagline/kontak bawah.\n\nBerhijab selalu menutup aurat: kerudung sampai dada, lengan panjang, rok panjang, sepatu.",
+      "w": 900,
+      "x": 2400,
+      "y": 0
+    },
+    "kt1": {
+      "kind": "title1",
+      "maxW": 2300,
+      "page": "karakter",
+      "text": "Stok karakter Prestama · 20 karakter × 6 pose",
+      "w": 240,
+      "x": 0,
+      "y": -280
+    },
     "t1": {
       "kind": "title1",
       "maxW": 6880,
@@ -395,90 +413,76 @@
       "y": 3260
     },
     "vo1": {
-      "x": 1180,
-      "y": 0,
-      "w": 760,
-      "page": "bahas-soal",
       "fill": "orange",
-      "size": "m",
-      "text": "Naskah VO Bahas Soal #1 (VO: Siti lewat ai33, 57 detik)\n\nHook: Dua setengah kilo, dikurangi tiga perempat kilo. Banyak yang jawab dua seperempat. Padahal salah!\nSoal: Ibu beli dua setengah kilo gula, terus dipakai tiga perempat kilo buat bikin kue. Sisanya berapa?\nCara 1: Cara pertama, kita lihat gambarnya. Ubah dulu semuanya jadi perempat. Satu kilo itu empat perempat, jadi dua setengah kilo itu sepuluh perempat. Dipakai tiga perempat, berarti tiga kotak kita ambil. Sisanya, tujuh perempat.\nCara 2: Cara kedua. Ambil gelas takar seperempat kilo di dapur. Isi sepuluh gelas, lalu ambil tiga. Tinggal tujuh gelas, alias tujuh perempat kilo.\nJawaban: Tujuh perempat itu sama dengan satu tiga per empat kilo. Jadi jawabannya, B! Triknya: samakan penyebut dulu, baru kurangi.\nCTA: Hayo, kamu tadi bener nggak? Follow biar nggak ketinggalan materi lain!\n\nKarakter hanya di hook dan CTA. Subtitle hanya di bagian pembahasan. Layout aman untuk Reels dan Story."
+      "page": "bahas-soal",
+      "size": 24,
+      "text": "Naskah VO Bahas Soal #1 (VO: Siti lewat ai33, 57 detik)\n\nHook: Dua setengah kilo, dikurangi tiga perempat kilo. Banyak yang jawab dua seperempat. Padahal salah!\nSoal: Ibu beli dua setengah kilo gula, terus dipakai tiga perempat kilo buat bikin kue. Sisanya berapa?\nCara 1: Cara pertama, kita lihat gambarnya. Ubah dulu semuanya jadi perempat. Satu kilo itu empat perempat, jadi dua setengah kilo itu sepuluh perempat. Dipakai tiga perempat, berarti tiga kotak kita ambil. Sisanya, tujuh perempat.\nCara 2: Cara kedua. Ambil gelas takar seperempat kilo di dapur. Isi sepuluh gelas, lalu ambil tiga. Tinggal tujuh gelas, alias tujuh perempat kilo.\nJawaban: Tujuh perempat itu sama dengan satu tiga per empat kilo. Jadi jawabannya, B! Triknya: samakan penyebut dulu, baru kurangi.\nCTA: Jawabanmu tadi bener nggak? Follow biar nggak ketinggalan materi lain!\n\nKarakter hanya di hook dan CTA. Subtitle hanya di bagian pembahasan. Layout aman untuk Reels dan Story.",
+      "w": 760,
+      "x": 1180,
+      "y": 0
+    },
+    "w1kam": {
+      "fill": "blue",
+      "page": "minggu-1",
+      "size": 24,
+      "text": "KAMIS · Bahas Soal #2 (Reels + Story, 71 detik, VO Siti). Video di sebelah kanan.\n\nHook: Gagasan utama pasti ada di kalimat pertama. Yakin? Belum tentu!\nSoal: Coba baca paragraf tentang Dika ini. Gagasan utamanya yang mana?\nCara 1 · Lihat polanya (panel ilustrasi): kalimat 1–3 rincian (menyiram, memupuk, memotong daun = contoh kegiatan Dika); kalimat terakhir merangkum = gagasan utama. Paragraf induktif (gagasan utama di akhir) vs deduktif (di awal).\nCara 2 · Kasih judul (sampul buku): Rajin Merawat, Cabai Tumbuh Subur = pilihan C.\nJawaban: C! Triknya: cari kalimat yang merangkum kalimat lainnya. Gagasan utama bisa di awal, bisa juga di akhir.\nCTA: Jawabanmu tadi bener nggak? Follow biar nggak ketinggalan materi lain!",
+      "w": 900,
+      "x": 10440,
+      "y": 0
     },
     "w1t1": {
       "kind": "title1",
-      "maxW": 12500,
+      "maxW": 8000,
+      "page": "minggu-1",
       "text": "Minggu 1 · Senin–Kamis",
+      "w": 240,
       "x": 0,
-      "y": -280,
-      "page": "minggu-1"
+      "y": -280
     },
     "w1t2": {
       "kind": "title1",
       "maxW": 6880,
-      "text": "Minggu 1 · Jumat–Minggu",
-      "x": 0,
-      "y": 1490,
-      "page": "minggu-1"
-    },
-    "w1kam": {
-      "x": 10440,
-      "y": 0,
-      "w": 900,
       "page": "minggu-1",
+      "text": "Minggu 1 · Jumat–Minggu",
+      "w": 240,
+      "x": 0,
+      "y": 1490
+    },
+    "w2kam": {
       "fill": "blue",
-      "size": "m",
-      "text": "KAMIS · Bahas Soal #2 (Reels + Story, 71 detik, VO Siti). Video di sebelah kanan.\n\nHook: Gagasan utama pasti ada di kalimat pertama. Yakin? Belum tentu!\nSoal: Coba baca paragraf tentang Dika ini. Gagasan utamanya yang mana?\nCara 1 · Lihat polanya (panel ilustrasi): kalimat 1–3 rincian (menyiram, memupuk, memotong daun = contoh kegiatan Dika); kalimat terakhir merangkum = gagasan utama. Paragraf induktif (gagasan utama di akhir) vs deduktif (di awal).\nCara 2 · Kasih judul (sampul buku): Rajin Merawat, Cabai Tumbuh Subur = pilihan C.\nJawaban: C! Triknya: cari kalimat yang merangkum kalimat lainnya. Gagasan utama bisa di awal, bisa juga di akhir.\nCTA: Hayo, kamu tadi bener nggak? Follow biar nggak ketinggalan materi lain!"
+      "page": "minggu-2",
+      "size": 24,
+      "text": "KAMIS · Bahas Soal #3 (VO Siti, 51 dtk). Soal = Tantangan #3 hari Rabu.\n\nHook: Ada kata sisa, pasti langsung dikurangi. Yakin? Belum tentu!\nCara 1 · lihat gambarnya: 4 kotak × 6 donat = 24, 9 dibagikan, tinggal 15.\nCara 2 · tutup botol: 4 baris × 6, ambil 9, hitung sisanya 15. Konsep: soal cerita dua langkah (kalikan dulu, baru kurangi).\nJawaban: B, 15 donat. Trik: hitung dulu jumlah semuanya, baru cari sisanya.\nCTA: Jawabanmu tadi bener nggak? Follow biar nggak ketinggalan materi lain!",
+      "w": 1080,
+      "x": 3480,
+      "y": 2000
+    },
+    "w2sab": {
+      "fill": "orange",
+      "page": "minggu-2",
+      "size": 24,
+      "text": "SABTU · Trik Kilat #1 (VO Siti, 35 dtk)\n\nHook: Perkalian sembilan bisa pakai jari!\n9 × 3: tekuk jari ke-3 → kiri 2, kanan 7 → 27.\n9 × 7: tekuk jari ke-7 → kiri 6, kanan 3 → 63.\n9 × 9: tekuk jari ke-9 → kiri 8, kanan 1 → 81.\nCTA: coba 9 × 5, tulis jawabanmu di komentar, follow biar nggak ketinggalan trik kilat lainnya.",
+      "w": 1080,
+      "x": 5800,
+      "y": 2000
+    },
+    "w2sen": {
+      "fill": "orange",
+      "page": "minggu-2",
+      "size": 24,
+      "text": "SENIN · Tips Ngajar #1 (VO Siti, 53 dtk)\n\nHook: Anak sering mentok di soal cerita Matematika? Coba temani dengan tiga langkah ini.\nSoal: Rani punya 24 permen, membagikan 5 permen ke masing-masing 3 temannya. Berapa sisanya?\nLangkah 1: baca pelan-pelan bersama, lingkari angka dan kata kunci (Diketahui / Ditanya).\nLangkah 2: ajak anak menggambar ceritanya (24 permen, 3 teman dapat 5).\nLangkah 3: baru tulis kalimat matematikanya: 3 × 5 = 15, 24 − 15 = 9.\nPenutup: kalau anak bisa menggambar ceritanya, biasanya ia sudah paham soalnya.\nCTA: Simpan video ini buat nemenin belajar nanti, dan follow biar nggak ketinggalan tips ngajar lainnya.",
+      "w": 1080,
+      "x": 0,
+      "y": 2000
     },
     "w2t1": {
       "kind": "title1",
-      "maxW": 8040,
+      "maxW": 8000,
+      "page": "minggu-2",
       "text": "Minggu 2 · tema soal cerita · Reels 3× (Tips Ngajar, Bahas Soal, Trik Kilat)",
+      "w": 240,
       "x": 0,
-      "y": -280,
-      "page": "minggu-2"
-    },
-    "w2sen": {
-      "x": 0,
-      "y": 2000,
-      "w": 1080,
-      "page": "minggu-2",
-      "fill": "orange",
-      "size": "m",
-      "text": "SENIN · Tips Ngajar #1 (VO Siti, 53 dtk)\n\nHook: Anak sering mentok di soal cerita Matematika? Coba temani dengan tiga langkah ini.\nSoal: Rani punya 24 permen, membagikan 5 permen ke masing-masing 3 temannya. Berapa sisanya?\nLangkah 1: baca pelan-pelan bersama, lingkari angka dan kata kunci (Diketahui / Ditanya).\nLangkah 2: ajak anak menggambar ceritanya (24 permen, 3 teman dapat 5).\nLangkah 3: baru tulis kalimat matematikanya: 3 × 5 = 15, 24 − 15 = 9.\nPenutup: kalau anak bisa menggambar ceritanya, biasanya ia sudah paham soalnya.\nCTA: Simpan video ini buat nemenin belajar nanti, dan follow biar nggak ketinggalan tips ngajar lainnya."
-    },
-    "w2kam": {
-      "x": 3480,
-      "y": 2000,
-      "w": 1080,
-      "page": "minggu-2",
-      "fill": "blue",
-      "size": "m",
-      "text": "KAMIS · Bahas Soal #3 (VO Siti, 51 dtk). Soal = Tantangan #3 hari Rabu.\n\nHook: Ada kata sisa, pasti langsung dikurangi. Yakin? Belum tentu!\nCara 1 · lihat gambarnya: 4 kotak × 6 donat = 24, 9 dibagikan, tinggal 15.\nCara 2 · tutup botol: 4 baris × 6, ambil 9, hitung sisanya 15. Konsep: soal cerita dua langkah (kalikan dulu, baru kurangi).\nJawaban: B, 15 donat. Trik: hitung dulu jumlah semuanya, baru cari sisanya.\nCTA: Hayo, kamu tadi bener nggak? Follow biar nggak ketinggalan materi lain!"
-    },
-    "w2sab": {
-      "x": 5800,
-      "y": 2000,
-      "w": 1080,
-      "page": "minggu-2",
-      "fill": "orange",
-      "size": "m",
-      "text": "SABTU · Trik Kilat #1 (VO Siti, 27 dtk)\n\nHook: Perkalian sembilan bisa pakai jari!\n9 × 3: tekuk jari ke-3 → kiri 2, kanan 7 → 27.\n9 × 7: tekuk jari ke-7 → kiri 6, kanan 3 → 63.\nCTA: coba 9 × 5, tulis jawabanmu di komentar, follow biar nggak ketinggalan trik kilat lainnya."
-    },
-    "kt1": {
-      "kind": "title1",
-      "maxW": 2300,
-      "text": "Stok karakter Prestama · 20 karakter × 6 pose",
-      "x": 0,
-      "y": -280,
-      "page": "karakter"
-    },
-    "kinfo": {
-      "x": 2400,
-      "y": 0,
-      "w": 900,
-      "page": "karakter",
-      "fill": "blue",
-      "size": "m",
-      "text": "Cara pakai stok karakter\n\nSetiap karakter punya 6 pose: berdiri, melambai, menunjuk, sorak, berpikir, pegang buku. Masing-masing dalam framing medium (setengah badan) dan full (badan penuh). File: char/out-cast/<id>-<pose>-<med|full>.svg (240 file).\n\nPrinsip komposisi (dari referensi):\n1. Karakter jadi pahlawan frame (40–60% kotak), boleh menimpa sebagian teks.\n2. Judul pendek, 2–4 kata, sangat besar.\n3. Satu properti yang bercerita (kalender, jam, kertas ulangan, laptop).\n4. Bingkai brand konsisten: logo atas, tagline/kontak bawah.\n\nBerhijab selalu menutup aurat: kerudung sampai dada, lengan panjang, rok panjang, sepatu."
+      "y": -280
     }
   },
   "order": [

@@ -250,7 +250,7 @@ const Jawab: React.FC = () => {
 /* ---------- scene 6: CTA ---------- */
 const Cta: React.FC = () => {
   const t = useT();
-  const head = ["Hayo,", "kamu", "tadi", "bener", "nggak?"];
+  const head = ["Jawabanmu", "tadi", "bener", "nggak?"];
   const biar = pop(t, at("l6", "biar"));
   return (
     <Scene win={S.cta}>

@@ -11,8 +11,8 @@ const T = makeTiming(timing as Timing);
 const { at, SEG } = T;
 const S = {
   hook: [0, SEG.l2.start - 0.15],
-  demo: [SEG.l2.start - 0.15, SEG.l5.start - 0.12],
-  cta: [SEG.l5.start - 0.12, T.total],
+  demo: [SEG.l2.start - 0.15, SEG.l6.start - 0.12],
+  cta: [SEG.l6.start - 0.12, T.total],
 } as const;
 
 /* ---------- hands: palms to the viewer, thumbs inward, fingers numbered 1..10 left to right ---------- */
@@ -98,7 +98,7 @@ const Hook: React.FC = () => {
   );
 };
 
-/* ---------- scene 2: two worked examples ---------- */
+/* ---------- scene 2: three worked examples ---------- */
 const Eq: React.FC<{ a: string; b: string; ans?: [string, string]; p: number; ansP: number }> = ({ a, b, ans, p, ansP }) => (
   <div style={{ textAlign: "center", font: `800 132px/1 ${DISPLAY}`, letterSpacing: "-.04em", color: C.ink, opacity: p, transform: `scale(${0.7 + 0.3 * p})` }}>
     {a} × {b} = {ansP > 0.02 && ans ? (
@@ -106,38 +106,39 @@ const Eq: React.FC<{ a: string; b: string; ans?: [string, string]; p: number; an
     ) : <span style={{ color: C.muted }}>?</span>}
   </div>
 );
+type Ex = { b: number; L: number; R: number; start: number; eqAt: number; foldA: number; foldB: number; lAt: number; rAt: number; ansAt: number };
+const EXS: Ex[] = [
+  { b: 3, L: 2, R: 7, start: SEG.l2.start, eqAt: at("l2", "sembilan"), foldA: at("l2", "Tekuk"), foldB: at("l2", "ketiga") + 0.2, lAt: at("l3", "kiri"), rAt: at("l3", "kanan"), ansAt: at("l3", "dua", 2) },
+  { b: 7, L: 6, R: 3, start: SEG.l4.start, eqAt: at("l4", "Sembilan"), foldA: at("l4", "Tekuk"), foldB: at("l4", "ketujuh") + 0.2, lAt: at("l4", "Kiri"), rAt: at("l4", "kanan"), ansAt: at("l4", "enam", 2) },
+  { b: 9, L: 8, R: 1, start: SEG.l5.start, eqAt: at("l5", "Sembilan"), foldA: at("l5", "Tekuk"), foldB: at("l5", "kesembilan") + 0.2, lAt: at("l5", "Kiri"), rAt: at("l5", "kanan"), ansAt: at("l5", "delapan", 2) },
+];
 const Demo: React.FC = () => {
   const t = useT();
-  const second = t >= SEG.l4.start - 0.12;
+  let k = 0;
+  EXS.forEach((e, i) => { if (t >= e.start - 0.12) k = i; });
+  const ex = EXS[k];
+  const next = EXS[k + 1];
   const labels = ease(t, at("l2", "sepuluh"), at("l2", "sepuluh") + 0.6);
-  // example 1: 9 x 3
-  const f3 = ease(t, at("l2", "Tekuk"), at("l2", "ketiga") + 0.2) * (1 - ease(t, SEG.l4.start - 0.3, SEG.l4.start + 0.1));
-  const g1L = pop(t, at("l3", "kiri")) * (second ? 0 : 1);
-  const g1R = pop(t, at("l3", "kanan")) * (second ? 0 : 1);
-  const ans1 = pop(t, at("l3", "dua", 2), { damping: 10, stiffness: 220, mass: 0.6 });
-  // example 2: 9 x 7
-  const f7 = ease(t, at("l4", "Tekuk"), at("l4", "ketujuh") + 0.2);
-  const g2L = pop(t, at("l4", "Kiri"));
-  const g2R = pop(t, at("l4", "kanan"));
-  const ans2 = pop(t, at("l4", "enam", 2), { damping: 10, stiffness: 220, mass: 0.6 });
-  const fold = Array.from({ length: 10 }, (_, i) => (i === 2 ? f3 : i === 6 ? f7 : 0));
-  const groups: Group[] = second
-    ? [{ from: 1, to: 6, p: g2L, color: C.blue }, { from: 8, to: 10, p: g2R, color: C.orange }]
-    : [{ from: 1, to: 2, p: g1L, color: C.blue }, { from: 4, to: 10, p: g1R, color: C.orange }];
-  const L = second ? { n: 6, p: g2L } : { n: 2, p: g1L };
-  const R = second ? { n: 3, p: g2R } : { n: 7, p: g1R };
-  const eq1 = pop(t, at("l2", "sembilan"));
-  const eq2 = pop(t, at("l4", "Sembilan"));
+  const f = ease(t, ex.foldA, ex.foldB) * (next ? 1 - ease(t, next.start - 0.3, next.start + 0.1) : 1);
+  const gL = pop(t, ex.lAt), gR = pop(t, ex.rAt);
+  const ans = pop(t, ex.ansAt, { damping: 10, stiffness: 220, mass: 0.6 });
+  const eq = pop(t, ex.eqAt);
+  const fold = Array.from({ length: 10 }, (_, i) => (i === ex.b - 1 ? f : 0));
+  const groups: Group[] = [{ from: 1, to: ex.b - 1, p: gL, color: C.blue }, { from: ex.b + 1, to: 10, p: gR, color: C.orange }];
+  const ansDigits = String(9 * ex.b).split("") as [string, string];
   return (
     <Scene win={S.demo}>
       <div style={{ position: "absolute", left: 0, right: 0, top: 400 }}>
-        {second ? <Eq a="9" b="7" ans={["6", "3"]} p={eq2} ansP={ans2} /> : <Eq a="9" b="3" ans={["2", "7"]} p={eq1} ansP={ans1} />}
+        <Eq a="9" b={String(ex.b)} ans={ansDigits} p={eq} ansP={ans} />
+      </div>
+      <div style={{ position: "absolute", left: 72, top: 560, display: "flex", gap: 10 }}>
+        {EXS.map((e, i) => <span key={i} style={{ width: 16, height: 16, borderRadius: "50%", background: i <= k ? C.orange : C.line }} />)}
       </div>
       <div style={{ position: "absolute", left: 60, right: 60, top: 600 }}>
         <Hands fold={fold} labels={labels} groups={groups} />
       </div>
       <div style={{ position: "absolute", left: 72, right: 72, top: 1330, display: "flex", justifyContent: "space-between" }}>
-        {[{ ...L, lab: "di kiri", col: C.blue }, { ...R, lab: "di kanan", col: C.orange }].map((g, i) => (
+        {[{ n: ex.L, p: gL, lab: "di kiri", col: C.blue }, { n: ex.R, p: gR, lab: "di kanan", col: C.orange }].map((g, i) => (
           <div key={i} style={{ display: "flex", alignItems: "baseline", gap: 14, padding: "14px 28px", borderRadius: 999, background: "#fff", border: `4px solid ${g.col}`, opacity: g.p, transform: `scale(${0.6 + 0.4 * g.p})` }}>
             <span style={{ font: `800 64px/1 ${DISPLAY}`, color: g.col }}>{g.n}</span>
             <span style={{ font: `700 32px ${DISPLAY}`, color: C.ink }}>jari {g.lab}</span>
@@ -151,9 +152,9 @@ const Demo: React.FC = () => {
 /* ---------- scene 3: CTA ---------- */
 const Cta: React.FC = () => {
   const t = useT();
-  const q = pop(t, at("l5", "sembilan"));
-  const cm = pop(t, at("l5", "Tulis"));
-  const biar = pop(t, at("l5", "biar"));
+  const q = pop(t, at("l6", "sembilan"));
+  const cm = pop(t, at("l6", "Tulis"));
+  const biar = pop(t, at("l6", "biar"));
   return (
     <Scene win={S.cta}>
       <div style={{ position: "absolute", left: 0, right: 0, top: 440, textAlign: "center", font: `800 170px/1 ${DISPLAY}`, letterSpacing: "-.05em", color: "#fff", opacity: q, transform: `scale(${0.6 + 0.4 * q})` }}>
@@ -165,7 +166,7 @@ const Cta: React.FC = () => {
           Tulis jawabanmu di komentar
         </div>
       </div>
-      <FollowButton t={t} tFollow={at("l5", "follow")} top={850} />
+      <FollowButton t={t} tFollow={at("l6", "follow")} top={850} />
       <div style={{ position: "absolute", left: 72, right: 72, top: 1000, textAlign: "center", font: `600 44px/1.25 ${DISPLAY}`, color: "#fff", opacity: biar, transform: `translateY(${(1 - biar) * 30}px)` }}>biar nggak ketinggalan trik kilat lainnya</div>
       <Char name="cast/sd-tari-cheer-med" x={330} bottom={1932} h={640} ar={680 / 790} enter={S.cta[0] + 0.5} />
       <Char name="cast/sd-rendi-wave-med" x={760} bottom={1932} h={640} ar={680 / 790} enter={S.cta[0] + 0.75} ph={1.3} />
@@ -178,17 +179,15 @@ const SFX = [
   { at: at("l1", "pakai"), src: "pop", vol: 0.35 },
   { at: S.demo[0], src: "whoosh", vol: 0.35 },
   { at: at("l2", "sepuluh"), src: "pop", vol: 0.25 },
-  { at: at("l2", "Tekuk"), src: "pop", vol: 0.3 },
-  { at: at("l3", "kiri"), src: "pop", vol: 0.25 },
-  { at: at("l3", "kanan"), src: "pop", vol: 0.25 },
-  { at: at("l3", "dua", 2), src: "ding", vol: 0.4 },
-  { at: at("l4", "Tekuk"), src: "pop", vol: 0.3 },
-  { at: at("l4", "Kiri"), src: "pop", vol: 0.25 },
-  { at: at("l4", "kanan"), src: "pop", vol: 0.25 },
-  { at: at("l4", "enam", 2), src: "ding", vol: 0.4 },
+  ...EXS.flatMap((e) => [
+    { at: e.foldA, src: "pop", vol: 0.3 },
+    { at: e.lAt, src: "pop", vol: 0.25 },
+    { at: e.rAt, src: "pop", vol: 0.25 },
+    { at: e.ansAt, src: "ding", vol: 0.4 },
+  ]),
   { at: S.cta[0], src: "whoosh", vol: 0.35 },
-  { at: at("l5", "follow") + 0.4, src: "pop", vol: 0.45 },
-  { at: at("l5", "follow") + 0.55, src: "ding", vol: 0.25 },
+  { at: at("l6", "follow") + 0.4, src: "pop", vol: 0.45 },
+  { at: at("l6", "follow") + 0.55, src: "ding", vol: 0.25 },
 ];
 
 export const TrikKilat01: React.FC = () => {
