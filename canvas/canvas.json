@@ -253,6 +253,97 @@
       "x": 8120,
       "y": 0,
       "page": "minggu-1"
+    },
+    "W2-SEN-video.dc.html": {
+      "h": 1920,
+      "title": "Senin · 🎬 Tips Ngajar #1 (Reels, 53 dtk)",
+      "w": 1080,
+      "x": 0,
+      "y": 0,
+      "page": "minggu-2",
+      "is_interactive": true
+    },
+    "W2-SEL.dc.html": {
+      "h": 1350,
+      "title": "Selasa · Sudut belajar",
+      "w": 1080,
+      "x": 1160,
+      "y": 0,
+      "page": "minggu-2"
+    },
+    "W2-RAB.dc.html": {
+      "h": 1350,
+      "title": "Rabu · Tantangan #3",
+      "w": 1080,
+      "x": 2320,
+      "y": 0,
+      "page": "minggu-2"
+    },
+    "W2-KAM-video.dc.html": {
+      "h": 1920,
+      "title": "Kamis · 🎬 Bahas Soal #3 (Reels, 51 dtk)",
+      "w": 1080,
+      "x": 3480,
+      "y": 0,
+      "page": "minggu-2",
+      "is_interactive": true
+    },
+    "W2-JUM.dc.html": {
+      "h": 1350,
+      "title": "Jumat · Kuis tipe anak",
+      "w": 1080,
+      "x": 4640,
+      "y": 0,
+      "page": "minggu-2"
+    },
+    "W2-SAB-video.dc.html": {
+      "h": 1920,
+      "title": "Sabtu · 🎬 Trik Kilat #1 (Reels, 27 dtk)",
+      "w": 1080,
+      "x": 5800,
+      "y": 0,
+      "page": "minggu-2",
+      "is_interactive": true
+    },
+    "W2-MIN.dc.html": {
+      "h": 1350,
+      "title": "Minggu · Les online",
+      "w": 1080,
+      "x": 6960,
+      "y": 0,
+      "page": "minggu-2"
+    },
+    "K-TENTOR.dc.html": {
+      "h": 750,
+      "title": "Tentor · 6 karakter",
+      "w": 1900,
+      "x": 0,
+      "y": 0,
+      "page": "karakter"
+    },
+    "K-SD.dc.html": {
+      "h": 750,
+      "title": "Murid SD · 7 karakter",
+      "w": 2210,
+      "x": 0,
+      "y": 830,
+      "page": "karakter"
+    },
+    "K-SMP.dc.html": {
+      "h": 750,
+      "title": "Murid SMP · 3 karakter",
+      "w": 970,
+      "x": 0,
+      "y": 1660,
+      "page": "karakter"
+    },
+    "K-ORTU.dc.html": {
+      "h": 750,
+      "title": "Orang tua · 4 karakter",
+      "w": 1280,
+      "x": 1050,
+      "y": 1660,
+      "page": "karakter"
     }
   },
   "createdOnFiles": {
@@ -270,7 +361,13 @@
     "vo1",
     "w1t1",
     "w1t2",
-    "w1kam"
+    "w1kam",
+    "w2t1",
+    "w2sen",
+    "w2kam",
+    "w2sab",
+    "kt1",
+    "kinfo"
   ],
   "notes": {
     "t1": {
@@ -330,6 +427,58 @@
       "fill": "blue",
       "size": "m",
       "text": "KAMIS · Bahas Soal #2 (Reels + Story, 71 detik, VO Siti). Video di sebelah kanan.\n\nHook: Gagasan utama pasti ada di kalimat pertama. Yakin? Belum tentu!\nSoal: Coba baca paragraf tentang Dika ini. Gagasan utamanya yang mana?\nCara 1 · Lihat polanya (panel ilustrasi): kalimat 1–3 rincian (menyiram, memupuk, memotong daun = contoh kegiatan Dika); kalimat terakhir merangkum = gagasan utama. Paragraf induktif (gagasan utama di akhir) vs deduktif (di awal).\nCara 2 · Kasih judul (sampul buku): Rajin Merawat, Cabai Tumbuh Subur = pilihan C.\nJawaban: C! Triknya: cari kalimat yang merangkum kalimat lainnya. Gagasan utama bisa di awal, bisa juga di akhir.\nCTA: Hayo, kamu tadi bener nggak? Follow biar nggak ketinggalan materi lain!"
+    },
+    "w2t1": {
+      "kind": "title1",
+      "maxW": 8040,
+      "text": "Minggu 2 · tema soal cerita · Reels 3× (Tips Ngajar, Bahas Soal, Trik Kilat)",
+      "x": 0,
+      "y": -280,
+      "page": "minggu-2"
+    },
+    "w2sen": {
+      "x": 0,
+      "y": 2000,
+      "w": 1080,
+      "page": "minggu-2",
+      "fill": "orange",
+      "size": "m",
+      "text": "SENIN · Tips Ngajar #1 (VO Siti, 53 dtk)\n\nHook: Anak sering mentok di soal cerita Matematika? Coba temani dengan tiga langkah ini.\nSoal: Rani punya 24 permen, membagikan 5 permen ke masing-masing 3 temannya. Berapa sisanya?\nLangkah 1: baca pelan-pelan bersama, lingkari angka dan kata kunci (Diketahui / Ditanya).\nLangkah 2: ajak anak menggambar ceritanya (24 permen, 3 teman dapat 5).\nLangkah 3: baru tulis kalimat matematikanya: 3 × 5 = 15, 24 − 15 = 9.\nPenutup: kalau anak bisa menggambar ceritanya, biasanya ia sudah paham soalnya.\nCTA: Simpan video ini buat nemenin belajar nanti, dan follow biar nggak ketinggalan tips ngajar lainnya."
+    },
+    "w2kam": {
+      "x": 3480,
+      "y": 2000,
+      "w": 1080,
+      "page": "minggu-2",
+      "fill": "blue",
+      "size": "m",
+      "text": "KAMIS · Bahas Soal #3 (VO Siti, 51 dtk). Soal = Tantangan #3 hari Rabu.\n\nHook: Ada kata sisa, pasti langsung dikurangi. Yakin? Belum tentu!\nCara 1 · lihat gambarnya: 4 kotak × 6 donat = 24, 9 dibagikan, tinggal 15.\nCara 2 · tutup botol: 4 baris × 6, ambil 9, hitung sisanya 15. Konsep: soal cerita dua langkah (kalikan dulu, baru kurangi).\nJawaban: B, 15 donat. Trik: hitung dulu jumlah semuanya, baru cari sisanya.\nCTA: Hayo, kamu tadi bener nggak? Follow biar nggak ketinggalan materi lain!"
+    },
+    "w2sab": {
+      "x": 5800,
+      "y": 2000,
+      "w": 1080,
+      "page": "minggu-2",
+      "fill": "orange",
+      "size": "m",
+      "text": "SABTU · Trik Kilat #1 (VO Siti, 27 dtk)\n\nHook: Perkalian sembilan bisa pakai jari!\n9 × 3: tekuk jari ke-3 → kiri 2, kanan 7 → 27.\n9 × 7: tekuk jari ke-7 → kiri 6, kanan 3 → 63.\nCTA: coba 9 × 5, tulis jawabanmu di komentar, follow biar nggak ketinggalan trik kilat lainnya."
+    },
+    "kt1": {
+      "kind": "title1",
+      "maxW": 2300,
+      "text": "Stok karakter Prestama · 20 karakter × 6 pose",
+      "x": 0,
+      "y": -280,
+      "page": "karakter"
+    },
+    "kinfo": {
+      "x": 2400,
+      "y": 0,
+      "w": 900,
+      "page": "karakter",
+      "fill": "blue",
+      "size": "m",
+      "text": "Cara pakai stok karakter\n\nSetiap karakter punya 6 pose: berdiri, melambai, menunjuk, sorak, berpikir, pegang buku. Masing-masing dalam framing medium (setengah badan) dan full (badan penuh). File: char/out-cast/<id>-<pose>-<med|full>.svg (240 file).\n\nPrinsip komposisi (dari referensi):\n1. Karakter jadi pahlawan frame (40–60% kotak), boleh menimpa sebagian teks.\n2. Judul pendek, 2–4 kata, sangat besar.\n3. Satu properti yang bercerita (kalender, jam, kertas ulangan, laptop).\n4. Bingkai brand konsisten: logo atas, tagline/kontak bawah.\n\nBerhijab selalu menutup aurat: kerudung sampai dada, lengan panjang, rok panjang, sepatu."
     }
   },
   "order": [
@@ -365,7 +514,18 @@
     "W1-SAB-2.dc.html",
     "W1-SAB-3.dc.html",
     "W1-MIN.dc.html",
-    "W1-KAM-video.dc.html"
+    "W1-KAM-video.dc.html",
+    "W2-SEN-video.dc.html",
+    "W2-SEL.dc.html",
+    "W2-RAB.dc.html",
+    "W2-KAM-video.dc.html",
+    "W2-JUM.dc.html",
+    "W2-SAB-video.dc.html",
+    "W2-MIN.dc.html",
+    "K-TENTOR.dc.html",
+    "K-SD.dc.html",
+    "K-SMP.dc.html",
+    "K-ORTU.dc.html"
   ],
   "pages": [
     {
@@ -379,6 +539,14 @@
     {
       "id": "minggu-1",
       "name": "Minggu 1"
+    },
+    {
+      "id": "minggu-2",
+      "name": "Minggu 2"
+    },
+    {
+      "id": "karakter",
+      "name": "Karakter"
     }
   ],
   "title": "Prestama Education · Post Aktivasi"
