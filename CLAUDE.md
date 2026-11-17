@@ -17,6 +17,7 @@ Tagline: **Langkah Pasti Menuju Prestasi**. Peran Claude di repo ini: content st
 - **Karakter berhijab wajib menutup aurat:** kerudung menutup leher sampai dada, lengan panjang, rok panjang, kaki bersepatu.
 - Framing bervariasi (close-up, medium, full) dan pose sesuai konteks. Skala konsisten; medium shot menempel ke tepi bawah frame.
 - Teks tidak boleh menutupi wajah.
+- Adegan still real-life (kamar belajar, teras rumah) untuk post feed: `char/render-scenes-w1.tsx` → `assets/char/scene-*.svg`. Dipakai sebagai tile bersudut bulat (radius 36) di bawah judul. Siku duduk di meja pakai `elbows` manual supaya tidak mekar ke samping.
 
 ## Template video BAHAS SOAL (Reels + Story) — final, ikuti persis
 
