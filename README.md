@@ -19,3 +19,15 @@ Render ulang karakter:
 ```bash
 cd char && npm install && npx esbuild render-chars.tsx --bundle --platform=node --format=cjs --jsx=automatic --outfile=build/render.cjs && node build/render.cjs && cp out/*.svg ../assets/char/
 ```
+
+## Video Reels (pilar Bahas Soal)
+
+- `video/`: project Remotion. Komposisi `BahasSoal01` (1080×1920, 30 fps).
+- `video/vo/`: naskah per baris (`lines.json`), VO ElevenLabs suara Aluna, `timing.json` (timing per kata).
+  Semua animasi dan subtitle dikunci ke timing kata ini.
+- Hasil: `output/video/bahas-soal-01.mp4`.
+
+```bash
+cd video && npm install
+npx remotion render src/index.ts BahasSoal01 ../output/video/bahas-soal-01.mp4 --concurrency=4 --crf=18
+```
