@@ -134,7 +134,13 @@ export const buildScenes = (): Record<string, { vb: string; node: React.ReactNod
         <Room top={-1000} win={false} shelf={false} clock={[-540, -830]} time={[13, 10]} />
         <Corkboard x={400} y={-620} />
         <g transform="translate(-110 300) scale(1.25)">
-          <Figure look={BOY} rig={{ expr: "sedih", ...base, handA: [-128, -480], handB: [128, -480], gaze: [0.2, 1], head: { tilt: 6, dy: 20 }, front: <g><TestPaper score="55" /><circle cx="-122" cy="-500" r="17" fill={BOY.skin} /><circle cx="122" cy="-500" r="17" fill={BOY.skinShade} /></g> }} />
+          {(() => {
+            // holding the test paper: head/gaze move via animRig, paper and both hands bob together
+            const t = (globalThis as unknown as { __animT?: number }).__animT ?? 0;
+            const b = 5 * sn(t, 4, 0.6);
+            const r = animRig({ expr: "sedih", ...base, gaze: [0.2, 1], head: { tilt: 6, dy: 20 } }, t, 0);
+            return <Figure look={BOY} rig={{ ...r, handA: [-128, -480 + b], handB: [128, -480 + b], front: <g transform={`translate(0 ${b})`}><TestPaper score="55" /><circle cx="-122" cy="-500" r="17" fill={BOY.skin} /><circle cx="122" cy="-500" r="17" fill={BOY.skinShade} /></g> }} />;
+          })()}
         </g>
       </>
     ),
