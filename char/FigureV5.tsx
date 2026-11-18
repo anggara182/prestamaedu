@@ -9,7 +9,14 @@ import React, { useId } from "react";
 import { useCurrentFrame } from "./stub/remotion.js";
 import { ikArm, ikLeg, ik, Look, Rig, P, Expr } from "./Figure";
 
-export const V5 = { outline: false };
+export type FaceShape = "telur" | "bulat" | "kotak" | "oval" | "tembam";
+// kid body/shape knobs (adults unchanged): head size, leg & torso length, limb thickness, face silhouette
+export const V5 = { outline: false, shape: { head: 1, leg: 1, torso: 1, limb: 1, face: "telur" as FaceShape, sh: 1 } };
+export const kidFrame = () => {
+  const { head: H, leg: L, torso: T } = V5.shape;
+  const hipY = -420 * L, shY = hipY - 292 * T;
+  return { hipY, shY, headY: shY - (174 + (H - 1) * 130) };
+};
 const LINE = "#2A1D18";
 const INK = "#1F140F";
 const N = { stroke: "none" } as const;
@@ -51,7 +58,16 @@ export const Head: React.FC<HeadProps> = ({ look, expr, gaze = [0, 0], turn = 0,
   const fx = t * 24;
   const W = kid ? 106 : 96;
   const wl = W * (1 + 0.05 * t), wr = W * (1 - 0.09 * t), cx = t * 14;
-  const faceD = man
+  const fs: FaceShape = kid ? V5.shape.face : "telur";
+  const faceD = kid && fs === "bulat"
+    ? `M${-wl - 8} 4 C${-wl - 8} -74 ${-wl * 0.62} -118 ${cx * 0.3} -118 C${wr * 0.62} -118 ${wr + 8} -74 ${wr + 8} 4 C${wr + 8} 78 ${wr * 0.6 + cx} 120 ${cx} 120 C${-wl * 0.6 + cx} 120 ${-wl - 8} 78 ${-wl - 8} 4Z`
+    : kid && fs === "kotak"
+    ? `M${-wl} -60 Q${-wl} -118 ${-wl + 56} -118 L${wr - 56} -118 Q${wr} -118 ${wr} -60 L${wr} 60 Q${wr} 124 ${wr - 64 + cx} 124 L${-wl + 64 + cx} 124 Q${-wl} 124 ${-wl} 60Z`
+    : kid && fs === "oval"
+    ? `M${-wl * 0.9} -10 C${-wl * 0.9} -86 ${-wl * 0.54} -126 ${cx * 0.3} -126 C${wr * 0.54} -126 ${wr * 0.9} -86 ${wr * 0.9} -10 C${wr * 0.9} 66 ${wr * 0.5 + cx} 128 ${cx} 138 C${-wl * 0.5 + cx} 128 ${-wl * 0.9} 66 ${-wl * 0.9} -10Z`
+    : kid && fs === "tembam"
+    ? `M${-wl * 0.9} -30 C${-wl * 0.88} -96 ${-wl * 0.5} -120 ${cx * 0.3} -120 C${wr * 0.5} -120 ${wr * 0.88} -96 ${wr * 0.9} -30 C${wr * 1.1} 30 ${wr * 1.12} 84 ${wr * 0.6 + cx} 112 Q${cx} 130 ${-wl * 0.6 + cx} 112 C${-wl * 1.12} 84 ${-wl * 1.1} 30 ${-wl * 0.9} -30Z`
+    : man
     ? `M${-wl} -8 C${-wl} -82 ${-wl * 0.6} -124 ${cx * 0.3} -124 C${wr * 0.6} -124 ${wr} -82 ${wr} -8 C${wr} 66 ${wr * 0.82 + cx} 116 ${cx + 30} 130 Q${cx} 138 ${cx - 30} 130 C${-wl * 0.82 + cx} 116 ${-wl} 66 ${-wl} -8Z`
     : `M${-wl} -6 C${-wl} -80 ${-wl * 0.6} -120 ${cx * 0.3} -120 C${wr * 0.6} -120 ${wr} -80 ${wr} -6 C${wr} 64 ${wr * 0.62 + cx} 118 ${cx} ${kid ? 128 : 134} C${-wl * 0.62 + cx} 118 ${-wl} 64 ${-wl} -6Z`;
   const hl = mix(look.hair, "#8C7A9C", 0.32); // hair highlight plane
@@ -78,6 +94,21 @@ export const Head: React.FC<HeadProps> = ({ look, expr, gaze = [0, 0], turn = 0,
         return <g fill={look.hair}><circle cx="0" cy="-150" r="56" /><path d="M-114 0 C-120 -126 -56 -152 0 -152 C56 -152 120 -126 114 0 Q96 40 70 50 L-70 50 Q-96 40 -114 0Z" /></g>;
       return <path d="M-118 0 C-126 -128 -60 -158 0 -158 C60 -158 126 -128 118 0 C122 90 116 180 96 230 Q60 240 40 200 L-40 200 Q-60 240 -96 230 C-116 180 -122 90 -118 0Z" fill={look.hair} />;
     }
+    const fsb: FaceShape = V5.shape.face;
+    if (kid && !boy && fsb === "bulat")
+      return <path d="M-136 10 C-144 -132 -68 -168 0 -168 C68 -168 144 -132 136 10 C140 82 122 128 94 142 Q62 152 52 126 L-52 126 Q-62 152 -94 142 C-122 128 -140 82 -136 10Z" fill={look.hair} />;
+    if (kid && !boy && fsb === "kotak")
+      return <path d="M-128 -56 Q-128 -156 -60 -158 L60 -158 Q128 -156 128 -56 L128 122 Q128 144 104 144 L-104 144 Q-128 144 -128 122Z" fill={look.hair} />;
+    if (kid && !boy && fsb === "oval")
+      return <path d="M-114 0 C-120 -128 -60 -158 0 -158 C60 -158 120 -128 114 0 L122 214 Q102 242 70 230 L66 120 L-66 120 L-70 230 Q-102 242 -122 214Z" fill={look.hair} />;
+    if (kid && !boy && fsb === "tembam")
+      return (
+        <g fill={look.hair}>
+          <circle cx="-104" cy="-118" r="44" />
+          <circle cx="104" cy="-118" r="44" />
+          <path d="M-120 20 C-128 -116 -60 -150 0 -150 C60 -150 128 -116 120 20 C122 60 112 86 96 96 L-96 96 C-112 86 -122 60 -120 20Z" />
+        </g>
+      );
     if (kid && !boy)
       return (
         <g>
@@ -157,7 +188,7 @@ export const Head: React.FC<HeadProps> = ({ look, expr, gaze = [0, 0], turn = 0,
   };
   const ear = (side: -1 | 1) => {
     if ((t > 0.3 && side > 0) || (t < -0.3 && side < 0)) return null;
-    const x = side * (side < 0 ? wl : wr) - side * 4;
+    const x = (side * (side < 0 ? wl : wr) - side * 4) * (fs === "oval" ? 0.9 : fs === "bulat" ? 1.06 : fs === "tembam" ? 0.96 : 1);
     return (
       <g key={"e" + side} transform={`translate(${x} 20) scale(${side} 1)`}>
         <path d="M-2 -24 C16 -28 26 -10 22 6 C18 22 6 26 -2 22Z" fill={look.skin} />
@@ -215,11 +246,17 @@ export const Head: React.FC<HeadProps> = ({ look, expr, gaze = [0, 0], turn = 0,
       </g>
     );
   } else if (kid) {
-    // girl: side-parted fringe + orange clip
+    // girl: fringe follows the face silhouette; orange clip on every variant
+    const fringe =
+      fs === "bulat" ? "M-124 4 C-130 -112 -64 -152 0 -152 C64 -152 130 -112 124 4 C116 -48 98 -76 72 -88 C44 -70 -44 -70 -72 -88 C-98 -76 -116 -48 -124 4Z"
+      : fs === "kotak" ? "M-118 -8 L-118 -84 Q-116 -146 -52 -148 L52 -148 Q116 -146 118 -84 L118 -8 L102 -8 L102 -58 L-102 -58 L-102 -8Z"
+      : fs === "oval" ? "M-108 16 C-114 -100 -60 -142 0 -142 C60 -142 114 -100 108 16 C100 -46 72 -88 10 -98 L0 -118 L-10 -98 C-72 -88 -100 -46 -108 16Z"
+      : fs === "tembam" ? "M-110 -20 C-114 -110 -58 -140 0 -140 C58 -140 114 -110 110 -20 C100 -56 84 -74 60 -80 C46 -64 30 -64 18 -78 C2 -62 -16 -62 -30 -78 C-46 -64 -64 -66 -78 -80 C-94 -70 -104 -50 -110 -20Z"
+      : "M-112 2 C-118 -98 -62 -136 10 -138 C80 -138 120 -100 116 -8 C106 -48 92 -70 70 -86 C58 -58 26 -48 -12 -58 C-44 -62 -72 -54 -90 -38 C-102 -26 -108 -12 -112 2Z";
     front = (
       <g>
-        <path d="M-112 2 C-118 -98 -62 -136 10 -138 C80 -138 120 -100 116 -8 C106 -48 92 -70 70 -86 C58 -58 26 -48 -12 -58 C-44 -62 -72 -54 -90 -38 C-102 -26 -108 -12 -112 2Z" fill={look.hair} />
-        <path d="M70 -86 C82 -70 94 -48 100 -22 C104 -50 96 -72 84 -86Z" fill={hd} {...N} />
+        <path d={fringe} fill={look.hair} />
+        {fs === "telur" ? <path d="M70 -86 C82 -70 94 -48 100 -22 C104 -50 96 -72 84 -86Z" fill={hd} {...N} /> : null}
         <path d="M-74 -116 C-44 -132 0 -136 30 -128 C0 -120 -40 -108 -64 -94Z" fill={hl} {...N} />
         <g transform="rotate(-24 76 -98)">
           <rect x="52" y="-106" width="48" height="17" rx="8.5" fill="#F39A1E" />
@@ -329,18 +366,19 @@ export const Figure: React.FC<{ look: Look; rig: Rig }> = ({ look, rig }) => {
   const kid = look.kind === "girl";
   const woman = look.kind === "woman";
   const bw = look.build === "gemuk" ? 1.22 : look.build === "kurus" ? 0.88 : 1;
-  const SH = (kid ? 96 : 128) * bw;
-  const shY = kid ? -712 : -735;
-  const hipY = kid ? -420 : -470;
-  const [ua, fa] = kid ? [150, 140] : [190, 175];
-  const [th, sh] = kid ? [215, 205] : [245, 225];
-  const armW = kid ? 32 : 36;
-  const legW = kid ? 34 : 42;
+  const SH = (kid ? 96 * (V5.shape.sh ?? 1) : 128) * bw;
+  const KS = V5.shape, KF = kidFrame(), AK = (KS.leg + KS.torso) / 2;
+  const shY = kid ? KF.shY : -735;
+  const hipY = kid ? KF.hipY : -470;
+  const [ua, fa] = kid ? [150 * AK, 140 * AK] : [190, 175];
+  const [th, sh] = kid ? [215 * KS.leg, 205 * KS.leg] : [245, 225];
+  const armW = kid ? 32 * KS.limb : 36;
+  const legW = kid ? 34 * KS.limb : 42;
   const h0 = rig.head ?? {};
   const head = rig.freeBend ? h0 : { dx: clampN(h0.dx ?? 0, -30, 30), dy: clampN(h0.dy ?? 0, -20, 40), tilt: clampN(h0.tilt ?? 0, -12, 12) };
   const lean = rig.freeBend ? rig.lean ?? 0 : clampN(rig.lean ?? 0, -8, 8);
-  const headScale = kid ? 1.1 : 0.86;
-  const headC: P = [head.dx ?? 0, (kid ? -886 : -912) + (head.dy ?? 0)];
+  const headScale = kid ? 1.1 * KS.head : 0.86;
+  const headC: P = [head.dx ?? 0, (kid ? KF.headY : -912) + (head.dy ?? 0)];
 
   const sA: P = rig.shoulders ? rig.shoulders[0] : [-SH + 16, shY + 18];
   const sB: P = rig.shoulders ? rig.shoulders[1] : [SH - 16, shY + 18];
@@ -463,8 +501,8 @@ export const Figure: React.FC<{ look: Look; rig: Rig }> = ({ look, rig }) => {
   const tie = look.tie ? (
     <g>
       <path d={`M-13 ${shY + 24} L13 ${shY + 24} L9 ${shY + 46} L-9 ${shY + 46}Z`} fill={look.tieShade ?? look.tie} />
-      <path d={`M-9 ${shY + 46} L9 ${shY + 46} L19 ${shY + (kid ? 176 : 230)} L0 ${shY + (kid ? 198 : 254)} L-19 ${shY + (kid ? 176 : 230)}Z`} fill={look.tie} />
-      <path d={`M2 ${shY + 48} L9 ${shY + 46} L19 ${shY + (kid ? 176 : 230)} L0 ${shY + (kid ? 198 : 254)}Z`} fill={look.tieShade ?? look.tie} opacity="0.55" {...N} />
+      <path d={`M-9 ${shY + 46} L9 ${shY + 46} L19 ${shY + (kid ? 176 * KS.torso : 230)} L0 ${shY + (kid ? 198 * KS.torso : 254)} L-19 ${shY + (kid ? 176 * KS.torso : 230)}Z`} fill={look.tie} />
+      <path d={`M2 ${shY + 48} L9 ${shY + 46} L19 ${shY + (kid ? 176 * KS.torso : 230)} L0 ${shY + (kid ? 198 * KS.torso : 254)}Z`} fill={look.tieShade ?? look.tie} opacity="0.55" {...N} />
     </g>
   ) : null;
   const pocket = <path d={`M28 ${shY + 74} L68 ${shY + 74} L68 ${shY + 112} Q48 ${shY + 118} 28 ${shY + 112}Z M28 ${shY + 86} L68 ${shY + 86}`} fill="none" stroke={shirtS} strokeWidth="3.5" strokeLinejoin="round" />;
@@ -483,7 +521,7 @@ export const Figure: React.FC<{ look: Look; rig: Rig }> = ({ look, rig }) => {
   ) : (
     (() => {
       const long = !!look.longSkirt;
-      const hy = long ? Math.max(lA.e[1], lB.e[1]) - 34 : hipY + 140;
+      const hy = long ? Math.max(lA.e[1], lB.e[1]) - 34 : hipY + 140 * KS.leg;
       const LA = long ? hemFor(-1, 86, hipY - 46, hy, 136, 1, true) : hemFor(-1, 86, hipY - 46, hy, 130);
       const LB = long ? hemFor(1, 86, hipY - 46, hy, 136, 1, true) : hemFor(1, 86, hipY - 46, hy, 130);
       const d = `M-86 ${hipY - 46} L86 ${hipY - 46} C100 ${hipY + 30} ${LB + 6} ${hy - (long ? 90 : 50)} ${LB} ${hy} Q0 ${hy + 18} ${-LA} ${hy} C${-LA - 6} ${hy - (long ? 90 : 50)} -100 ${hipY + 30} -86 ${hipY - 46}Z`;
