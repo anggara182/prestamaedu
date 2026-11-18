@@ -48,6 +48,8 @@ def skeleton(H=1.0, B=1.0, W=1.0, cx=420):
     # head
     hcx, hcy = cx, Y(540) - 86 * H
     S["head"] = (hcx, hcy, H)
+    S["J"] = dict(hipL=P(395, 860), kneeL=P(390, 1040), ankL=P(386, 1196), hipR=P(448, 860), kneeR=P(468, 1040), ankR=P(486, 1192),
+                  shL=sl, elL=el, wrL=wl, shR=sr, elR=er, wrR=wr, neck=P(420, 540), sh0=P(358, 588), sh1=P(482, 588), w0=w0, w1=w1, h0=h0, h1=h1)
     return S
 
 def head_pts(hcx, hcy, H, rx=74, ry=86, chin=0.0):
@@ -347,8 +349,208 @@ def anime():
             '<ellipse cx="430" cy="1246" rx="150" ry="14" fill="#3A2824" opacity=".12"/><use href="#c5"/>' + closeup("c5", S, ring="#FFFFFF", zoom=1.5))
     return svg(body, defs)
 
-STY = [("corporate", corporate), ("kidsbook", kidsbook), ("clay", clay), ("lineart", lineart), ("anime", anime)]
+
+# ======================================================================= 6 CHIBI STIKER (1:2)
+def chibi():
+    S = skeleton(H=1.9, B=0.52, W=1.4)
+    hcx, hcy, H = S["head"]
+    LN = "#3B2A33"
+    def p(d, fill, sw=5):
+        return path(d, fill=fill, stroke=LN, stroke_width=sw, stroke_linejoin="round")
+    b = p(S["legL"], "#FFE1CC") + p(S["legR"], "#F7CBB0") + p(S["sockL"], "#FFFFFF") + p(S["sockR"], "#FFFFFF") + p(S["shoeL"], "#5A4E7A") + p(S["shoeR"], "#5A4E7A")
+    b += p(S["skirt"], "#FF7A85") + p(S["armL"], "#F7CBB0") + p(S["neck"], "#FFE1CC") + p(S["torso"], "#FFFFFF")
+    b += p(S["tie"], "#FF7A85", 4) + p(S["sleeveL"], "#FFFFFF")
+    bx, by = S["book"]
+    b += book(bx, by, 1.05, "#7FB7FF", "#5B95E8", "#FFFFFF", f'stroke="{LN}" stroke-width="5"')
+    hx, hy = S["handL"]
+    b += ell(hx, hy, 22, 17, -20, fill="#FFE1CC", stroke=LN, stroke_width=5)
+    b += p(S["armR"], "#FFE1CC") + p(S["sleeveR"], "#FFFFFF")
+    x, y, s_, r = S["handR"]
+    b += ell(x - 4, y + 14, 26, 24, 0, fill="#FFE1CC", stroke=LN, stroke_width=5)
+    hb = cr([(hcx + x_ * 74 * H, hcy + y_ * 86 * H) for x_, y_ in [(0, -1.1), (0.84, -0.96), (1.18, -0.36), (1.16, 0.4), (0.98, 0.74), (0.5, 0.74), (-0.5, 0.74), (-0.98, 0.74), (-1.16, 0.4), (-1.18, -0.36), (-0.84, -0.96)]])
+    b += p(hb, "#4A3550")
+    face = cr([(hcx + x_ * 76 * H, hcy + y_ * 76 * H) for x_, y_ in [(0, -0.96), (0.76, -0.76), (1.04, -0.12), (0.94, 0.48), (0.56, 0.88), (0, 0.98), (-0.56, 0.88), (-0.94, 0.48), (-1.04, -0.12), (-0.76, -0.76)]])
+    b += p(face, "#FFE1CC")
+    fr = cr([(hcx + x_ * 76 * H, hcy + y_ * 80 * H) for x_, y_ in [(0.1, -1.1), (0.94, -0.88), (1.12, -0.3), (0.94, -0.16), (0.6, -0.5), (0.1, -0.4), (-0.4, -0.5), (-0.9, -0.16), (-1.1, -0.42), (-0.84, -0.98)]])
+    b += p(fr, "#4A3550")
+    b += f'<path d="M{f(hcx-50*H)} {f(hcy-70*H)} Q{f(hcx-10*H)} {f(hcy-90*H)} {f(hcx+30*H)} {f(hcy-82*H)}" stroke="#8C6E99" stroke-width="{f(7*H)}" fill="none" stroke-linecap="round"/>'
+    b += clip_shape(hcx, hcy, H, "#FFB347", f'stroke="{LN}" stroke-width="3"')
+    for sx in (-1, 1):
+        ex, ey = hcx + sx * 32 * H, hcy + 12 * H
+        b += ell(ex, ey, 10 * H, 13 * H, fill="#2E2236") + ell(ex + 3.5 * H, ey - 5 * H, 4 * H, 4.5 * H, fill="#fff") + f'<circle cx="{f(ex-3*H)}" cy="{f(ey+5*H)}" r="{f(2*H)}" fill="#fff"/>'
+        b += ell(hcx + sx * 52 * H, hcy + 34 * H, 12 * H, 7 * H, fill="#FF9AA8", opacity=".85")
+    b += f'<path d="M{f(hcx-10*H)} {f(hcy+36*H)} q{f(5*H)} {f(6*H)} {f(10*H)} 0 q{f(5*H)} {f(6*H)} {f(10*H)} 0" stroke="{LN}" stroke-width="{f(2.6*H)}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+    defs = ('<filter id="stk" x="-15%" y="-15%" width="130%" height="130%"><feMorphology in="SourceAlpha" operator="dilate" radius="16" result="d"/><feFlood flood-color="#FFFFFF"/><feComposite in2="d" operator="in" result="w"/>'
+            '<feDropShadow in="w" dx="0" dy="10" stdDeviation="10" flood-color="#5A3A6A" flood-opacity=".25" result="ws"/><feMerge><feMergeNode in="ws"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
+            f'<g id="c6"><g filter="url(#stk)">{b}</g></g>')
+    dots = "".join(f'<circle cx="{x}" cy="{y}" r="7" fill="#FFC6D0"/>' for x, y in [(160, 420), (220, 980), (760, 820), (700, 1120), (130, 760)])
+    body = ('<rect width="1080" height="1350" fill="#FFF3F5"/><circle cx="430" cy="900" r="320" fill="#FFE3EA"/>' + dots + '<use href="#c6"/>' + closeup("c6", S, ring="#FFE3EA", zoom=1.5))
+    return svg(body, defs, bg="#FFF3F5")
+
+# ======================================================================= 7 RETRO 60-AN (1:6, geometric, halftone)
+def retro():
+    S = skeleton(H=0.86, B=1.1, W=0.6)
+    J = S["J"]; hcx, hcy, H = S["head"]
+    INK, SKIN, SKS, SHIRT, CORAL, MUST, TEAL = "#2B2A33", "#F2C29A", "#D99A72", "#FBF6EC", "#E4573D", "#E5B53A", "#2F8C8C"
+    ln = lambda a, b_, w, c: f'<path d="M{f(a[0])} {f(a[1])} L{f(b_[0])} {f(b_[1])}" stroke="{c}" stroke-width="{w}" stroke-linecap="round"/>'
+    pl = lambda pts, fill, extra="": f'<path d="M' + " L".join(f"{f(x)} {f(y)}" for x, y in pts) + f'Z" fill="{fill}" {extra}/>'
+    b = ""
+    for hip, knee, ank, c in ((J["hipL"], J["kneeL"], J["ankL"], SKIN), (J["hipR"], J["kneeR"], J["ankR"], SKS)):
+        b += ln(hip, ank, 12, c)
+        b += pl([(ank[0] - 10, ank[1] - 30), (ank[0] + 10, ank[1] - 30), (ank[0] + 10, ank[1])], "#FFFFFF")
+        b += pl([(ank[0] - 14, ank[1] + 2), (ank[0] + 30, ank[1] + 4), (ank[0] + 34, ank[1] + 18), (ank[0] - 14, ank[1] + 18)], INK)
+    w0, w1, h0, h1 = J["w0"], J["w1"], J["h0"], J["h1"]
+    b += pl([(w0[0] + 6, w0[1]), (w1[0] - 6, w1[1]), (h1[0] + 40, h1[1] - 6), (h0[0] - 40, h0[1] - 6)], CORAL)
+    b += f'<clipPath id="rsk"><path d="M{f(w0[0]+6)} {f(w0[1])} L{f(w1[0]-6)} {f(w1[1])} L{f(h1[0]+40)} {f(h1[1]-6)} L{f(h0[0]-40)} {f(h0[1]-6)}Z"/></clipPath>'
+    b += f'<rect x="{f((w0[0]+w1[0])/2)}" y="{f(w0[1])}" width="200" height="260" fill="url(#ht)" clip-path="url(#rsk)"/>'
+    sh0, sh1 = J["sh0"], J["sh1"]
+    b += ln(J["shL"], J["elL"], 10, SKS) + ln(J["elL"], J["wrL"], 10, SKS)
+    b += pl([(sh0[0] - 8, sh0[1]), (sh1[0] + 8, sh1[1]), (w1[0] - 4, w1[1] + 4), (w0[0] + 4, w0[1] + 4)], SHIRT)
+    b += pl([(J["neck"][0] - 22, sh0[1] - 2), (J["neck"][0], sh0[1] + 30), (J["neck"][0] + 22, sh0[1] - 2)], SKIN)
+    nx = J["neck"][0]
+    b += pl([(nx - 5, sh0[1] + 20), (nx + 5, sh0[1] + 20), (nx + 9, sh0[1] + 120), (nx, sh0[1] + 136), (nx - 9, sh0[1] + 120)], CORAL)
+    b += pl([(nx - 30, sh0[1] - 6), (nx - 4, sh0[1] + 26), (nx - 40, sh0[1] + 20)], "#FFFFFF", f'stroke="{INK}" stroke-width="3"') + pl([(nx + 30, sh0[1] - 6), (nx + 4, sh0[1] + 26), (nx + 40, sh0[1] + 20)], "#FFFFFF", f'stroke="{INK}" stroke-width="3"')
+    bx, by = J["wrL"]
+    b += f'<g transform="translate({f(bx+10)} {f(by+10)}) rotate(-14)"><rect x="-34" y="-46" width="68" height="92" fill="{TEAL}"/><rect x="-34" y="-46" width="10" height="92" fill="#1F6B6B"/><rect x="-14" y="-28" width="36" height="14" fill="{SHIRT}"/></g>'
+    b += f'<circle cx="{f(bx+2)}" cy="{f(by)}" r="12" fill="{SKS}"/>'
+    b += ln(J["shR"], J["elR"], 10, SKIN) + ln(J["elR"], J["wrR"], 10, SKIN)
+    wx, wy = J["wrR"]
+    b += f'<path d="M{f(wx-12)} {f(wy+4)} L{f(wx-14)} {f(wy-26)} L{f(wx-4)} {f(wy-40)} L{f(wx+2)} {f(wy-18)} L{f(wx+12)} {f(wy-34)} L{f(wx+14)} {f(wy-8)} L{f(wx+6)} {f(wy+6)}Z" fill="{SKIN}"/>'
+    b += pl([(sh0[0] - 12, sh0[1] - 4), (sh0[0] + 14, sh0[1] - 6), (sh0[0] + 4, sh0[1] + 46), (sh0[0] - 22, sh0[1] + 40)], SHIRT, f'stroke="{INK}" stroke-width="3"')
+    b += pl([(sh1[0] - 14, sh1[1] - 6), (sh1[0] + 12, sh1[1] - 4), (sh1[0] + 34, sh1[1] + 26), (sh1[0] + 8, sh1[1] + 36)], SHIRT, f'stroke="{INK}" stroke-width="3"')
+    # head: flat top, wide cheeks, angular helmet hair with a flip
+    R = 74 * H
+    b += pl([(hcx - R * 1.24, hcy - R * 0.2), (hcx - R * 1.04, hcy - R * 1.18), (hcx + R * 1.04, hcy - R * 1.18), (hcx + R * 1.24, hcy - R * 0.2), (hcx + R * 1.5, hcy + R * 0.86), (hcx + R * 0.9, hcy + R * 0.7), (hcx - R * 0.9, hcy + R * 0.7), (hcx - R * 1.5, hcy + R * 0.86)], INK)
+    b += pl([(hcx - R * 0.96, hcy - R * 0.5), (hcx + R * 0.96, hcy - R * 0.5), (hcx + R * 1.04, hcy + R * 0.46), (hcx + R * 0.4, hcy + R * 1.04), (hcx - R * 0.4, hcy + R * 1.04), (hcx - R * 1.04, hcy + R * 0.46)], SKIN)
+    b += pl([(hcx - R * 1.04, hcy - R * 0.44), (hcx - R * 0.7, hcy - R * 1.0), (hcx + R * 0.9, hcy - R * 1.02), (hcx + R * 1.06, hcy - R * 0.36), (hcx + R * 0.3, hcy - R * 0.62), (hcx - R * 0.6, hcy - R * 0.36)], INK)
+    b += f'<g transform="translate({f(hcx+R*0.7)} {f(hcy-R*0.92)}) rotate(-20)"><rect x="-18" y="-6" width="36" height="12" fill="{MUST}"/></g>'
+    for sx in (-1, 1):
+        ex, ey = hcx + sx * R * 0.42, hcy + R * 0.08
+        b += ell(ex, ey, R * 0.2, R * 0.24, fill="#FFFFFF", stroke=INK, stroke_width=3) + f'<circle cx="{f(ex+R*0.08)}" cy="{f(ey+R*0.02)}" r="{f(R*0.1)}" fill="{INK}"/>'
+        b += ln((ex - R * 0.2, ey - R * 0.36 - sx * 3), (ex + R * 0.2, ey - R * 0.36 + sx * 3), 4, INK)
+        b += f'<circle cx="{f(hcx+sx*R*0.66)}" cy="{f(hcy+R*0.5)}" r="{f(R*0.13)}" fill="url(#ht2)"/>'
+    b += pl([(hcx + R * 0.06, hcy + R * 0.22), (hcx + R * 0.24, hcy + R * 0.5), (hcx + R * 0.02, hcy + R * 0.5)], SKS)
+    b += f'<path d="M{f(hcx-R*0.3)} {f(hcy+R*0.66)} Q{f(hcx)} {f(hcy+R*0.9)} {f(hcx+R*0.34)} {f(hcy+R*0.62)} Q{f(hcx)} {f(hcy+R*0.76)} {f(hcx-R*0.3)} {f(hcy+R*0.66)}Z" fill="{INK}"/>'
+    defs = ('<pattern id="ht" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="3.2" fill="#B83A26" opacity=".7"/></pattern>'
+            '<pattern id="ht2" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.8" fill="#E4573D"/></pattern>'
+            '<filter id="pap"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="2"/><feColorMatrix values="0 0 0 0 .4  0 0 0 0 .3  0 0 0 0 .2  0 0 0 .07 0"/></filter>'
+            f'<g id="c7">{b}</g>')
+    star = lambda x, y, r: '<path d="' + "M" + " L".join(f"{f(x + math.cos(i * math.pi / 8) * (r if i % 2 == 0 else r * 0.42))} {f(y + math.sin(i * math.pi / 8) * (r if i % 2 == 0 else r * 0.42))}" for i in range(16)) + f'Z" fill="{MUST}"/>'
+    boom = '<path d="M140 1080 Q220 980 300 1060 Q230 1030 170 1110Z" fill="#2F8C8C"/><path d="M780 1000 Q860 900 940 980 Q870 950 810 1030Z" fill="#E4573D"/>'
+    body = ('<rect width="1080" height="1350" fill="#F4E9D4"/>' + star(250, 360, 120) + boom + f'<rect x="120" y="1238" width="620" height="8" fill="{INK}"/>' +
+            '<use href="#c7"/>' + closeup("c7", S, ring="#FFFFFF", zoom=1.45) + '<rect width="1080" height="1350" filter="url(#pap)"/>')
+    return svg(body, defs, bg="#F4E9D4")
+
+# ======================================================================= 8 VECTOR GLOW (1:3.5, rounded, rim light, night)
+def glow():
+    S = skeleton(H=1.32, B=0.78, W=1.22)
+    hcx, hcy, H = S["head"]
+    def lg(id_, a, b_):
+        return f'<linearGradient id="{id_}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{a}"/><stop offset="1" stop-color="{b_}"/></linearGradient>'
+    defs = (lg("vSk", "#FFD9BC", "#E9A984") + lg("vSkD", "#F0B996", "#C98463") + lg("vHr", "#3A3466", "#14112B") + lg("vSh", "#FFFFFF", "#C9D3EE") +
+            lg("vRd", "#FF6B6B", "#C23A55") + lg("vBl", "#5CC8FF", "#2C6FD6") + lg("vShoe", "#3E4470", "#1A1D38") +
+            '<radialGradient id="vGlow"><stop offset="0" stop-color="#FFB46B" stop-opacity=".55"/><stop offset=".5" stop-color="#7A6BFF" stop-opacity=".2"/><stop offset="1" stop-color="#7A6BFF" stop-opacity="0"/></radialGradient>'
+            '<linearGradient id="vBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101A3E"/><stop offset="1" stop-color="#25285E"/></linearGradient>'
+            '<filter id="rim" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="3" result="d"/><feOffset in="d" dx="5" dy="-3" result="o"/><feComposite in="o" in2="SourceAlpha" operator="out" result="edge"/>'
+            '<feFlood flood-color="#FFC98A"/><feComposite in2="edge" operator="in" result="rimc"/><feGaussianBlur in="SourceAlpha" stdDeviation="22" result="g"/><feFlood flood-color="#FF9F5A" flood-opacity=".35"/><feComposite in2="g" operator="in" result="glow"/>'
+            '<feMerge><feMergeNode in="glow"/><feMergeNode in="SourceGraphic"/><feMergeNode in="rimc"/></feMerge></filter>')
+    b = path(S["legL"], fill="url(#vSk)") + path(S["legR"], fill="url(#vSkD)") + path(S["sockL"], fill="url(#vSh)") + path(S["sockR"], fill="url(#vSh)")
+    b += path(S["shoeL"], fill="url(#vShoe)") + path(S["shoeR"], fill="url(#vShoe)") + path(S["skirt"], fill="url(#vRd)")
+    b += path(S["armL"], fill="url(#vSkD)") + path(S["neck"], fill="url(#vSkD)") + path(S["torso"], fill="url(#vSh)")
+    b += path(S["collarL"], fill="#FFFFFF") + path(S["collarR"], fill="#FFFFFF") + path(S["tie"], fill="url(#vRd)") + path(S["sleeveL"], fill="url(#vSh)")
+    bx, by = S["book"]
+    b += book(bx, by, 1.1, "url(#vBl)", "#2C6FD6", "#EAF6FF")
+    hx, hy = S["handL"]
+    b += ell(hx, hy, 23, 18, -20, fill="url(#vSk)")
+    b += path(S["armR"], fill="url(#vSk)") + path(S["sleeveR"], fill="url(#vSh)")
+    x, y, s_, r = S["handR"]
+    b += hand_open(x, y + 6, 1.15, r, "url(#vSk)")
+    hb = cr([(hcx + x_ * 74 * H, hcy + y_ * 86 * H) for x_, y_ in [(0, -1.12), (0.82, -1.0), (1.18, -0.4), (1.18, 0.36), (1.0, 0.76), (0.56, 0.78), (-0.56, 0.78), (-1.0, 0.76), (-1.18, 0.36), (-1.18, -0.4), (-0.82, -1.0)]])
+    b += path(hb, fill="url(#vHr)")
+    face = cr([(hcx + x_ * 76 * H, hcy + y_ * 80 * H) for x_, y_ in [(0, -0.98), (0.72, -0.8), (1.0, -0.18), (0.96, 0.42), (0.64, 0.86), (0, 1.0), (-0.64, 0.86), (-0.96, 0.42), (-1.0, -0.18), (-0.72, -0.8)]])
+    b += path(face, fill="url(#vSk)")
+    fr = cr([(hcx + x_ * 76 * H, hcy + y_ * 82 * H) for x_, y_ in [(0.1, -1.12), (0.92, -0.92), (1.12, -0.36), (0.98, -0.1), (0.72, -0.48), (0.2, -0.4), (-0.4, -0.34), (-0.92, -0.18), (-1.1, -0.48), (-0.82, -1.0)]])
+    b += path(fr, fill="url(#vHr)")
+    b += clip_shape(hcx, hcy, H, "#FFB347")
+    for sx in (-1, 1):
+        ex, ey = hcx + sx * 30 * H, hcy + 14 * H
+        b += ell(ex, ey, 9 * H, 11 * H, fill="#1A1430") + f'<circle cx="{f(ex+3.5*H)}" cy="{f(ey-4.5*H)}" r="{f(3.4*H)}" fill="#fff"/>'
+        b += ell(hcx + sx * 50 * H, hcy + 38 * H, 12 * H, 7 * H, fill="#FF8E9E", opacity=".6")
+    b += f'<path d="M{f(hcx-12*H)} {f(hcy+44*H)} Q{f(hcx)} {f(hcy+58*H)} {f(hcx+12*H)} {f(hcy+44*H)}" stroke="#7A2A3A" stroke-width="{f(3.6*H)}" fill="none" stroke-linecap="round"/>'
+    defs += f'<g id="c8"><g filter="url(#rim)">{b}</g></g>'
+    stars = "".join(f'<circle cx="{x}" cy="{y}" r="{r_}" fill="#FFFFFF" opacity="{o}"/>' for x, y, r_, o in [(120, 220, 3, .8), (300, 160, 2, .6), (980, 240, 3, .7), (640, 120, 2, .5), (900, 700, 2.5, .6), (160, 860, 2, .5), (760, 1060, 3, .7), (220, 560, 2, .6)])
+    body = ('<rect width="1080" height="1350" fill="url(#vBg)"/>' + stars + '<circle cx="430" cy="760" r="430" fill="url(#vGlow)"/>'
+            '<ellipse cx="430" cy="1250" rx="200" ry="24" fill="#05081A" opacity=".5"/><use href="#c8"/>' + closeup("c8", S, ring="#2E3470", zoom=1.5))
+    return svg(body, defs, bg="#101A3E")
+
+# ======================================================================= 10 GRAINY GRADIENT (1:7, tall, pastel gradients + grain, minimal face)
+def grainy():
+    S = skeleton(H=0.74, B=1.24, W=0.8)
+    hcx, hcy, H = S["head"]
+    def lg(id_, a, b_, x2="0.4", y2="1"):
+        return f'<linearGradient id="{id_}" x1="0" y1="0" x2="{x2}" y2="{y2}"><stop offset="0" stop-color="{a}"/><stop offset="1" stop-color="{b_}"/></linearGradient>'
+    defs = (lg("gS", "#FFD7C2", "#F2A98E") + lg("gS2", "#F6BFA4", "#DB8F78") + lg("gH", "#4B3D78", "#1C1838") + lg("gW", "#FFFFFF", "#E2DAF3") + lg("gR", "#FF8C7A", "#E2457A") +
+            lg("gB", "#8CC2FF", "#4E7CF0") + lg("gK", "#3F3A62", "#1F1C36") +
+            '<filter id="grain" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="11" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0.15  0 0 0 0 0.1  0 0 0 0 0.25  0 0 0 -1.5 1.05" result="m"/>'
+            '<feComposite in="m" in2="SourceAlpha" operator="in" result="sp0"/><feComponentTransfer in="sp0" result="sp"><feFuncA type="linear" slope=".22"/></feComponentTransfer><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="sp"/></feMerge></filter>'
+            '<radialGradient id="gBg" cx=".3" cy=".3" r=".9"><stop offset="0" stop-color="#FFD9C9"/><stop offset=".55" stop-color="#E9D9F6"/><stop offset="1" stop-color="#CFE3FA"/></radialGradient>')
+    b = path(S["legL"], fill="url(#gS)") + path(S["legR"], fill="url(#gS2)") + path(S["sockL"], fill="url(#gW)") + path(S["sockR"], fill="url(#gW)")
+    b += path(S["shoeL"], fill="url(#gK)") + path(S["shoeR"], fill="url(#gK)") + path(S["skirt"], fill="url(#gR)")
+    b += path(S["armL"], fill="url(#gS2)") + path(S["neck"], fill="url(#gS)") + path(S["torso"], fill="url(#gW)")
+    b += path(S["tie"], fill="url(#gR)") + path(S["sleeveL"], fill="url(#gW)")
+    bx, by = S["book"]
+    b += book(bx, by, 0.92, "url(#gB)", "#4E7CF0", "#FFFFFF")
+    hx, hy = S["handL"]
+    b += ell(hx, hy, 17, 13, -20, fill="url(#gS)")
+    b += path(S["armR"], fill="url(#gS)") + path(S["sleeveR"], fill="url(#gW)")
+    x, y, s_, r = S["handR"]
+    b += hand_open(x, y, 0.85, r, "url(#gS)")
+    b += path(hairback(hcx, hcy, H), fill="url(#gH)")
+    b += path(cr(head_pts(hcx, hcy, H, chin=0.06)), fill="url(#gS)")
+    b += path(fringe(hcx, hcy, H), fill="url(#gH)")
+    b += clip_shape(hcx, hcy, H, "#FFB45C")
+    for sx in (-1, 1):
+        b += f'<path d="M{f(hcx+sx*24*H-8)} {f(hcy+12)} q8 7 16 0" stroke="#3A2B4A" stroke-width="3.5" fill="none" stroke-linecap="round"/>'
+        b += ell(hcx + sx * 40 * H, hcy + 34, 11, 6, fill="#FF8C9A", opacity=".55")
+    b += f'<path d="M{f(hcx+2)} {f(hcy+18)} l4 12" stroke="#C9806A" stroke-width="3" stroke-linecap="round"/>'
+    b += f'<path d="M{f(hcx-7)} {f(hcy+44)} q7 5 14 0" stroke="#B5455A" stroke-width="3.5" fill="none" stroke-linecap="round"/>'
+    defs += f'<g id="c10"><g filter="url(#grain)">{b}</g></g>'
+    body = ('<rect width="1080" height="1350" fill="#F7F1F6"/><g filter="url(#grain)"><path d="M120 640 C120 360 340 220 560 260 C800 300 900 520 860 800 C820 1080 640 1200 420 1190 C200 1180 120 920 120 640Z" fill="url(#gBg)"/></g>'
+            '<ellipse cx="430" cy="1248" rx="120" ry="12" fill="#3F3A62" opacity=".12"/><use href="#c10"/>' + closeup("c10", S, ring="#EFE4F7", zoom=1.6))
+    return svg(body, defs, bg="#F7F1F6")
+
+# ======================================================================= 9 PIXEL ART (built from a flat chibi source, pixelated in pixel_art.py)
+def pixsrc():
+    S = skeleton(H=1.55, B=0.66, W=1.3)
+    hcx, hcy, H = S["head"]
+    b = path(S["legL"], fill="#F6C7A1") + path(S["legR"], fill="#E3A985") + path(S["sockL"], fill="#FFFFFF") + path(S["sockR"], fill="#E8E8F0")
+    b += path(S["shoeL"], fill="#2B2B3C") + path(S["shoeR"], fill="#2B2B3C") + path(S["skirt"], fill="#E43B44") + path(S["skirtShade"], fill="#A82633")
+    b += path(S["armL"], fill="#E3A985") + path(S["neck"], fill="#E3A985") + path(S["torso"], fill="#FFFFFF") + path(S["torsoShade"], fill="#C0CBDC")
+    b += path(S["tie"], fill="#E43B44") + path(S["sleeveL"], fill="#FFFFFF")
+    bx, by = S["book"]
+    b += book(bx, by, 1.1, "#3E8EDE", "#2462A8", "#FFFFFF")
+    hx, hy = S["handL"]
+    b += ell(hx, hy, 24, 18, -20, fill="#F6C7A1")
+    b += path(S["armR"], fill="#F6C7A1") + path(S["sleeveR"], fill="#FFFFFF")
+    x, y, s_, r = S["handR"]
+    b += ell(x, y + 10, 30, 30, 0, fill="#F6C7A1")
+    hb = cr([(hcx + x_ * 74 * H, hcy + y_ * 86 * H) for x_, y_ in [(0, -1.12), (0.82, -1.0), (1.18, -0.4), (1.18, 0.36), (1.0, 0.76), (0.56, 0.78), (-0.56, 0.78), (-1.0, 0.76), (-1.18, 0.36), (-1.18, -0.4), (-0.82, -1.0)]])
+    b += path(hb, fill="#262038")
+    face = cr([(hcx + x_ * 76 * H, hcy + y_ * 80 * H) for x_, y_ in [(0, -0.98), (0.72, -0.8), (1.0, -0.18), (0.96, 0.42), (0.64, 0.86), (0, 1.0), (-0.64, 0.86), (-0.96, 0.42), (-1.0, -0.18), (-0.72, -0.8)]])
+    b += path(face, fill="#F6C7A1")
+    fr = cr([(hcx + x_ * 76 * H, hcy + y_ * 82 * H) for x_, y_ in [(0.1, -1.12), (0.92, -0.92), (1.12, -0.36), (0.98, -0.1), (0.72, -0.48), (0.2, -0.4), (-0.4, -0.34), (-0.92, -0.18), (-1.1, -0.48), (-0.82, -1.0)]])
+    b += path(fr, fill="#262038")
+    b += clip_shape(hcx, hcy, H * 1.3, "#F7A33B")
+    for sx in (-1, 1):
+        b += f'<rect x="{f(hcx+sx*30*H-10*H)}" y="{f(hcy+2*H)}" width="{f(20*H)}" height="{f(26*H)}" fill="#1A1424"/><rect x="{f(hcx+sx*30*H)}" y="{f(hcy+2*H)}" width="{f(10*H)}" height="{f(10*H)}" fill="#FFFFFF"/>'
+        b += f'<rect x="{f(hcx+sx*52*H-10*H)}" y="{f(hcy+36*H)}" width="{f(20*H)}" height="{f(10*H)}" fill="#F08A8A"/>'
+    b += f'<rect x="{f(hcx-12*H)}" y="{f(hcy+48*H)}" width="{f(24*H)}" height="{f(10*H)}" fill="#8E2A30"/>'
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350"><g>{b}</g></svg>', S
+
+STY = [("corporate", corporate), ("kidsbook", kidsbook), ("clay", clay), ("lineart", lineart), ("anime", anime), ("chibi", chibi), ("retro", retro), ("glow", glow), ("grainy", grainy)]
 if __name__ == "__main__":
     for k, fn in STY:
         open(os.path.join(OUT, f"{k}.svg"), "w").write(fn())
+    src, _ = pixsrc()
+    open(os.path.join(os.path.dirname(__file__), "pixsrc.svg"), "w").write(src)
     print("ok")
