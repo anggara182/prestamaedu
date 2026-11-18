@@ -643,6 +643,15 @@
       "w": 1080,
       "x": 4640,
       "y": 3540
+    },
+    "W1V2-KAM-video.dc.html": {
+      "h": 1920,
+      "is_interactive": true,
+      "page": "minggu-1-v2",
+      "title": "v2 · Kamis · Reels Bahas Soal #2 (71 dtk, VO Siti)",
+      "w": 1080,
+      "x": 3480,
+      "y": 0
     }
   },
   "createdOnFiles": {
@@ -856,9 +865,9 @@
     },
     "w1v2t1": {
       "kind": "title1",
-      "maxW": 3440,
+      "maxW": 4560,
       "page": "minggu-1-v2",
-      "text": "v2 · Minggu 1 · Single post (Senin, Rabu, Minggu)",
+      "text": "v2 · Minggu 1 · Single post (Senin, Rabu, Minggu) + Reels Kamis",
       "w": 240,
       "x": 0,
       "y": -280
@@ -963,7 +972,8 @@
     "W1V2-JUM-2.dc.html",
     "W1V2-SAB-1.dc.html",
     "W1V2-SAB-2.dc.html",
-    "W1V2-SAB-3.dc.html"
+    "W1V2-SAB-3.dc.html",
+    "W1V2-KAM-video.dc.html"
   ],
   "pages": [
     {

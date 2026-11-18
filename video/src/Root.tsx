@@ -2,6 +2,7 @@ import React from "react";
 import { Composition } from "remotion";
 import { BahasSoal01, FPS } from "./BahasSoal01";
 import { BahasSoal02 } from "./BahasSoal02";
+import { BahasSoal02v2 } from "./BahasSoal02v2";
 import { BahasSoal03 } from "./BahasSoal03";
 import { TipsNgajar01 } from "./TipsNgajar01";
 import { TrikKilat01 } from "./TrikKilat01";
@@ -17,6 +18,7 @@ export const Root: React.FC = () => (
   <>
     <Composition id="BahasSoal01" component={BahasSoal01} durationInFrames={Math.ceil(timing.total * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="BahasSoal02" component={BahasSoal02} durationInFrames={Math.ceil(timing02.total * FPS)} fps={FPS} width={1080} height={1920} />
+    <Composition id="BahasSoal02v2" component={BahasSoal02v2} durationInFrames={Math.ceil(timing02.total * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="BahasSoal03" component={BahasSoal03} durationInFrames={Math.ceil(tBs03.total * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="TipsNgajar01" component={TipsNgajar01} durationInFrames={Math.ceil(tTn01.total * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="TrikKilat01" component={TrikKilat01} durationInFrames={Math.ceil(tTk01.total * FPS)} fps={FPS} width={1080} height={1920} />
