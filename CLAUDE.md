@@ -82,3 +82,24 @@ Aturan teknis:
 - Kunci `REPLIZ_ACCESS_KEY`/`REPLIZ_SECRET_KEY` di environment membuka workspace yang juga berisi akun WNI dan akun horor.
   **Jangan pernah menyentuh akun selain Prestama.** Akun Prestama belum ditautkan (cek 17 Nov 2026).
 - Sebelum menjadwalkan apa pun, kirim usulan jadwal (tanggal, jam, akun) dan tunggu persetujuan.
+
+## Arah desain v2 (disetujui 18 Nov 2026, page "Post Aktivasi v2")
+
+- Gaya Apple: latar set ilustrasi di-blur (depth of field) dengan karakter tajam di depan, gradient lembut, tipografi Inter Tight rapat,
+  teks pendukung abu-abu, tanpa bentuk miring/kapsul/neo-brutalist. Sebagian post full-bleed tanpa frame. Feather pakai progressive blur
+  (`pblur` di `src/aktivasi_v3.py`), karakter tidak pernah dibuat transparan.
+- Biru aksen di atas oranye: gradient `#1E78CC → #1259A6` (bukan navy `#0F4E86`).
+- Logo di latar terang: `assets/logo-blue-orange.png` (lampu oranye, buku biru). Latar oranye/biru: logo putih.
+- Kanvas sering diedit langsung oleh user: selalu baca file live sebelum mengubah, lalu edit file live itu (jangan generate ulang menimpa).
+
+## Motion carousel (page "Carousel Motion")
+
+- Video per slide 1080×1350, 24 fps, 7 dtk, loop mulus. **Tanpa transisi**: desain lengkap dari frame pertama, yang bergerak hanya karakter.
+- Karakter dianimasikan lewat rig per frame, **animate on 2s** (`video/src/charAnim.tsx`), semua gerak berperiode 7/n dtk.
+- Pipeline: `python3 src/motion_carousel.py video/src/slides-pXX.ts <slide.dc.html>...` → komposisi di `video/src/Root.tsx` → render Remotion.
+
+## Rig karakter
+
+- Celana pendek anak laki-laki bertulang (ikut paha). Rok pendek melebar mengikuti kaki.
+- Rok panjang berhijab dan rok tentor: kaki tidak digambar (hanya sepatu), ujung rok ikut kaki: aurat selalu tertutup.
+- `char/Figure.tsx` sumber utama; salin ke `video/src/rigv3/Figure.tsx` setiap ada perubahan.
