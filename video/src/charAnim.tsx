@@ -34,7 +34,7 @@ const bayu = (t: number, full = false) => {
   return full ? <>{shadow(26, 120 - 22 * hop)}<g transform={`translate(0 ${-34 * hop})`}>{fig}</g></> : fig;
 };
 const dinda = (t: number) => {
-  const b = ADULT.wave34, w = s(t, 12);
+  const b = ADULT.wave34, w = s(t, 6);
   return FIG("tentor-dinda", { ...b, handB: [270 + 45 * w, -990 + 18 * Math.abs(w)], head: { tilt: 6 + 4 * s(t, 2), dx: 16 }, gaze: [0.6, 0.1 * s(t, 2)] });
 };
 const shadow = (y: number, rx: number) => <ellipse cx="0" cy={y} rx={rx} ry="22" fill="#5A2400" opacity="0.18" />;

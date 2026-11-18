@@ -606,8 +606,11 @@ export const Figure: React.FC<{ look: Look; rig: Rig }> = ({ look, rig }) => {
   const foot = (e: P, side: -1 | 1) => (
     <ellipse cx={e[0] + side * 10} cy={e[1] - 6} rx={girl ? 32 : 38} ry={girl ? 15 : 15} fill={look.hijab ? "#2B2B30" : look.skinShade} />
   );
+  const coveredLegs = (girl && !!look.longSkirt && !look.boy && !look.longPants) || (look.kind === "woman" && look.bottomStyle !== "celana");
   const leg = (h: P, l: { j: P; e: P }, side: -1 | 1) =>
-    girl && look.longPants ? (
+    coveredLegs ? (
+      <g>{foot(l.e, side)}</g>
+    ) : girl && look.longPants ? (
       <g>
         {limb(h, l.j, l.e, legW + 14, side < 0 ? look.bottom : look.bottomShade)}
         <ellipse cx={l.e[0] + side * 10} cy={l.e[1] - 8} rx={34} ry={15} fill="#2B2B30" />
@@ -624,6 +627,43 @@ export const Figure: React.FC<{ look: Look; rig: Rig }> = ({ look, rig }) => {
         {foot(l.e, side)}
       </g>
     );
+
+  // Skirt hem that never lets a leg poke out: for each side, widen the hem until every leg point between
+  // waist and hem sits inside the skirt edge (straight line from waist corner to hem corner).
+  const hemFor = (side: -1 | 1, wx: number, wy: number, hy: number, base: number, sx = 1, feetOnly = false) => {
+    let hl = base;
+    const r = feetOnly ? 46 : legW / 2 + 12;
+    for (const l of [{ h: hA, ...lA }, { h: hB, ...lB }]) {
+      for (const [p, q] of (feetOnly ? [[l.e, l.e]] : [[l.h, l.j], [l.j, l.e]]) as [P, P][]) {
+        for (let k = 0; k <= 8; k++) {
+          const x = (p[0] + (q[0] - p[0]) * (k / 8)) / sx, y = p[1] + (q[1] - p[1]) * (k / 8);
+          if (side * x <= 0) continue;
+          if (feetOnly && y >= hy - 10) { if (side * x + r * 0.7 > hl) hl = side * x + r * 0.7; continue; }
+          if (y < wy + 24 || y > hy) continue;
+          const need = wx + ((side * x + r - wx) * (hy - wy)) / (y - wy);
+          if (need > hl) hl = need;
+        }
+      }
+    }
+    return Math.min(hl, base + 170);
+  };
+
+  // Shorts leg: a tapered tube from just inside the hip down ~58% of the thigh, oriented along the thigh bone.
+  const shortsLeg = (h: P, knee: P, side: -1 | 1) => {
+    const dx = knee[0] - h[0], dy = knee[1] - h[1], L = len(dx, dy) || 1;
+    const ux = dx / L, uy = dy / L, nx = -uy, ny = ux;
+    const top: P = [h[0] - ux * 34 + side * 6, h[1] - uy * 34];
+    const hem: P = [h[0] + ux * L * 0.58, h[1] + uy * L * 0.58];
+    const wt = legW * 1.25, wh = legW * 1.02;
+    const pts: P[] = [[top[0] + nx * wt, top[1] + ny * wt], [hem[0] + nx * wh, hem[1] + ny * wh], [hem[0] - nx * wh, hem[1] - ny * wh], [top[0] - nx * wt, top[1] - ny * wt]];
+    const d = `M${pts.map((p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(" L")}Z`;
+    return (
+      <g>
+        <path d={d} fill={side < 0 ? look.bottom : look.bottomShade} stroke={side < 0 ? look.bottom : look.bottomShade} strokeWidth="6" strokeLinejoin="round" />
+        <path d={`M${(hem[0] + nx * wh).toFixed(1)} ${(hem[1] + ny * wh).toFixed(1)} L${(hem[0] - nx * wh).toFixed(1)} ${(hem[1] - ny * wh).toFixed(1)}`} stroke={look.bottomShade} strokeWidth="9" strokeLinecap="round" opacity="0.8" />
+      </g>
+    );
+  };
 
   const headNode = (
     <g transform={`translate(${headC[0]} ${headC[1]}) rotate(${head.tilt ?? 0}) scale(${headScale})`}>
@@ -657,8 +697,11 @@ export const Figure: React.FC<{ look: Look; rig: Rig }> = ({ look, rig }) => {
       ) : null}
       {look.boy ? (
         <g>
-          <path d={`M-90 ${hipY - 46} L90 ${hipY - 46} L108 ${hipY + 118} L12 ${hipY + 122} L0 ${hipY + 30} L-12 ${hipY + 122} L-108 ${hipY + 118}Z`} fill={look.bottom} />
-          <path d={`M40 ${hipY - 46} L90 ${hipY - 46} L108 ${hipY + 118} L70 ${hipY + 120}Z`} fill={look.bottomShade} opacity="0.6" />
+          {/* boned shorts: a seat over both hips + one leg tube per thigh that follows the leg IK */}
+          <path d={`M-92 ${hipY - 46} L92 ${hipY - 46} L104 ${hipY + 26} Q0 ${hipY + 70} -104 ${hipY + 26}Z`} fill={look.bottom} />
+          <path d={`M40 ${hipY - 46} L92 ${hipY - 46} L104 ${hipY + 26} Q70 ${hipY + 44} 40 ${hipY + 48}Z`} fill={look.bottomShade} opacity="0.6" />
+          {shortsLeg(hA, lA.j, -1)}
+          {shortsLeg(hB, lB.j, 1)}
           <rect x="-92" y={hipY - 52} width="184" height="22" rx="6" fill="#2B2B30" />
           <rect x="-14" y={hipY - 52} width="28" height="22" rx="3" fill="#C9B26A" />
         </g>
@@ -666,19 +709,23 @@ export const Figure: React.FC<{ look: Look; rig: Rig }> = ({ look, rig }) => {
       {/* skirt */}
       {look.longSkirt ? (
         <>
-          <path d={`M-86 ${hipY - 46} L86 ${hipY - 46} L136 -34 Q0 -20 -136 -34Z`} fill={look.bottom} />
+          {(() => { const hy = Math.max(lA.e[1], lB.e[1]) - 34; const LA = hemFor(-1, 86, hipY - 46, hy, 136, 1, true), LB = hemFor(1, 86, hipY - 46, hy, 136, 1, true); return (<>
+          <path d={`M-86 ${hipY - 46} L86 ${hipY - 46} L${LB} ${hy} Q0 ${hy + 14} ${-LA} ${hy}Z`} fill={look.bottom} />
           {[-80, -40, 0, 40, 80].map((x) => (
-            <path key={x} d={`M${x * 0.6} ${hipY - 30} L${x * 1.3} -32`} stroke={look.bottomShade} strokeWidth="4" opacity="0.6" />
+            <path key={x} d={`M${x * 0.6} ${hipY - 30} L${x < 0 ? (x * 1.3 * LA) / 136 : (x * 1.3 * LB) / 136} ${hy + 2}`} stroke={look.bottomShade} strokeWidth="4" opacity="0.6" />
           ))}
-          <path d={`M60 ${hipY - 46} L86 ${hipY - 46} L136 -34 L100 -28Z`} fill={look.bottomShade} opacity="0.5" />
+          <path d={`M60 ${hipY - 46} L86 ${hipY - 46} L${LB} ${hy} L${LB - 36} ${hy + 6}Z`} fill={look.bottomShade} opacity="0.5" />
+          </>); })()}
         </>
       ) : (
         <>
-          <path d={`M-86 ${hipY - 46} L86 ${hipY - 46} L128 ${hipY + 130} Q0 ${hipY + 146} -128 ${hipY + 130}Z`} fill={look.bottom} />
+          {(() => { const LA = hemFor(-1, 86, hipY - 46, hipY + 130, 128), LB = hemFor(1, 86, hipY - 46, hipY + 130, 128); return (<>
+          <path d={`M-86 ${hipY - 46} L86 ${hipY - 46} L${LB} ${hipY + 130} Q0 ${hipY + 146} ${-LA} ${hipY + 130}Z`} fill={look.bottom} />
           {[-80, -40, 0, 40, 80].map((x) => (
-            <path key={x} d={`M${x * 0.6} ${hipY - 30} L${x} ${hipY + 132}`} stroke={look.bottomShade} strokeWidth="4" opacity="0.7" />
+            <path key={x} d={`M${x * 0.6} ${hipY - 30} L${x < 0 ? (x * LA) / 128 : (x * LB) / 128} ${hipY + 132}`} stroke={look.bottomShade} strokeWidth="4" opacity="0.7" />
           ))}
-          <path d={`M60 ${hipY - 46} L86 ${hipY - 46} L128 ${hipY + 130} L96 ${hipY + 136}Z`} fill={look.bottomShade} opacity="0.5" />
+          <path d={`M60 ${hipY - 46} L86 ${hipY - 46} L${LB} ${hipY + 130} L${LB - 32} ${hipY + 136}Z`} fill={look.bottomShade} opacity="0.5" />
+          </>); })()}
         </>
       )}
       </>)}
@@ -762,9 +809,11 @@ export const Figure: React.FC<{ look: Look; rig: Rig }> = ({ look, rig }) => {
       {look.kind === "woman" && look.bottomStyle !== "celana" && !rig.seated && !rig.legs ? (
         <g transform={`rotate(${lean * 0.5} 0 ${hipY}) scale(${bw} 1)`}>
           {/* long skirt (rok) for the woman look; only the feet show under the hem */}
-          <path d={`M-106 ${hipY - 6} L106 ${hipY - 6} Q130 ${hipY + 200} 150 -64 Q0 -48 -150 -64 Q-130 ${hipY + 200} -106 ${hipY - 6}Z`} fill={look.bottom} />
-          <path d={`M40 ${hipY - 6} L106 ${hipY - 6} Q130 ${hipY + 200} 150 -64 Q120 -58 92 -56 Q90 ${hipY + 200} 40 ${hipY - 6}Z`} fill={look.bottomShade} opacity="0.7" />
-          <path d={`M-40 ${hipY + 80} Q-50 ${hipY + 260} -60 -60`} stroke={look.bottomShade} strokeWidth="4" fill="none" opacity="0.6" />
+          {(() => { const hy = Math.max(lA.e[1], lB.e[1]) - 64; const LA = hemFor(-1, 106, hipY - 6, hy, 150, bw, true), LB = hemFor(1, 106, hipY - 6, hy, 150, bw, true); return (<>
+          <path d={`M-106 ${hipY - 6} L106 ${hipY - 6} Q${130 + (LB - 150) * 0.6} ${hipY + 200} ${LB} ${hy} Q0 ${hy + 16} ${-LA} ${hy} Q${-130 - (LA - 150) * 0.6} ${hipY + 200} -106 ${hipY - 6}Z`} fill={look.bottom} />
+          <path d={`M40 ${hipY - 6} L106 ${hipY - 6} Q${130 + (LB - 150) * 0.6} ${hipY + 200} ${LB} ${hy} Q${LB - 30} ${hy + 6} ${LB - 58} ${hy + 8} Q90 ${hipY + 200} 40 ${hipY - 6}Z`} fill={look.bottomShade} opacity="0.7" />
+          </>); })()}
+          <path d={`M-40 ${hipY + 80} Q-50 ${hipY + 260} -60 ${Math.max(lA.e[1], lB.e[1]) - 60}`} stroke={look.bottomShade} strokeWidth="4" fill="none" opacity="0.6" />
         </g>
       ) : null}
       <g transform={`rotate(${lean} 0 ${hipY})`}>
