@@ -8,6 +8,8 @@
 import React, { useId } from "react";
 import { useCurrentFrame } from "./stub/remotion.js";
 import { ikArm, ikLeg, ik, Look, Rig, P, Expr } from "./Figure";
+export type { Look, Rig, P, Expr } from "./Figure";
+export { ik, ikArm, ikLeg } from "./Figure";
 
 export type FaceShape = "telur" | "bulat" | "kotak" | "oval" | "tembam";
 // kid body/shape knobs (adults unchanged): head size, leg & torso length, limb thickness, face silhouette
