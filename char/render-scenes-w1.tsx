@@ -184,6 +184,15 @@ const SCENES: Record<string, { vb: string; node: React.ReactNode }> = {
 mkdirSync("out-w1", { recursive: true });
 writeFileSync("out-w1/scene-lesDiRumah-bg.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-680 -1000 1360 760">${renderToStaticMarkup(<g>{LES_BG}</g>)}</svg>`);
 writeFileSync("out-w1/scene-lesDiRumah-fg.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-680 -1000 1360 760">${renderToStaticMarkup(<g>{LES_FG}</g>)}</svg>`);
+// v2 layers for every scene: set (Room/Porch/wall boards) behind, people + desk + props in front.
+const BG_TYPES: unknown[] = [Room, Porch];
+for (const [name, sc] of Object.entries(SCENES)) {
+  const kids = React.Children.toArray((sc.node as React.ReactElement<{ children: React.ReactNode }>).props.children);
+  const isBg = (c: React.ReactNode) => React.isValidElement(c) && BG_TYPES.includes(c.type);
+  const wrap = (n: React.ReactNode[]) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${sc.vb}">${renderToStaticMarkup(<g>{n}</g>)}</svg>`;
+  writeFileSync(`out-w1/layer-${name}-bg.svg`, wrap(kids.filter(isBg)));
+  writeFileSync(`out-w1/layer-${name}-fg.svg`, wrap(kids.filter((c) => !isBg(c))));
+}
 for (const [name, sc] of Object.entries(SCENES)) {
   writeFileSync(`out-w1/scene-${name}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${sc.vb}">${renderToStaticMarkup(<g>{sc.node}</g>)}</svg>`);
 }

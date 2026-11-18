@@ -523,6 +523,126 @@
       "w": 1080,
       "x": 4640,
       "y": 0
+    },
+    "W1V2-SEN.dc.html": {
+      "h": 1350,
+      "page": "minggu-1-v2",
+      "title": "v2 · Senin · Motivasi",
+      "w": 1080,
+      "x": 0,
+      "y": 0
+    },
+    "W1V2-RAB.dc.html": {
+      "h": 1350,
+      "page": "minggu-1-v2",
+      "title": "v2 · Rabu · Tantangan #2",
+      "w": 1080,
+      "x": 1160,
+      "y": 0
+    },
+    "W1V2-MIN.dc.html": {
+      "h": 1350,
+      "page": "minggu-1-v2",
+      "title": "v2 · Minggu · Soft promo",
+      "w": 1080,
+      "x": 2320,
+      "y": 0
+    },
+    "W1V2-SEL-1.dc.html": {
+      "h": 1350,
+      "page": "minggu-1-v2",
+      "title": "v2 · Selasa · 5 tanda 1/7",
+      "w": 1080,
+      "x": 0,
+      "y": 1770
+    },
+    "W1V2-SEL-2.dc.html": {
+      "h": 1350,
+      "page": "minggu-1-v2",
+      "title": "v2 · Selasa · 5 tanda 2/7",
+      "w": 1080,
+      "x": 1160,
+      "y": 1770
+    },
+    "W1V2-SEL-3.dc.html": {
+      "h": 1350,
+      "page": "minggu-1-v2",
+      "title": "v2 · Selasa · 5 tanda 3/7",
+      "w": 1080,
+      "x": 2320,
+      "y": 1770
+    },
+    "W1V2-SEL-4.dc.html": {
+      "h": 1350,
+      "page": "minggu-1-v2",
+      "title": "v2 · Selasa · 5 tanda 4/7",
+      "w": 1080,
+      "x": 3480,
+      "y": 1770
+    },
+    "W1V2-SEL-5.dc.html": {
+      "h": 1350,
+      "page": "minggu-1-v2",
+      "title": "v2 · Selasa · 5 tanda 5/7",
+      "w": 1080,
+      "x": 4640,
+      "y": 1770
+    },
+    "W1V2-SEL-6.dc.html": {
+      "h": 1350,
+      "page": "minggu-1-v2",
+      "title": "v2 · Selasa · 5 tanda 6/7",
+      "w": 1080,
+      "x": 5800,
+      "y": 1770
+    },
+    "W1V2-SEL-7.dc.html": {
+      "h": 1350,
+      "page": "minggu-1-v2",
+      "title": "v2 · Selasa · 5 tanda 7/7",
+      "w": 1080,
+      "x": 6960,
+      "y": 1770
+    },
+    "W1V2-JUM-1.dc.html": {
+      "h": 1350,
+      "page": "minggu-1-v2",
+      "title": "v2 · Jumat · Mitos 1/2",
+      "w": 1080,
+      "x": 0,
+      "y": 3540
+    },
+    "W1V2-JUM-2.dc.html": {
+      "h": 1350,
+      "page": "minggu-1-v2",
+      "title": "v2 · Jumat · Fakta 2/2",
+      "w": 1080,
+      "x": 1160,
+      "y": 3540
+    },
+    "W1V2-SAB-1.dc.html": {
+      "h": 1350,
+      "page": "minggu-1-v2",
+      "title": "v2 · Sabtu · Kisi-kisi TKA 1/3",
+      "w": 1080,
+      "x": 2320,
+      "y": 3540
+    },
+    "W1V2-SAB-2.dc.html": {
+      "h": 1350,
+      "page": "minggu-1-v2",
+      "title": "v2 · Sabtu · Matematika 2/3",
+      "w": 1080,
+      "x": 3480,
+      "y": 3540
+    },
+    "W1V2-SAB-3.dc.html": {
+      "h": 1350,
+      "page": "minggu-1-v2",
+      "title": "v2 · Sabtu · Bahasa Indonesia 3/3",
+      "w": 1080,
+      "x": 4640,
+      "y": 3540
     }
   },
   "createdOnFiles": {
@@ -553,7 +673,10 @@
     "v2t2",
     "v2t3",
     "mvt1",
-    "mvn1"
+    "mvn1",
+    "w1v2t1",
+    "w1v2t2",
+    "w1v2t3"
   ],
   "notes": {
     "kinfo": {
@@ -730,6 +853,33 @@
       "w": 900,
       "x": 5800,
       "y": 0
+    },
+    "w1v2t1": {
+      "kind": "title1",
+      "maxW": 3440,
+      "page": "minggu-1-v2",
+      "text": "v2 · Minggu 1 · Single post (Senin, Rabu, Minggu)",
+      "w": 240,
+      "x": 0,
+      "y": -280
+    },
+    "w1v2t2": {
+      "kind": "title1",
+      "maxW": 8000,
+      "page": "minggu-1-v2",
+      "text": "v2 · Selasa · Carousel 5 tanda",
+      "w": 240,
+      "x": 0,
+      "y": 1490
+    },
+    "w1v2t3": {
+      "kind": "title1",
+      "maxW": 5720,
+      "page": "minggu-1-v2",
+      "text": "v2 · Jumat Mitos vs Fakta · Sabtu Kisi-kisi TKA",
+      "w": 240,
+      "x": 0,
+      "y": 3260
     }
   },
   "order": [
@@ -798,7 +948,22 @@
     "MV-P04-2.dc.html",
     "MV-P04-3.dc.html",
     "MV-P04-4.dc.html",
-    "MV-P04-5.dc.html"
+    "MV-P04-5.dc.html",
+    "W1V2-SEN.dc.html",
+    "W1V2-RAB.dc.html",
+    "W1V2-MIN.dc.html",
+    "W1V2-SEL-1.dc.html",
+    "W1V2-SEL-2.dc.html",
+    "W1V2-SEL-3.dc.html",
+    "W1V2-SEL-4.dc.html",
+    "W1V2-SEL-5.dc.html",
+    "W1V2-SEL-6.dc.html",
+    "W1V2-SEL-7.dc.html",
+    "W1V2-JUM-1.dc.html",
+    "W1V2-JUM-2.dc.html",
+    "W1V2-SAB-1.dc.html",
+    "W1V2-SAB-2.dc.html",
+    "W1V2-SAB-3.dc.html"
   ],
   "pages": [
     {
@@ -820,6 +985,10 @@
     {
       "id": "minggu-1",
       "name": "Minggu 1"
+    },
+    {
+      "id": "minggu-1-v2",
+      "name": "Minggu 1 v2"
     },
     {
       "id": "minggu-2",
