@@ -103,7 +103,7 @@ Aturan teknis:
 
 ## Karakter v5 (page "Karakter v5", rig `char/FigureV5.tsx`)
 
-- Gaya flat modern dari referensi adrian (18 Nov): kepala telur + dagu, mata putih + iris cokelat bergradasi + pupil + kilau + kelopak atas tebal,
+- Gaya flat modern dari referensi adrian (18 Nov): kepala telur + dagu, mata putih + iris cokelat bergradasi + pupil + kilau kecil + garis bulu mata atas tipis,
   hidung garis kecil, senyum bergigi, rambut tebal dengan bidang highlight, bayangan cel, tangan berjari, seragam rapi.
 - **Usia karakter: hanya anak (SD), remaja (SMP), dan dewasa muda (kakak tentor). Jangan pakai bapak-bapak/ibu-ibu/kakek** (grup `ortu` di cast tidak dipakai). Tentor tanpa kumis.
 - Murid SMP `teen: true` → proporsi remaja (kepala 0.9, kaki 1.14). Tone kulit cenderung cerah (kuning langsat/cerah), sebagian sawo terang.

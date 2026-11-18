@@ -128,7 +128,7 @@ export const Head: React.FC<HeadProps> = ({ look, expr, gaze = [0, 0], turn = 0,
     const x = side * ex + fx + (side === Math.sign(t) ? -t * 4 : 0);
     const gx = gaze[0] * 5, gy = gaze[1] * 4;
     if (blink || f.eyes === "happy" || (expr === "senyum" && kid && false))
-      return <path key={side} d={`M${x - 15} ${ey + 2} Q${x} ${ey - 12} ${x + 15} ${ey + 2}`} stroke={INK} strokeWidth="6.5" fill="none" strokeLinecap="round" />;
+      return <path key={side} d={`M${x - 15} ${ey + 2} Q${x} ${ey - 12} ${x + 15} ${ey + 2}`} stroke={INK} strokeWidth="4.6" fill="none" strokeLinecap="round" />;
     const big = f.eyes === "wide";
     // eye (adrian ref 18 Nov): white sclera, big brown iris (dark top -> warm bottom), dark pupil,
     // one catchlight top-right, thick dark upper lid across the top
@@ -150,8 +150,8 @@ export const Head: React.FC<HeadProps> = ({ look, expr, gaze = [0, 0], turn = 0,
           <circle cx={ix} cy={iy - 1 * k} r={(big ? 5.5 : 7) * k} fill="#120A06" />
           <circle cx={ix + 4.4 * k} cy={iy - 5.2 * k} r={2.8 * k} fill="#FFFFFF" />
         </g>
-        <path d={`M${-20 * k} ${-1 * k} C${-16 * k} ${-18 * k} ${16 * k} ${-18 * k} ${20 * k} ${-3 * k}`} stroke={INK} strokeWidth={6.5 * k} fill="none" strokeLinecap="round" />
-        {(kid && !boy) || woman ? <path d={`M${side * 19 * k} ${-4 * k} l${side * 5 * k} ${-3 * k}`} stroke={INK} strokeWidth={3.6 * k} strokeLinecap="round" /> : null}
+        <path d={`M${-20 * k} ${-1 * k} C${-16 * k} ${-18 * k} ${16 * k} ${-18 * k} ${20 * k} ${-3 * k}`} stroke={INK} strokeWidth={4.2 * k} fill="none" strokeLinecap="round" />
+        {(kid && !boy) || woman ? <path d={`M${side * 19 * k} ${-4 * k} l${side * 5 * k} ${-3 * k}`} stroke={INK} strokeWidth={2.4 * k} strokeLinecap="round" /> : null}
       </g>
     );
   };
