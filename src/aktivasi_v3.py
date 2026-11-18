@@ -186,7 +186,7 @@ for i, (nm, sub, k, b, a, c, ciri, tips) in enumerate(TYPES):
 <h1 class="T" style="font-size:124px;font-weight:800;margin-top:8px;background:linear-gradient(95deg,{a},{c});-webkit-background-clip:text;background-clip:text;color:transparent">{nm}</h1>
 <div class="T" style="font-size:36px;font-weight:600;letter-spacing:-.02em;margin-top:10px">{sub}</div>
 </div>
-<div class="abs z" style="left:96px;right:96px;top:640px">{li}</div>
+<div class="abs z" style="left:96px;right:96px;top:{490 if i == 1 else 640}px">{li}</div>
 <div class="glassl abs z" style="left:96px;right:96px;top:1030px;padding:26px 34px;display:grid;grid-template-columns:auto 1fr;gap:10px 34px;align-items:center">
 <div class="eb" style="grid-row:span 2;width:230px;color:{c}">Cara mendampingi di rumah</div>{tp}
 </div>
