@@ -98,9 +98,13 @@ export const Head: React.FC<HeadProps> = ({ look, expr, gaze = [0, 0], turn = 0,
     const big = f.eyes === "wide";
     return (
       <g key={side}>
-        <ellipse cx={x + gx} cy={ey + gy} rx={big ? 12 : 9.5} ry={big ? 15 : 12.5} fill={INK} {...N} />
-        <circle cx={x + gx + 3.4} cy={ey + gy - 4.6} r={big ? 4.2 : 3.2} fill="#fff" {...N} />
-        {(kid && !boy) || woman ? <path d={`M${x + side * 8} ${ey - 9} q${side * 6} -2 ${side * 9} -9`} stroke={INK} strokeWidth="4" fill="none" strokeLinecap="round" /> : null}
+        {/* iris (warm brown) + lighter lower crescent + pupil + catchlights, instead of a flat black dot */}
+        <ellipse cx={x + gx} cy={ey + gy} rx={big ? 13 : 10.5} ry={big ? 16 : 13.5} fill="#6B4029" stroke="#3A2216" strokeWidth="2" />
+        <ellipse cx={x + gx} cy={ey + gy + (big ? 6 : 5)} rx={big ? 9 : 7} ry={big ? 7 : 5.5} fill="#A06A42" opacity="0.75" {...N} />
+        <ellipse cx={x + gx} cy={ey + gy - 1} rx={big ? 6.5 : 5.2} ry={big ? 8 : 6.6} fill={INK} {...N} />
+        <circle cx={x + gx + 3.6} cy={ey + gy - 5} r={big ? 4.4 : 3.6} fill="#fff" {...N} />
+        <circle cx={x + gx - 3.4} cy={ey + gy + 5} r={big ? 1.8 : 1.5} fill="#fff" opacity="0.8" {...N} />
+        {(kid && !boy) || woman ? <path d={`M${x + side * 9} ${ey - 9} q${side * 4} -1 ${side * 5.5} -5.5`} stroke={INK} strokeWidth="3.4" fill="none" strokeLinecap="round" /> : null}
       </g>
     );
   };
