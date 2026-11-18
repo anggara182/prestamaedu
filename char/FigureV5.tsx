@@ -148,7 +148,7 @@ export const Head: React.FC<HeadProps> = ({ look, expr, gaze = [0, 0], turn = 0,
           <circle cx={ix} cy={iy} r={(big ? 11.5 : 13.5) * k} fill={`url(#ir${id}${side})`} />
           <circle cx={ix} cy={iy} r={(big ? 11.5 : 13.5) * k} fill="none" stroke="#2A160C" strokeWidth={1.6 * k} opacity="0.6" />
           <circle cx={ix} cy={iy - 1 * k} r={(big ? 5.5 : 7) * k} fill="#120A06" />
-          <circle cx={ix + 5 * k} cy={iy - 6 * k} r={4.6 * k} fill="#FFFFFF" />
+          <circle cx={ix + 4.4 * k} cy={iy - 5.2 * k} r={2.8 * k} fill="#FFFFFF" />
         </g>
         <path d={`M${-20 * k} ${-1 * k} C${-16 * k} ${-18 * k} ${16 * k} ${-18 * k} ${20 * k} ${-3 * k}`} stroke={INK} strokeWidth={6.5 * k} fill="none" strokeLinecap="round" />
         {(kid && !boy) || woman ? <path d={`M${side * 19 * k} ${-4 * k} l${side * 5 * k} ${-3 * k}`} stroke={INK} strokeWidth={3.6 * k} strokeLinecap="round" /> : null}
