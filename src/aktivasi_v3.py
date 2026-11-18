@@ -13,6 +13,16 @@ B = {
  'lesDiRumah': '5834b3f2e44c481b82f448a64a339242', 'tentorDatang': '33d47cafb05e96acebeb0a043d194d48', 'lesOnline': '035bc8a7832d2c134c7ba8ea2204c611',
 }
 def img(k): return f'/_blob/{B[k]}'
+EASE = [0, .02, .07, .15, .27, .41, .56, .70, .82, .91, .97, 1]
+def ease(direction, a, b):
+    """Smooth (eased) alpha ramp from transparent at a% to opaque at b%, for feathered masks."""
+    st = ','.join(f'rgba(0,0,0,{v}) {a + (b - a) * i / (len(EASE) - 1):.1f}%' for i, v in enumerate(EASE))
+    return f'linear-gradient({direction},{st})'
+def mask(*grads):
+    g = ','.join(grads)
+    comp = '-webkit-mask-composite:source-in;mask-composite:intersect;' if len(grads) > 1 else ''
+    return f'-webkit-mask-image:{g};mask-image:{g};{comp}'
+
 FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@500;600;700;800;900&amp;family=Montserrat:wght@800&amp;display=swap">'
 BASE = '''*{box-sizing:border-box}
 body{margin:0}
@@ -31,8 +41,10 @@ h1,h2,h3,p,ul{margin:0;padding:0}
 .pg{position:absolute;right:96px;top:86px;z-index:20;font:500 22px Inter;opacity:.7}
 .ft{position:absolute;left:96px;bottom:62px;font:500 20px/1 Inter;opacity:.6;z-index:20}
 .bgi{position:absolute;inset:-70px;overflow:hidden}
-.bgi img{width:100%;height:100%;object-fit:cover;display:block;filter:blur(18px) saturate(1.15)}
-.fg{position:absolute;bottom:0;display:block}
+.bgi img{width:100%;height:100%;object-fit:cover;display:block;filter:blur(26px) saturate(1.2)}
+.bgi.sharp{inset:0}.bgi.sharp img{filter:none}
+.fg{position:absolute;bottom:0;display:block;filter:drop-shadow(0 26px 48px rgba(16,28,58,.22))}
+.grade{position:absolute;inset:0;pointer-events:none}
 .gto{background:linear-gradient(95deg,#FFB547 0%,#F39A1E 45%,#E2620C 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .gtb{background:linear-gradient(95deg,#4FB0F0 0%,#1F7FC4 50%,#0F4E86 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .gtw{background:linear-gradient(180deg,#FFFFFF 30%,#FFE1B0 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -101,8 +113,8 @@ cols = [('tari', 'bgKelas', 'Visual', 'Lihat dulu, baru paham.', '#4FB0F0', '#1F
         ('bayu', 'bgRuang', 'Kinestetik', 'Coba dulu, baru paham.', '#2C8EDA', '#0F4E86')]
 col_html = ''.join(f'''<div class="abs" style="left:{96 + i * 304}px;top:560px;width:280px">
 <div style="position:relative;height:520px;border-radius:40px;overflow:hidden">
-<div class="bgi"><img src="{img(b)}" alt=""></div>
-<div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(255,255,255,0) 40%,rgba(0,0,0,.12))"></div>
+<div class="bgi sharp"><img src="{img(b)}" alt=""></div>
+<div class="grade" style="background:linear-gradient(160deg,{a},{c});mix-blend-mode:soft-light;opacity:.75"></div><div class="grade" style="background:linear-gradient(180deg,rgba(253,251,247,.35),rgba(253,251,247,0) 45%,{c}22)"></div>
 <img class="fg" src="{img(k)}" alt="Murid gaya belajar {t}" style="left:50%;transform:translateX(-50%);height:470px">
 </div>
 <div class="T" style="margin-top:26px;font-size:46px;font-weight:700;letter-spacing:-.035em;background:linear-gradient(95deg,{a},{c});-webkit-background-clip:text;background-clip:text;color:transparent">{t}</div>
@@ -139,7 +151,7 @@ page('V2-P03', 'V3 03 Mengapa Prestama', '', f'''<div class="s light">
 # ---------- 04-1 · Zahra full-bleed ----------
 types3 = ''.join(f'<div style="border-top:1px solid rgba(255,255,255,.55);padding:16px 0 18px"><div class="eb" style="opacity:.85">0{i+1}</div><div class="T" style="font-size:50px;font-weight:700;letter-spacing:-.035em">{t}</div></div>' for i, t in enumerate(['Visual', 'Auditori', 'Kinestetik']))
 page('V2-P04-1', 'V3 04 Gaya Belajar Cover', '.s{color:#fff}', f'''<div class="s">
-{bg('bgKamar', ORANGE_T)}
+{bg('bgKamar', 'linear-gradient(90deg,rgba(244,148,26,.78) 0%,rgba(244,148,26,.45) 35%,rgba(244,148,26,0) 60%),' + ORANGE_T)}
 {header(True)}
 <div class="pg" style="color:#fff">1 / 5</div>
 <h1 class="T abs z" style="left:90px;top:225px;font-size:108px;font-weight:800">Anak Anda belajar<br>dengan cara<br><span style="color:#0F4E86">yang mana?</span></h1>
@@ -162,11 +174,11 @@ for i, (nm, sub, k, b, a, c, ciri, tips) in enumerate(TYPES):
     li = ''.join(f'<div style="display:flex;gap:20px;align-items:center;padding:17px 0;border-top:1px solid rgba(29,29,31,.12)">{CHECK.format(i=f"{i}{j}", a=a, b=c)}<span style="font:500 30px/1.3 Inter;letter-spacing:-.01em">{t}</span></div>' for j, t in enumerate(ciri))
     tp = ''.join(f'<p style="font:600 27px/1.3 Inter;letter-spacing:-.01em">{t}</p>' for t in tips)
     page(f'V2-P04-{i+2}', f'V3 04 {nm}', '', f'''<div class="s light">
-<div class="abs" style="left:0;right:0;top:0;height:720px;-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent);mask-image:linear-gradient(180deg,#000 62%,transparent)">
+<div class="abs" style="left:0;right:0;top:0;height:760px;{mask(ease('0deg', 0, 55))}">
 <div class="bgi"><img src="{img(b)}" alt=""></div>
-<div class="abs" style="inset:0;background:linear-gradient(90deg,rgba(251,248,243,.92) 0%,rgba(251,248,243,.6) 42%,rgba(251,248,243,0) 70%)"></div>
-<img class="fg" src="{img(k)}" alt="Murid gaya belajar {nm}" style="left:560px;height:660px">
+<div class="abs" style="inset:0;background:linear-gradient(90deg,rgba(251,248,243,.94) 0%,rgba(251,248,243,.72) 30%,rgba(251,248,243,.25) 55%,rgba(251,248,243,0) 72%)"></div>
 </div>
+<img class="fg" src="{img(k)}" alt="Murid gaya belajar {nm}" style="left:560px;height:660px;top:60px;bottom:auto;{mask(ease('0deg', 0, 26))}">
 {header(False)}
 <div class="pg" style="color:#1D1D1F">{i+2} / 5</div>
 <div class="abs z" style="left:96px;top:250px">
@@ -199,7 +211,7 @@ page('V2-P04-5', 'V3 04 Ajakan', '.s{color:#fff}', f'''<div class="s">
 
 # ---------- 05-1 · adegan les memudar ke cream ----------
 page('V2-P05-1', 'V3 05 Kenali Dulu', '', f'''<div class="s light">
-<div class="abs" style="left:0;right:0;bottom:0;height:780px;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 32%);mask-image:linear-gradient(180deg,transparent 0%,#000 32%)"><img src="{img('lesDiRumah')}" alt="Kakak tentor mendampingi murid di meja belajar rumah" style="width:100%;height:100%;object-fit:cover;object-position:50% 40%"></div>
+<div class="abs" style="left:0;right:0;bottom:0;height:800px;{mask(ease('180deg', 0, 38))}"><img src="{img('lesDiRumah')}" alt="Kakak tentor mendampingi murid di meja belajar rumah" style="width:100%;height:100%;object-fit:cover;object-position:50% 40%"><div class="grade" style="background:linear-gradient(160deg,#FFC46B,#1F7FC4);mix-blend-mode:soft-light;opacity:.45"></div><div class="grade" style="background:linear-gradient(180deg,rgba(251,248,243,.45),rgba(251,248,243,0) 55%)"></div></div>
 {header(False)}
 <div class="pg" style="color:#1D1D1F">1 / 2</div>
 <h1 class="T abs z" style="left:90px;top:225px;font-size:124px;font-weight:800">Kenali dulu,<br><span class="gtb">baru ajari.</span></h1>
@@ -227,10 +239,10 @@ page('V2-P05-2', 'V3 05 Empat Langkah', '', f'''<div class="s light">
 OPT = [('A', '1½ kg'), ('B', '1¾ kg'), ('C', '2¼ kg'), ('D', '1¼ kg')]
 ljk = ''.join(f'<div class="glassl" style="display:flex;align-items:center;gap:20px;padding:20px 26px;border-radius:26px"><span style="display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#F2EEE6;font:700 24px Inter;color:#6E6E73">{l}</span><span class="T" style="font-size:42px;font-weight:700;letter-spacing:-.02em">{o}</span></div>' for l, o in OPT)
 page('V2-P06', 'V3 06 Tantangan', '', f'''<div class="s light">
-<div class="abs" style="left:0;right:0;bottom:0;height:560px;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 40%);mask-image:linear-gradient(180deg,transparent 0%,#000 40%)">
-<div class="bgi"><img src="{img('bgKelas')}" alt=""></div>
-<img class="fg" src="{img('dimas')}" alt="Murid SD berpikir memegang pensil" style="left:600px;height:540px">
+<div class="abs" style="left:0;right:0;bottom:0;height:470px;{mask(ease('180deg', 0, 60))}">
+<div class="bgi sharp"><img src="{img('bgKelas')}" alt="" style="object-position:30% 70%"></div><div class="grade" style="background:linear-gradient(160deg,#FFC46B,#4FB0F0);mix-blend-mode:soft-light;opacity:.6"></div><div class="grade" style="background:rgba(251,248,243,.28)"></div>
 </div>
+<img class="fg" src="{img('dimas')}" alt="Murid SD berpikir memegang pensil" style="left:600px;height:520px">
 {header(False)}
 <svg class="abs z" style="right:96px;top:200px" width="170" height="170" viewBox="0 0 170 170"><defs><linearGradient id="tm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC46B"/><stop offset="1" stop-color="#E2620C"/></linearGradient></defs><circle cx="85" cy="85" r="76" fill="none" stroke="rgba(29,29,31,.08)" stroke-width="10"/><circle cx="85" cy="85" r="76" fill="none" stroke="url(#tm)" stroke-width="10" stroke-linecap="round" stroke-dasharray="477" stroke-dashoffset="120" transform="rotate(-90 85 85)"/><text x="85" y="94" text-anchor="middle" font-family="Inter Tight" font-weight="800" font-size="56" fill="#1D1D1F" letter-spacing="-2">30</text><text x="85" y="122" text-anchor="middle" font-family="Inter" font-weight="600" font-size="17" fill="#6E6E73">detik</text></svg>
 <div class="abs eb gto" style="left:96px;top:225px">Tantangan #1 · Matematika SD</div>
@@ -255,7 +267,7 @@ page('V2-P07', 'V3 07 Tentor', '.s{color:#fff}', f'''<div class="s">
 
 # ---------- 08-1 · 2027 raksasa, Fajar menunjuk ----------
 page('V2-P08-1', 'V3 08 TKA Cover', '.s{color:#fff}', f'''<div class="s">
-{bg('bgKamar', BLUE_T)}
+{bg('bgKamar', 'linear-gradient(90deg,rgba(22,100,172,.78) 0%,rgba(22,100,172,.45) 35%,rgba(22,100,172,0) 60%),' + BLUE_T)}
 {header(True)}
 <div class="pg" style="color:#fff">1 / 2</div>
 <div class="abs eb z" style="left:96px;top:225px;color:#FFC266">Info pendidikan · SD &amp; SMP</div>
@@ -287,8 +299,8 @@ page('V2-P08-2', 'V3 08 Jadwal', '', f'''<div class="s light">
 page('V2-P09', 'V3 09 Rumah atau Online', '.s{color:#fff}', f'''<div class="s">
 <div class="abs" style="left:0;right:0;top:0;height:675px;background:radial-gradient(70% 60% at 0% 0%,#FFD08A,rgba(255,208,138,0) 65%),linear-gradient(160deg,#F9AE3F,#EE7F10)"></div>
 <div class="abs" style="left:0;right:0;top:675px;bottom:0;background:radial-gradient(70% 60% at 100% 100%,#0B3F78,rgba(11,63,120,0) 65%),linear-gradient(160deg,#2C8EDA,#1564A8)"></div>
-<div class="abs" style="right:0;top:175px;width:470px;height:500px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%),linear-gradient(180deg,transparent,#000 22%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 30%),linear-gradient(180deg,transparent,#000 22%);mask-composite:intersect"><img src="{img('tentorDatang')}" alt="Tentor datang ke rumah disambut anak" style="width:100%;height:100%;object-fit:cover;object-position:78% 30%"></div>
-<div class="abs" style="left:0;top:675px;width:620px;height:500px;-webkit-mask-image:linear-gradient(270deg,transparent,#000 35%),linear-gradient(0deg,transparent,#000 22%);-webkit-mask-composite:source-in;mask-image:linear-gradient(270deg,transparent,#000 35%),linear-gradient(0deg,transparent,#000 22%);mask-composite:intersect"><img src="{img('lesOnline')}" alt="Anak belajar online dengan tentor lewat laptop" style="width:100%;height:100%;object-fit:cover;object-position:50% 40%"></div>
+<div class="abs" style="right:0;top:175px;width:470px;height:500px;{mask(ease('90deg', 0, 42), ease('180deg', 0, 30))}"><img src="{img('tentorDatang')}" alt="Tentor datang ke rumah disambut anak" style="width:100%;height:100%;object-fit:cover;object-position:78% 30%"><div class="grade" style="background:#F39A1E;mix-blend-mode:soft-light;opacity:.8"></div><div class="grade" style="background:linear-gradient(180deg,rgba(249,174,63,.25),rgba(240,130,16,.12))"></div></div>
+<div class="abs" style="left:0;top:675px;width:620px;height:500px;{mask(ease('270deg', 0, 45), ease('0deg', 0, 30))}"><img src="{img('lesOnline')}" alt="Anak belajar online dengan tentor lewat laptop" style="width:100%;height:100%;object-fit:cover;object-position:50% 40%"><div class="grade" style="background:#1F7FC4;mix-blend-mode:soft-light;opacity:.8"></div><div class="grade" style="background:linear-gradient(180deg,rgba(44,142,218,.18),rgba(21,100,168,.28))"></div></div>
 {header(True)}
 <div class="abs eb z" style="left:96px;top:250px">Tentor datang</div>
 <h1 class="T abs z" style="left:88px;top:296px;font-size:118px;font-weight:800">ke rumah.</h1>
