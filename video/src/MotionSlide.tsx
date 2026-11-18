@@ -3,6 +3,7 @@
 // CSS keyframe animation that is paused and scrubbed by --t, so each Remotion frame is deterministic.
 import React, { useEffect, useState } from "react";
 import { AbsoluteFill, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { animateImgs } from "./charAnim";
 
 const FONT_CSS = () => `
 @font-face{font-family:Inter;font-weight:100 900;src:url(${staticFile("fonts/Inter-400.woff2")}) format('woff2')}
@@ -24,8 +25,9 @@ const ANIM_CSS = `
 @keyframes aSway{from{rotate:-.9deg}to{rotate:.9deg}}
 /* ambient (cover slide): full design from frame 0, seamless 7 s loop */
 .ambient .a-blur,.ambient .a-fade{animation:none!important}
-.ambient .a-rise{animation:aSway 3.5s ease-in-out calc(var(--d) * 2 - 3.5s - var(--t)) infinite alternate!important}
-.ambient .a-kb{animation:aBreath 3.5s ease-in-out calc(0s - var(--t)) infinite alternate!important}
+.ambient .a-rise{animation:none!important}
+@keyframes aSwayA{from{rotate:-1.3deg}to{rotate:1.3deg}}
+.ambient .a-kb{animation:none!important}
 @keyframes aBreath{from{scale:1.02}to{scale:1.07}}
 `;
 
@@ -41,7 +43,8 @@ export const MotionSlide: React.FC<{ css: string; html: string; ambient?: boolea
   useFonts();
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const body = html.replace(/@@([\w.-]+)/g, (_, f) => staticFile(`v3/${f}`));
+  const drawing = Math.floor(frame / 2); // animate on twos
+  const body = animateImgs(html, (drawing * 2) / fps, drawing).replace(/@@([\w.-]+)/g, (_, f) => staticFile(`v3/${f}`));
   return (
     <AbsoluteFill style={{ background: "#fff" }}>
       <style>{FONT_CSS() + css + ANIM_CSS}</style>
