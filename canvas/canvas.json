@@ -20,6 +20,20 @@
       "x": 0,
       "y": 0
     },
+    "GRID-SEKARANG.dc.html": {
+      "h": 2720,
+      "title": "Preview grid · urutan sekarang (01 → 09)",
+      "w": 1080,
+      "x": 7040,
+      "y": 0
+    },
+    "GRID-USULAN.dc.html": {
+      "h": 2720,
+      "title": "Preview grid · urutan usulan (warna selang-seling)",
+      "w": 1080,
+      "x": 8200,
+      "y": 0
+    },
     "K-ORTU.dc.html": {
       "h": 750,
       "page": "karakter",
@@ -153,6 +167,126 @@
     "P09.dc.html": {
       "h": 1350,
       "title": "09 · Datang ke Rumah",
+      "w": 1080,
+      "x": 5800,
+      "y": 0
+    },
+    "V2-Main.dc.html": {
+      "h": 1350,
+      "page": "aktivasi-v2",
+      "title": "v2 · 01 · Langkah Pasti",
+      "w": 1080,
+      "x": 0,
+      "y": 0
+    },
+    "V2-P02.dc.html": {
+      "h": 1350,
+      "page": "aktivasi-v2",
+      "title": "v2 · 02 · Filosofi",
+      "w": 1080,
+      "x": 1160,
+      "y": 0
+    },
+    "V2-P03.dc.html": {
+      "h": 1350,
+      "page": "aktivasi-v2",
+      "title": "v2 · 03 · Mengapa Prestama",
+      "w": 1080,
+      "x": 2320,
+      "y": 0
+    },
+    "V2-P04-1.dc.html": {
+      "h": 1350,
+      "page": "aktivasi-v2",
+      "title": "v2 · 04 · 1/5 Cover",
+      "w": 1080,
+      "x": 0,
+      "y": 1770
+    },
+    "V2-P04-2.dc.html": {
+      "h": 1350,
+      "page": "aktivasi-v2",
+      "title": "v2 · 04 · 2/5 Visual",
+      "w": 1080,
+      "x": 1160,
+      "y": 1770
+    },
+    "V2-P04-3.dc.html": {
+      "h": 1350,
+      "page": "aktivasi-v2",
+      "title": "v2 · 04 · 3/5 Auditori",
+      "w": 1080,
+      "x": 2320,
+      "y": 1770
+    },
+    "V2-P04-4.dc.html": {
+      "h": 1350,
+      "page": "aktivasi-v2",
+      "title": "v2 · 04 · 4/5 Kinestetik",
+      "w": 1080,
+      "x": 3480,
+      "y": 1770
+    },
+    "V2-P04-5.dc.html": {
+      "h": 1350,
+      "page": "aktivasi-v2",
+      "title": "v2 · 04 · 5/5 CTA",
+      "w": 1080,
+      "x": 4640,
+      "y": 1770
+    },
+    "V2-P05-1.dc.html": {
+      "h": 1350,
+      "page": "aktivasi-v2",
+      "title": "v2 · 05 · 1/2 Cover",
+      "w": 1080,
+      "x": 0,
+      "y": 3540
+    },
+    "V2-P05-2.dc.html": {
+      "h": 1350,
+      "page": "aktivasi-v2",
+      "title": "v2 · 05 · 2/2 Empat Langkah",
+      "w": 1080,
+      "x": 1160,
+      "y": 3540
+    },
+    "V2-P06.dc.html": {
+      "h": 1350,
+      "page": "aktivasi-v2",
+      "title": "v2 · 06 · Tantangan #1",
+      "w": 1080,
+      "x": 3480,
+      "y": 0
+    },
+    "V2-P07.dc.html": {
+      "h": 1350,
+      "page": "aktivasi-v2",
+      "title": "v2 · 07 · Tentor",
+      "w": 1080,
+      "x": 4640,
+      "y": 0
+    },
+    "V2-P08-1.dc.html": {
+      "h": 1350,
+      "page": "aktivasi-v2",
+      "title": "v2 · 08 · 1/2 Cover",
+      "w": 1080,
+      "x": 2560,
+      "y": 3540
+    },
+    "V2-P08-2.dc.html": {
+      "h": 1350,
+      "page": "aktivasi-v2",
+      "title": "v2 · 08 · 2/2 Jadwal",
+      "w": 1080,
+      "x": 3720,
+      "y": 3540
+    },
+    "V2-P09.dc.html": {
+      "h": 1350,
+      "page": "aktivasi-v2",
+      "title": "v2 · 09 · Datang ke Rumah",
       "w": 1080,
       "x": 5800,
       "y": 0
@@ -345,139 +479,50 @@
       "x": 0,
       "y": 0
     },
-    "GRID-SEKARANG.dc.html": {
-      "h": 2720,
-      "title": "Preview grid · urutan sekarang (01 → 09)",
+    "MV-P04-1.dc.html": {
+      "h": 1350,
+      "is_interactive": true,
+      "page": "carousel-motion",
+      "title": "Motion 04 · 1/5 · Cover · Anak Anda yang mana? (video 7 dtk)",
       "w": 1080,
-      "x": 7040,
+      "x": 0,
       "y": 0
     },
-    "GRID-USULAN.dc.html": {
-      "h": 2720,
-      "title": "Preview grid · urutan usulan (warna selang-seling)",
+    "MV-P04-2.dc.html": {
+      "h": 1350,
+      "is_interactive": true,
+      "page": "carousel-motion",
+      "title": "Motion 04 · 2/5 · Visual (video 7 dtk)",
       "w": 1080,
-      "x": 8200,
+      "x": 1160,
       "y": 0
     },
-    "V2-Main.dc.html": {
+    "MV-P04-3.dc.html": {
       "h": 1350,
-      "title": "v2 · 01 · Langkah Pasti",
-      "w": 1080,
-      "x": 0,
-      "y": 0,
-      "page": "aktivasi-v2"
-    },
-    "V2-P02.dc.html": {
-      "h": 1350,
-      "title": "v2 · 02 · Filosofi",
-      "w": 1080,
-      "x": 1160,
-      "y": 0,
-      "page": "aktivasi-v2"
-    },
-    "V2-P03.dc.html": {
-      "h": 1350,
-      "title": "v2 · 03 · Mengapa Prestama",
+      "is_interactive": true,
+      "page": "carousel-motion",
+      "title": "Motion 04 · 3/5 · Auditori (video 7 dtk)",
       "w": 1080,
       "x": 2320,
-      "y": 0,
-      "page": "aktivasi-v2"
+      "y": 0
     },
-    "V2-P04-1.dc.html": {
+    "MV-P04-4.dc.html": {
       "h": 1350,
-      "title": "v2 · 04 · 1/5 Cover",
-      "w": 1080,
-      "x": 0,
-      "y": 1770,
-      "page": "aktivasi-v2"
-    },
-    "V2-P04-2.dc.html": {
-      "h": 1350,
-      "title": "v2 · 04 · 2/5 Visual",
-      "w": 1080,
-      "x": 1160,
-      "y": 1770,
-      "page": "aktivasi-v2"
-    },
-    "V2-P04-3.dc.html": {
-      "h": 1350,
-      "title": "v2 · 04 · 3/5 Auditori",
-      "w": 1080,
-      "x": 2320,
-      "y": 1770,
-      "page": "aktivasi-v2"
-    },
-    "V2-P04-4.dc.html": {
-      "h": 1350,
-      "title": "v2 · 04 · 4/5 Kinestetik",
+      "is_interactive": true,
+      "page": "carousel-motion",
+      "title": "Motion 04 · 4/5 · Kinestetik (video 7 dtk)",
       "w": 1080,
       "x": 3480,
-      "y": 1770,
-      "page": "aktivasi-v2"
+      "y": 0
     },
-    "V2-P04-5.dc.html": {
+    "MV-P04-5.dc.html": {
       "h": 1350,
-      "title": "v2 · 04 · 5/5 CTA",
+      "is_interactive": true,
+      "page": "carousel-motion",
+      "title": "Motion 04 · 5/5 · Ajakan · Belum yakin? (video 7 dtk)",
       "w": 1080,
       "x": 4640,
-      "y": 1770,
-      "page": "aktivasi-v2"
-    },
-    "V2-P05-1.dc.html": {
-      "h": 1350,
-      "title": "v2 · 05 · 1/2 Cover",
-      "w": 1080,
-      "x": 0,
-      "y": 3540,
-      "page": "aktivasi-v2"
-    },
-    "V2-P05-2.dc.html": {
-      "h": 1350,
-      "title": "v2 · 05 · 2/2 Empat Langkah",
-      "w": 1080,
-      "x": 1160,
-      "y": 3540,
-      "page": "aktivasi-v2"
-    },
-    "V2-P06.dc.html": {
-      "h": 1350,
-      "title": "v2 · 06 · Tantangan #1",
-      "w": 1080,
-      "x": 3480,
-      "y": 0,
-      "page": "aktivasi-v2"
-    },
-    "V2-P07.dc.html": {
-      "h": 1350,
-      "title": "v2 · 07 · Tentor",
-      "w": 1080,
-      "x": 4640,
-      "y": 0,
-      "page": "aktivasi-v2"
-    },
-    "V2-P08-1.dc.html": {
-      "h": 1350,
-      "title": "v2 · 08 · 1/2 Cover",
-      "w": 1080,
-      "x": 2560,
-      "y": 3540,
-      "page": "aktivasi-v2"
-    },
-    "V2-P08-2.dc.html": {
-      "h": 1350,
-      "title": "v2 · 08 · 2/2 Jadwal",
-      "w": 1080,
-      "x": 3720,
-      "y": 3540,
-      "page": "aktivasi-v2"
-    },
-    "V2-P09.dc.html": {
-      "h": 1350,
-      "title": "v2 · 09 · Datang ke Rumah",
-      "w": 1080,
-      "x": 5800,
-      "y": 0,
-      "page": "aktivasi-v2"
+      "y": 0
     }
   },
   "createdOnFiles": {
@@ -506,7 +551,9 @@
     "ngrid",
     "v2t1",
     "v2t2",
-    "v2t3"
+    "v2t3",
+    "mvt1",
+    "mvn1"
   ],
   "notes": {
     "kinfo": {
@@ -526,6 +573,14 @@
       "w": 240,
       "x": 0,
       "y": -280
+    },
+    "ngrid": {
+      "fill": "blue",
+      "size": 24,
+      "text": "Urutan posting usulan (grid jadi selang-seling: oranye diagonal, biru di sudut)\n\nHari 1: 01 Langkah Pasti · 02 Filosofi\nHari 2: 07 Tentor · 03 Mengapa Prestama\nHari 3: 04 Gaya belajar · 05 Kenali dulu\nHari 4: 08 TKA 2027 · 06 Tantangan #1\nHari 5: 09 Datang ke rumah (paling akhir, jadi pojok kiri atas)\n\nAturan untuk post berikutnya: dua post berturut-turut jangan sewarna, dan post ke-n beda warna dengan post ke-(n−3) (yang ada tepat di atasnya di grid).\n\nReels Bahas Soal #1 (pembahasan Tantangan #1): kalau opsinya ada, jangan tampilkan di grid profil supaya pola 3×3 tetap rapi; videonya tetap ada di tab Reels.",
+      "w": 900,
+      "x": 9360,
+      "y": 0
     },
     "t1": {
       "kind": "title1",
@@ -547,6 +602,41 @@
       "kind": "title1",
       "maxW": 4800,
       "text": "Post 05 & 08 · Carousel",
+      "w": 240,
+      "x": 0,
+      "y": 3260
+    },
+    "tgrid": {
+      "kind": "title1",
+      "maxW": 3300,
+      "text": "Preview grid profil · aktivasi",
+      "w": 240,
+      "x": 7040,
+      "y": -280
+    },
+    "v2t1": {
+      "kind": "title1",
+      "maxW": 6880,
+      "page": "aktivasi-v2",
+      "text": "v2 · Single post · 01, 02, 03, 06, 07, 09",
+      "w": 240,
+      "x": 0,
+      "y": -280
+    },
+    "v2t2": {
+      "kind": "title1",
+      "maxW": 5720,
+      "page": "aktivasi-v2",
+      "text": "v2 · Post 04 · Carousel gaya belajar",
+      "w": 240,
+      "x": 0,
+      "y": 1490
+    },
+    "v2t3": {
+      "kind": "title1",
+      "maxW": 4800,
+      "page": "aktivasi-v2",
+      "text": "v2 · Post 05 & 08 · Carousel",
       "w": 240,
       "x": 0,
       "y": 3260
@@ -623,48 +713,23 @@
       "x": 0,
       "y": -280
     },
-    "tgrid": {
-      "kind": "title1",
-      "maxW": 3300,
-      "text": "Preview grid profil · aktivasi",
-      "w": 240,
-      "x": 7040,
-      "y": -280
-    },
-    "ngrid": {
-      "fill": "blue",
-      "size": 24,
-      "w": 900,
-      "x": 9360,
-      "y": 0,
-      "text": "Urutan posting usulan (grid jadi selang-seling: oranye diagonal, biru di sudut)\n\nHari 1: 01 Langkah Pasti · 02 Filosofi\nHari 2: 07 Tentor · 03 Mengapa Prestama\nHari 3: 04 Gaya belajar · 05 Kenali dulu\nHari 4: 08 TKA 2027 · 06 Tantangan #1\nHari 5: 09 Datang ke rumah (paling akhir, jadi pojok kiri atas)\n\nAturan untuk post berikutnya: dua post berturut-turut jangan sewarna, dan post ke-n beda warna dengan post ke-(n−3) (yang ada tepat di atasnya di grid).\n\nReels Bahas Soal #1 (pembahasan Tantangan #1): kalau opsinya ada, jangan tampilkan di grid profil supaya pola 3×3 tetap rapi; videonya tetap ada di tab Reels."
-    },
-    "v2t1": {
-      "kind": "title1",
-      "maxW": 6880,
-      "text": "v2 · Single post · 01, 02, 03, 06, 07, 09",
-      "w": 240,
-      "x": 0,
-      "y": -280,
-      "page": "aktivasi-v2"
-    },
-    "v2t2": {
+    "mvt1": {
       "kind": "title1",
       "maxW": 5720,
-      "text": "v2 · Post 04 · Carousel gaya belajar",
+      "page": "carousel-motion",
+      "text": "Motion · Post 04 · Carousel gaya belajar (video per slide, 7 dtk, loop)",
       "w": 240,
       "x": 0,
-      "y": 1490,
-      "page": "aktivasi-v2"
+      "y": -280
     },
-    "v2t3": {
-      "kind": "title1",
-      "maxW": 4800,
-      "text": "v2 · Post 05 & 08 · Carousel",
-      "w": 240,
-      "x": 0,
-      "y": 3260,
-      "page": "aktivasi-v2"
+    "mvn1": {
+      "fill": "blue",
+      "page": "carousel-motion",
+      "size": 24,
+      "text": "Slide 1 (cover) mode ambient: desain lengkap dari frame pertama supaya thumbnail grid tetap utuh, gerak halus dan loop mulus.\nSlide 2–5 mode intro: latar zoom pelan, teks muncul dari blur, karakter naik lalu bergoyang, daftar muncul bertahap.\nSumber: desain v2 di kanvas, dikonversi otomatis (src/motion_carousel.py + video/src/MotionSlide.tsx).",
+      "w": 900,
+      "x": 5800,
+      "y": 0
     }
   },
   "order": [
@@ -728,7 +793,12 @@
     "V2-P07.dc.html",
     "V2-P08-1.dc.html",
     "V2-P08-2.dc.html",
-    "V2-P09.dc.html"
+    "V2-P09.dc.html",
+    "MV-P04-1.dc.html",
+    "MV-P04-2.dc.html",
+    "MV-P04-3.dc.html",
+    "MV-P04-4.dc.html",
+    "MV-P04-5.dc.html"
   ],
   "pages": [
     {
@@ -738,6 +808,10 @@
     {
       "id": "aktivasi-v2",
       "name": "Post Aktivasi v2"
+    },
+    {
+      "id": "carousel-motion",
+      "name": "Carousel Motion"
     },
     {
       "id": "bahas-soal",
