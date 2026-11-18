@@ -125,24 +125,37 @@ export const Head: React.FC<HeadProps> = ({ look, expr, gaze = [0, 0], turn = 0,
     const x = side * ex + fx + (side === Math.sign(t) ? -t * 4 : 0);
     const gx = gaze[0] * 5, gy = gaze[1] * 4;
     if (blink || f.eyes === "happy" || (expr === "senyum" && kid && false))
-      return <path key={side} d={`M${x - 12} ${ey + 2} Q${x} ${ey - 11} ${x + 12} ${ey + 2}`} stroke={INK} strokeWidth="6" fill="none" strokeLinecap="round" />;
+      return <path key={side} d={`M${x - 15} ${ey + 2} Q${x} ${ey - 12} ${x + 15} ${ey + 2}`} stroke={INK} strokeWidth="6.5" fill="none" strokeLinecap="round" />;
     const big = f.eyes === "wide";
+    // eye (adrian ref 18 Nov): white sclera, big brown iris (dark top -> warm bottom), dark pupil,
+    // one catchlight top-right, thick dark upper lid across the top
+    const k = (kid ? 1 : 0.86) * (big ? 1.12 : 1);
+    const sc = `M${-18 * k} 0 C${-18 * k} ${-16 * k} ${18 * k} ${-16 * k} ${18 * k} 0 C${18 * k} ${17 * k} ${-18 * k} ${18 * k} ${-18 * k} 0Z`;
+    const ix = gx * 0.9, iy = gy * 0.8 + 1 * k;
     return (
-      <g key={side}>
-        {/* iris (warm brown) + lighter lower crescent + pupil + catchlights, instead of a flat black dot */}
-        <ellipse cx={x + gx} cy={ey + gy} rx={big ? 13 : 10.5} ry={big ? 16 : 13.5} fill="#6B4029" stroke="#3A2216" strokeWidth="2" />
-        <ellipse cx={x + gx} cy={ey + gy + (big ? 6 : 5)} rx={big ? 9 : 7} ry={big ? 7 : 5.5} fill="#A06A42" opacity="0.75" {...N} />
-        <ellipse cx={x + gx} cy={ey + gy - 1} rx={big ? 6.5 : 5.2} ry={big ? 8 : 6.6} fill={INK} {...N} />
-        <circle cx={x + gx + 3.6} cy={ey + gy - 5} r={big ? 4.4 : 3.6} fill="#fff" {...N} />
-        <circle cx={x + gx - 3.4} cy={ey + gy + 5} r={big ? 1.8 : 1.5} fill="#fff" opacity="0.8" {...N} />
-        {(kid && !boy) || woman ? <path d={`M${x + side * 9} ${ey - 9} q${side * 4} -1 ${side * 5.5} -5.5`} stroke={INK} strokeWidth="3.4" fill="none" strokeLinecap="round" /> : null}
+      <g key={side} transform={`translate(${x} ${ey})`}>
+        <linearGradient id={`ir${id}${side}`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#3A2014" />
+          <stop offset="0.55" stopColor="#6A3E22" />
+          <stop offset="1" stopColor="#9A6436" />
+        </linearGradient>
+        <clipPath id={`sc${id}${side}`}><path d={sc} /></clipPath>
+        <path d={sc} fill="#FFFBF2" {...N} />
+        <g clipPath={`url(#sc${id}${side})`} {...N}>
+          <circle cx={ix} cy={iy} r={(big ? 11.5 : 13.5) * k} fill={`url(#ir${id}${side})`} />
+          <circle cx={ix} cy={iy} r={(big ? 11.5 : 13.5) * k} fill="none" stroke="#2A160C" strokeWidth={1.6 * k} opacity="0.6" />
+          <circle cx={ix} cy={iy - 1 * k} r={(big ? 5.5 : 7) * k} fill="#120A06" />
+          <circle cx={ix + 5 * k} cy={iy - 6 * k} r={4.6 * k} fill="#FFFFFF" />
+        </g>
+        <path d={`M${-20 * k} ${-1 * k} C${-16 * k} ${-18 * k} ${16 * k} ${-18 * k} ${20 * k} ${-3 * k}`} stroke={INK} strokeWidth={6.5 * k} fill="none" strokeLinecap="round" />
+        {(kid && !boy) || woman ? <path d={`M${side * 19 * k} ${-4 * k} l${side * 5 * k} ${-3 * k}`} stroke={INK} strokeWidth={3.6 * k} strokeLinecap="round" /> : null}
       </g>
     );
   };
   const brow = (side: -1 | 1) => (
     <path
       key={"b" + side}
-      transform={`translate(${side * ex + fx} ${(kid ? -14 : -18) + f.browY}) rotate(${side * f.brow})`}
+      transform={`translate(${side * ex + fx} ${(kid ? -18 : -20) + f.browY}) rotate(${side * f.brow})`}
       d={side < 0 ? "M-14 3 Q-2 -5 14 -1" : "M-14 -1 Q2 -5 14 3"}
       stroke={hd === "#000000" ? INK : mix(look.hair, INK, 0.4)}
       strokeWidth={man ? 8 : 6.5}
