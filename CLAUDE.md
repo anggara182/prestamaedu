@@ -85,11 +85,14 @@ Aturan teknis:
 
 ## Arah desain v2 (disetujui 18 Nov 2026, page "Post Aktivasi v2")
 
-- Gaya Apple: latar set ilustrasi di-blur (depth of field) dengan karakter tajam di depan, gradient lembut, tipografi Inter Tight rapat,
+- Gaya Apple: latar set ilustrasi di-blur (depth of field) dengan karakter tajam di depan, gradient lembut, tipografi Inter Tight,
   teks pendukung abu-abu, tanpa bentuk miring/kapsul/neo-brutalist. Sebagian post full-bleed tanpa frame. Feather pakai progressive blur
   (`pblur` di `src/aktivasi_v3.py`), karakter tidak pernah dibuat transparan.
 - Biru aksen di atas oranye: gradient `#1E78CC → #1259A6` (bukan navy `#0F4E86`).
 - Logo di latar terang: `assets/logo-blue-orange.png` (lampu oranye, buku biru). Latar oranye/biru: logo putih.
+- Spasi headline (revisi 18 Nov, user: "rengkat banget dan kepanjangan"): `.T` = letter-spacing 0, line-height 1.05.
+  Judul kecil maks −0.015em, angka besar maks −0.015em. Jarak headline → sub-teks minimal ±28 px.
+  Headline maksimal 2–3 baris pendek; kalimat panjang dipecah jadi headline singkat + sub-teks abu-abu.
 - Kanvas sering diedit langsung oleh user: selalu baca file live sebelum mengubah, lalu edit file live itu (jangan generate ulang menimpa).
 
 ## Motion carousel (page "Carousel Motion")

@@ -4,7 +4,9 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Figure, Rig } from "./rigv3/Figure";
 import { look } from "./rigv3/cast";
-import { POSES, ADULT, MindMap, Headphones, Block } from "./rigv3/poses2";
+import { POSES, ADULT, MindMap, Headphones, Block, Book } from "./rigv3/poses2";
+import { Finger } from "./rigv3/sets2";
+import { sceneFront } from "./rigv3/scenesW1";
 
 type P = [number, number];
 const TAU = Math.PI * 2;
@@ -37,6 +39,16 @@ const dinda = (t: number) => {
   const b = ADULT.wave34, w = s(t, 6);
   return FIG("tentor-dinda", { ...b, handB: [270 + 45 * w, -990 + 18 * Math.abs(w)], head: { tilt: 6 + 4 * s(t, 2), dx: 16 }, gaze: [0.6, 0.1 * s(t, 2)] });
 };
+const salma = (t: number) => {
+  const b = POSES.book34, bob = 10 * s(t, 4, Math.PI / 2);
+  return FIG("smp-salma", { ...b, handA: add(b.handA as P, 0, bob), handB: add(b.handB as P, 0, bob), head: { ...b.head, tilt: 6 + 4 * s(t, 2) }, gaze: [0.4 + 0.2 * s(t, 2), 0.6],
+    front: <g transform={`translate(18 ${-520 + bob}) rotate(${-5 + 2.5 * s(t, 4)})`}><Book /></g> });
+};
+const nisaPoint = (t: number) => {
+  const b = POSES.pointUp, up = 14 * s(t, 4);
+  return FIG("sd-nisa", { ...b, handB: [150, -1080 + up], inHandB: <Finger ang={-88 + 6 * s(t, 4)} skin={look("sd-nisa").skin as string} w={30} />, head: { ...b.head, tilt: -7 + 4 * s(t, 2) }, gaze: [0.5 + 0.2 * s(t, 2), -1] });
+};
+const scene = (name: string) => (t: number) => <>{sceneFront(name, t).nodes}</>;
 const shadow = (y: number, rx: number) => <ellipse cx="0" cy={y} rx={rx} ry="22" fill="#5A2400" opacity="0.18" />;
 
 const DEFS: Record<string, Def> = {
@@ -47,6 +59,12 @@ const DEFS: Record<string, Def> = {
   "lineup-tari.svg": { vb: "-330 -1240 660 1300", draw: (t) => tari(t, true) },
   "lineup-aisyah.svg": { vb: "-330 -1240 660 1300", draw: (t) => aisyah(t, true) },
   "lineup-bayu.svg": { vb: "-330 -1240 660 1300", draw: (t) => bayu(t, true) },
+  "fg-salma-buku.svg": { vb: "-340 -1160 680 820", draw: (t) => salma(t) },
+  "fg-nisa-tunjuk.svg": { vb: "-380 -1260 760 950", draw: (t) => nisaPoint(t) },
+  ...Object.fromEntries((["belajar20", "lesDiRumah", "prSulit", "selesai", "tanda1", "tanda2", "tanda3", "tanda4", "tanda5", "tentorDatang"] as const).map((n) => [`layer-${n}-fg.svg`, {
+    vb: { belajar20: "-680 -900 1360 760", lesDiRumah: "-680 -1000 1360 760", prSulit: "-680 -1000 1360 840", tentorDatang: "-680 -1100 1360 980" }[n as string] ?? "-680 -1000 1360 858",
+    draw: scene(n),
+  }])),
 };
 void Headphones;
 
