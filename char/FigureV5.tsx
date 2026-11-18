@@ -12,8 +12,9 @@ import { ikArm, ikLeg, ik, Look, Rig, P, Expr } from "./Figure";
 export type FaceShape = "telur" | "bulat" | "kotak" | "oval" | "tembam";
 // kid body/shape knobs (adults unchanged): head size, leg & torso length, limb thickness, face silhouette
 export const V5 = { outline: false, shape: { head: 1, leg: 1, torso: 1, limb: 1, face: "telur" as FaceShape, sh: 1 } };
-export const kidFrame = () => {
-  const { head: H, leg: L, torso: T } = V5.shape;
+export const TEEN = { head: 0.9, leg: 1.14, torso: 1.06, limb: 0.92, face: "telur" as FaceShape, sh: 1.04 };
+export const kidFrame = (shape: typeof V5.shape = V5.shape) => {
+  const { head: H, leg: L, torso: T } = shape;
   const hipY = -420 * L, shY = hipY - 292 * T;
   return { hipY, shY, headY: shY - (174 + (H - 1) * 130) };
 };
@@ -77,12 +78,14 @@ export const Head: React.FC<HeadProps> = ({ look, expr, gaze = [0, 0], turn = 0,
   /* ---------------- back layer: hair / hijab behind the head and neck ---------------- */
   if (layer === "back") {
     if (hj) {
-      const long = woman ? (hs === "pashmina" ? 210 : 236) : 182;
-      const d = `M-130 -8 C-136 -122 -70 -162 0 -162 C70 -162 136 -122 130 -8 C132 76 ${woman ? 160 : 142} ${long - 40} ${woman ? 176 : 152} ${long} Q0 ${long + 26} ${woman ? -176 : -152} ${long} C${woman ? -160 : -142} ${long - 40} -132 76 -130 -8Z`;
+      // hood seen from behind the face: dome + fall to the shoulders (the body drape covers the chest)
+      const long = woman ? 176 : 164, wide = woman ? 124 : 128;
+      const d = `M-124 -6 C-128 -118 -66 -158 0 -158 C66 -158 128 -118 124 -6 C126 60 ${wide - 8} ${long - 50} ${wide} ${long} Q0 ${long + 24} ${-wide} ${long} C${-wide + 8} ${long - 50} -126 60 -124 -6Z`;
       return (
         <g>
           <path d={d} fill={look.hijab} />
-          <path d={`M30 -150 C110 -126 136 -70 130 -8 C132 76 ${woman ? 160 : 142} ${long - 40} ${woman ? 176 : 152} ${long} Q${woman ? 120 : 100} ${long + 14} 70 ${long + 16} C100 ${long - 70} 110 60 30 -150Z`} fill={look.hijabShade} opacity="0.7" {...N} />
+          <clipPath id={`hb${id}`}><path d={d} /></clipPath>
+          <rect x="44" y="-170" width="140" height="420" fill={look.hijabShade} opacity="0.55" clipPath={`url(#hb${id})`} {...N} />
         </g>
       );
     }
@@ -189,6 +192,7 @@ export const Head: React.FC<HeadProps> = ({ look, expr, gaze = [0, 0], turn = 0,
     flat: <path d={`M${mx - 12} ${my + 4} L${mx + 12} ${my + 4}`} stroke="#6E2219" strokeWidth="5" fill="none" strokeLinecap="round" />,
   };
   const cheek = (side: -1 | 1) => {
+    if (boy || man) return null; // adrian 18 Nov: cheek blush/hatch only for girls & women
     const x = side * (ex + 20) + fx * 0.9, y = kid ? 64 : 60;
     return (
       <g key={"c" + side} {...N}>
@@ -200,6 +204,7 @@ export const Head: React.FC<HeadProps> = ({ look, expr, gaze = [0, 0], turn = 0,
     );
   };
   const ear = (side: -1 | 1) => {
+    if (hj) return null;
     if ((t > 0.3 && side > 0) || (t < -0.3 && side < 0)) return null;
     const x = (side * (side < 0 ? wl : wr) - side * 4) * (fs === "oval" ? 0.9 : fs === "bulat" ? 1.06 : fs === "tembam" ? 0.96 : 1);
     return (
@@ -214,15 +219,24 @@ export const Head: React.FC<HeadProps> = ({ look, expr, gaze = [0, 0], turn = 0,
   let front: React.ReactNode = null;
   let behindFace: React.ReactNode = null;
   if (hj) {
+    const outer = "M0 -152 C72 -152 124 -108 126 -20 C128 62 114 142 72 178 Q0 202 -72 178 C-114 142 -128 62 -126 -20 C-124 -108 -72 -152 0 -152Z";
+    const win = kid
+      ? "M-100 -30 C-100 -82 -58 -102 0 -102 C58 -102 100 -82 100 -30 C102 52 66 116 0 128 C-66 116 -102 52 -100 -30Z"
+      : "M-92 -34 C-92 -86 -54 -104 0 -104 C54 -104 92 -86 92 -34 C94 52 62 120 0 134 C-62 120 -94 52 -92 -34Z";
     front = (
       <g>
-        <path d="M-118 34 C-124 -104 -64 -144 0 -144 C64 -144 124 -104 118 34 C112 -30 96 -78 62 -94 C34 -106 -34 -106 -62 -94 C-96 -78 -112 -30 -118 34Z" fill={look.hijab} />
-        <path d="M-118 34 C-114 106 -58 148 0 152 C58 148 114 106 118 34 C124 94 108 154 62 176 Q0 194 -62 176 C-108 154 -124 94 -118 34Z" fill={look.hijab} />
-        <path d="M118 34 C124 94 108 154 62 176 Q30 186 0 188 L0 152 C58 148 114 106 118 34Z" fill={look.hijabShade} opacity="0.75" {...N} />
-        <path d="M70 -128 C100 -110 118 -70 118 34 C110 -30 96 -70 70 -90Z" fill={look.hijabShade} opacity="0.55" {...N} />
-        {kid && hs === "bergo" ? <path d="M-96 -96 Q0 -128 96 -96 Q100 -88 92 -84 Q0 -112 -92 -84 Q-100 -88 -96 -96Z" fill={look.hijabAccent ?? look.hijabShade} opacity="0.8" /> : null}
+        <path d={outer + " " + win} fill={look.hijab} fillRule="evenodd" />
+        <g {...N}>
+          <clipPath id={`hr${id}`}><path d={outer + " " + win} clipRule="evenodd" /></clipPath>
+          <g clipPath={`url(#hr${id})`}>
+            <rect x="48" y="-170" width="120" height="400" fill={look.hijabShade} opacity="0.6" />
+            <path d="M-130 120 Q0 200 130 120 L130 220 L-130 220Z" fill={look.hijabShade} opacity="0.35" />
+          </g>
+        </g>
+        <path d={win} fill="none" stroke={look.hijabShade} strokeWidth="4" opacity="0.9" />
+        {kid && hs === "bergo" ? <path d="M-94 -58 C-90 -92 -54 -108 0 -108 C54 -108 90 -92 94 -58 C82 -84 50 -96 0 -96 C-50 -96 -82 -84 -94 -58Z" fill={look.hijabAccent ?? look.hijabShade} /> : null}
         {woman && hs === "pashmina" ? <path d="M108 70 C168 120 172 220 150 300 Q138 330 118 336 C140 250 132 160 100 120Z" fill={look.hijabShade} /> : null}
-        <path d="M-60 -122 Q-10 -138 40 -128" stroke="#fff" strokeWidth="8" fill="none" opacity="0.35" strokeLinecap="round" />
+        <path d="M-70 -128 Q-20 -146 34 -138" stroke="#fff" strokeWidth="9" fill="none" opacity="0.35" strokeLinecap="round" />
       </g>
     );
   } else if (boy || man) {
@@ -379,8 +393,8 @@ export const Figure: React.FC<{ look: Look; rig: Rig }> = ({ look, rig }) => {
   const kid = look.kind === "girl";
   const woman = look.kind === "woman";
   const bw = look.build === "gemuk" ? 1.22 : look.build === "kurus" ? 0.88 : 1;
-  const SH = (kid ? 96 * (V5.shape.sh ?? 1) : 128) * bw;
-  const KS = V5.shape, KF = kidFrame(), AK = (KS.leg + KS.torso) / 2;
+  const SH = (kid ? 96 * ((look.teen ? TEEN : V5.shape).sh ?? 1) : 128) * bw;
+  const KS = look.teen ? TEEN : V5.shape, KF = kidFrame(KS), AK = (KS.leg + KS.torso) / 2;
   const shY = kid ? KF.shY : -735;
   const hipY = kid ? KF.hipY : -470;
   const [ua, fa] = kid ? [150 * AK, 140 * AK] : [190, 175];
@@ -622,15 +636,25 @@ export const Figure: React.FC<{ look: Look; rig: Rig }> = ({ look, rig }) => {
       <path d={`M${nx - nW} ${nTop} L${nx + nW} ${nTop} L${nx + nW + 2} ${headC[1] + 140 * headScale} Q${nx} ${headC[1] + 156 * headScale} ${nx - nW - 2} ${headC[1] + 140 * headScale}Z`} fill={look.skinShade} {...N} />
     </g>
   );
-  const dS = kid ? 82 : SH - 18;
-  const dB = kid ? 158 : 226;
-  const drape = look.hijab ? (
-    <g>
-      <path d={`M${-dS} ${shY - 6} Q${-dS - 22} ${shY + dB * 0.55} ${-dS * 0.5} ${shY + dB * 0.88} Q0 ${shY + dB} ${dS * 0.5} ${shY + dB * 0.88} Q${dS + 22} ${shY + dB * 0.55} ${dS} ${shY - 6} L${dS * 0.85} ${headC[1] + 70} L${-dS * 0.85} ${headC[1] + 70}Z`} fill={look.hijab} />
-      <path d={`M${dS * 0.2} ${headC[1] + 70} L${dS * 0.85} ${headC[1] + 70} L${dS} ${shY - 6} Q${dS + 22} ${shY + dB * 0.55} ${dS * 0.5} ${shY + dB * 0.88} Q${dS * 0.3} ${shY + dB * 0.95} ${dS * 0.15} ${shY + dB * 0.97} Q${dS * 0.5} ${shY + dB * 0.5} ${dS * 0.2} ${headC[1] + 70}Z`} fill={look.hijabShade ?? look.hijab} opacity="0.6" {...N} />
-      <path d={`M${-dS * 0.55} ${shY + dB * 0.3} Q${-dS * 0.35} ${shY + dB * 0.7} ${-dS * 0.1} ${shY + dB * 0.9}`} stroke={look.hijabShade ?? look.hijab} strokeWidth="4" fill="none" opacity="0.6" strokeLinecap="round" />
-    </g>
-  ) : null;
+  const hs0 = look.hijabStyle ?? "lebar";
+  const drape = look.hijab ? (() => {
+    const top = headC[1] + 70;
+    const dw = kid ? 104 : woman && hs0 === "pashmina" ? SH - 4 : SH + 6;
+    const dl = kid ? 150 : woman && hs0 === "pashmina" ? 190 : 250;
+    const d = `M${-dw * 0.86} ${top} L${dw * 0.86} ${top} C${dw} ${shY - 10} ${dw + 6} ${shY + dl * 0.5} ${dw * 0.78} ${shY + dl * 0.86} Q${dw * 0.3} ${shY + dl * 1.04} 0 ${shY + dl * 1.06} Q${-dw * 0.3} ${shY + dl * 1.04} ${-dw * 0.78} ${shY + dl * 0.86} C${-dw - 6} ${shY + dl * 0.5} ${-dw} ${shY - 10} ${-dw * 0.86} ${top}Z`;
+    return (
+      <g>
+        <path d={d} transform="translate(0 10)" fill={mix(look.shirtShade, "#000000", 0.08)} opacity="0.55" {...N} />
+        <path d={d} fill={look.hijab} stroke={look.hijabShade} strokeWidth="3" />
+        <g {...N}>
+          <clipPath id={`dr${id}`}><path d={d} /></clipPath>
+          <rect x={dw * 0.32} y={top} width={dw} height={dl + 260} fill={look.hijabShade} opacity="0.55" clipPath={`url(#dr${id})`} />
+        </g>
+        <path d={`M${-dw * 0.48} ${shY + dl * 0.22} Q${-dw * 0.4} ${shY + dl * 0.62} ${-dw * 0.2} ${shY + dl * 0.9}`} stroke={look.hijabShade} strokeWidth="4" fill="none" opacity="0.8" strokeLinecap="round" />
+        <path d={`M${dw * 0.1} ${shY + dl * 0.3} Q${dw * 0.16} ${shY + dl * 0.7} ${dw * 0.08} ${shY + dl * 0.98}`} stroke={look.hijabShade} strokeWidth="4" fill="none" opacity="0.6" strokeLinecap="round" />
+      </g>
+    );
+  })() : null;
 
   const headT = `translate(${headC[0]} ${headC[1]}) rotate(${head.tilt ?? 0}) scale(${headScale})`;
   const hp = { look, expr: rig.expr, gaze: rig.gaze, turn: rig.turn, sway: rig.sway, id };

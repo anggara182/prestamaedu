@@ -103,6 +103,7 @@ export type Look = {
   casual?: boolean; // kaos at home: round neckline, no collar/badge
   tie?: string;
   tieShade?: string;
+  teen?: boolean; // v5: SMP proportions (smaller head, longer legs)
 };
 
 export const NISA: Look = {

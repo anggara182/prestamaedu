@@ -101,6 +101,14 @@ Aturan teknis:
 - Karakter dianimasikan lewat rig per frame, **animate on 2s** (`video/src/charAnim.tsx`), semua gerak berperiode 7/n dtk.
 - Pipeline: `python3 src/motion_carousel.py video/src/slides-pXX.ts <slide.dc.html>...` → komposisi di `video/src/Root.tsx` → render Remotion.
 
+## Karakter v5 (page "Karakter v5", rig `char/FigureV5.tsx`)
+
+- Gaya flat modern dari referensi adrian (18 Nov): kepala telur + dagu, mata putih + iris cokelat bergradasi + pupil + kilau + kelopak atas tebal,
+  hidung garis kecil, senyum bergigi, rambut tebal dengan bidang highlight, bayangan cel, tangan berjari, seragam rapi.
+- **Usia karakter: hanya anak (SD), remaja (SMP), dan dewasa muda (kakak tentor). Jangan pakai bapak-bapak/ibu-ibu/kakek** (grup `ortu` di cast tidak dipakai). Tentor tanpa kumis.
+- Murid SMP `teen: true` → proporsi remaja (kepala 0.9, kaki 1.14). Tone kulit cenderung cerah (kuning langsat/cerah), sebagian sawo terang.
+- Pipi merona + arsir **hanya untuk perempuan**. Kerudung: satu tudung dengan "jendela wajah" (telinga & rambut tidak pernah terlihat), rumbai dada terpisah dari baju.
+
 ## Rig karakter
 
 - Celana pendek anak laki-laki bertulang (ikut paha). Rok pendek melebar mengikuti kaki.
