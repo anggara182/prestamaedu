@@ -2,13 +2,13 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<title>V2 01 Langkah Pasti</title>
+<title>V3 01 Langkah Pasti</title>
 <script src="./support.js"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;family=DM+Serif+Display&amp;family=IBM+Plex+Mono:wght@500;600&amp;family=Inter:wght@400;500;600&amp;family=Inter+Tight:wght@500;600;700;800;900&amp;family=Montserrat:wght@800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@500;600;700;800;900&amp;family=Montserrat:wght@800&amp;display=swap">
 <style>
 *{box-sizing:border-box}
 body{margin:0}
@@ -19,32 +19,40 @@ h1,h2,h3,p,ul{margin:0;padding:0}
 .wm{display:flex;flex-direction:column;font-family:Montserrat,sans-serif;font-weight:800;line-height:.92;letter-spacing:.01em}
 .wm1{font-size:27px}.wm2{font-size:21.8px;letter-spacing:.035em}
 .on-light .wm1{color:#F39A1E}.on-light .wm2{color:#1F7FC4}.on-dark .wm{color:#fff}
-.mono{font-family:'IBM Plex Mono',monospace;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
-.hand{font-family:Caveat,cursive;font-weight:700}
-.T{font-family:'Inter Tight',sans-serif;letter-spacing:-.05em;line-height:.92}
-.ft{position:absolute;left:96px;bottom:62px;font:500 20px/1 'Inter Tight',sans-serif;opacity:.65;z-index:20}
-.pg{position:absolute;right:96px;top:84px;z-index:20;font-size:20px;opacity:.7}
 .abs{position:absolute}
-.s::after{content:'';position:absolute;inset:0;z-index:19;pointer-events:none;opacity:.22;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
-.shot{position:absolute;overflow:hidden;background:#EEE}
-.shot img{width:100%;height:100%;object-fit:cover;display:block}
-
-.s{background:radial-gradient(70% 55% at 12% 6%,#FFD08A 0%,rgba(255,208,138,0) 62%),radial-gradient(75% 70% at 100% 100%,#E05A0C 0%,rgba(224,90,12,0) 62%),radial-gradient(50% 40% at 95% 20%,#FF8A3D 0%,rgba(255,138,61,0) 70%),linear-gradient(165deg,#F9AE3F,#F08A12);color:#fff}
-.step{position:absolute;bottom:0}
-.step .lab{position:absolute;left:22px;top:22px;font-size:19px}
-
+.z{z-index:10}
+.T{font-family:'Inter Tight',sans-serif;letter-spacing:-.045em;line-height:.95}
+.eb{font:600 24px/1.2 Inter;letter-spacing:-.005em}
+.sub{font:400 28px/1.42 Inter;letter-spacing:-.01em}
+.pg{position:absolute;right:96px;top:86px;z-index:20;font:500 22px Inter;opacity:.7}
+.ft{position:absolute;left:96px;bottom:62px;font:500 20px/1 Inter;opacity:.6;z-index:20}
+.bgi{position:absolute;inset:-70px;overflow:hidden}
+.bgi img{width:100%;height:100%;object-fit:cover;display:block;filter:blur(18px) saturate(1.15)}
+.fg{position:absolute;bottom:0;display:block}
+.gto{background:linear-gradient(95deg,#FFB547 0%,#F39A1E 45%,#E2620C 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gtb{background:linear-gradient(95deg,#4FB0F0 0%,#1F7FC4 50%,#0F4E86 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gtw{background:linear-gradient(180deg,#FFFFFF 30%,#FFE1B0 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gtwb{background:linear-gradient(180deg,#FFFFFF 25%,#A9DAFA 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.glass{background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(30px) saturate(1.6);backdrop-filter:blur(30px) saturate(1.6);border:1px solid rgba(255,255,255,.32);border-radius:34px}
+.glassl{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(30px) saturate(1.5);backdrop-filter:blur(30px) saturate(1.5);border:1px solid rgba(255,255,255,.85);border-radius:34px;box-shadow:0 30px 60px -34px rgba(15,40,80,.28)}
+.s::after{content:'';position:absolute;inset:0;z-index:15;pointer-events:none;opacity:.16;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+.light{background:radial-gradient(55% 40% at 100% 0%,rgba(243,154,30,.22),rgba(243,154,30,0) 70%),radial-gradient(60% 45% at 0% 100%,rgba(31,127,196,.18),rgba(31,127,196,0) 70%),linear-gradient(180deg,#FDFBF7,#F6F1E8);color:#1D1D1F}
+.gray{color:#6E6E73}
+.s{color:#fff}
 </style>
 </helmet>
 <div class="s">
+<div class="bgi"><img src="/_blob/3fc47930849789a691a92a6640c3a530" alt=""></div><div class="abs" style="inset:0;background:radial-gradient(70% 50% at 10% 0%,rgba(255,200,120,.75),rgba(255,200,120,0) 70%),linear-gradient(180deg,rgba(244,150,28,.94) 0%,rgba(243,146,24,.80) 42%,rgba(236,112,10,.55) 100%)"></div>
 <div class="hd on-dark"><img src="/_blob/b82c6701e9cf3e412d1358fce5851ece" alt="Logo Prestama Education"><div class="wm"><span class="wm1">PRESTAMA</span><span class="wm2">EDUCATION</span></div></div>
-<div class="mono abs" style="right:96px;top:88px;font-size:18px;opacity:.85">Les privat SD &amp; SMP</div>
-<h1 class="T abs" style="left:90px;top:220px;font-size:136px;font-weight:900">Langkah pasti<br>menuju<br><span style="color:#0F4E86">prestasi.</span></h1>
-<p class="abs" style="left:96px;top:660px;width:330px;font:500 29px/1.4 Inter;letter-spacing:-.01em">Tentor datang ke rumah. Cara belajarnya mengikuti anak.</p>
-<div class="step" style="left:300px;width:270px;height:190px;background:linear-gradient(180deg,#FFFFFF,#F7EBDD)"><span class="mono lab" style="color:#C96F00">01 · Kenali</span></div>
-<div class="step" style="left:570px;width:250px;height:370px;background:linear-gradient(180deg,#FFFFFF,#E4F0FA);box-shadow:-18px 0 30px -18px rgba(120,50,0,.45)"><span class="mono lab" style="color:#1F7FC4">02 · Dampingi</span></div>
-<div class="step" style="left:820px;width:260px;height:560px;background:linear-gradient(180deg,#3A9BE0,#0F4E86);box-shadow:-18px 0 30px -18px rgba(0,30,70,.5)"><span class="mono lab" style="color:#fff">03 · Berprestasi</span></div>
-<img class="abs" src="/_blob/2bcd014c263cc9373a86a6b7aee43d37" alt="Murid SD berlari menaiki tangga" style="left:300px;top:760px;height:420px">
-<img class="abs" src="/_blob/ff48f1c474ae79277b4be5048c46fc73" alt="Murid SD melompat gembira di puncak tangga" style="left:770px;top:300px;height:500px">
+<div class="pg" style="color:#fff">Les privat SD &amp; SMP</div>
+<h1 class="T abs z" style="left:90px;top:225px;font-size:132px;font-weight:800">Langkah pasti<br>menuju<br><span style="color:#0F4E86">prestasi.</span></h1>
+<p class="sub abs z" style="left:96px;top:660px;width:360px;color:rgba(255,255,255,.95)">Tentor datang ke rumah atau mengajar online. Cara belajarnya mengikuti anak.</p>
+<img class="fg" src="/_blob/8f3fdd85a16cdd028ca3502d31729189" alt="Murid SD tersenyum menunjuk ke atas" style="left:330px;height:1000px;">
+<div class="abs z" style="left:96px;top:930px;width:330px">
+  <div style="border-top:1px solid rgba(255,255,255,.55);padding:18px 0"><div class="eb" style="opacity:.8">01</div><div class="T" style="font-size:44px;font-weight:700;letter-spacing:-.03em">Kenali</div></div>
+  <div style="border-top:1px solid rgba(255,255,255,.55);padding:18px 0"><div class="eb" style="opacity:.8">02</div><div class="T" style="font-size:44px;font-weight:700;letter-spacing:-.03em">Dampingi</div></div>
+  <div style="border-top:1px solid rgba(255,255,255,.55);padding:18px 0 0"><div class="eb" style="opacity:.8">03</div><div class="T" style="font-size:44px;font-weight:700;letter-spacing:-.03em">Berprestasi</div></div>
+</div>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1080,"height":1350}}'>

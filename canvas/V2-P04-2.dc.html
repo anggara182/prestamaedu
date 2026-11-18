@@ -2,13 +2,13 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<title>V2 04 Visual</title>
+<title>V3 04 Visual</title>
 <script src="./support.js"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;family=DM+Serif+Display&amp;family=IBM+Plex+Mono:wght@500;600&amp;family=Inter:wght@400;500;600&amp;family=Inter+Tight:wght@500;600;700;800;900&amp;family=Montserrat:wght@800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@500;600;700;800;900&amp;family=Montserrat:wght@800&amp;display=swap">
 <style>
 *{box-sizing:border-box}
 body{margin:0}
@@ -19,41 +19,44 @@ h1,h2,h3,p,ul{margin:0;padding:0}
 .wm{display:flex;flex-direction:column;font-family:Montserrat,sans-serif;font-weight:800;line-height:.92;letter-spacing:.01em}
 .wm1{font-size:27px}.wm2{font-size:21.8px;letter-spacing:.035em}
 .on-light .wm1{color:#F39A1E}.on-light .wm2{color:#1F7FC4}.on-dark .wm{color:#fff}
-.mono{font-family:'IBM Plex Mono',monospace;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
-.hand{font-family:Caveat,cursive;font-weight:700}
-.T{font-family:'Inter Tight',sans-serif;letter-spacing:-.05em;line-height:.92}
-.ft{position:absolute;left:96px;bottom:62px;font:500 20px/1 'Inter Tight',sans-serif;opacity:.65;z-index:20}
-.pg{position:absolute;right:96px;top:84px;z-index:20;font-size:20px;opacity:.7}
 .abs{position:absolute}
-.s::after{content:'';position:absolute;inset:0;z-index:19;pointer-events:none;opacity:.22;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
-.shot{position:absolute;overflow:hidden;background:#EEE}
-.shot img{width:100%;height:100%;object-fit:cover;display:block}
-
-.s{background:radial-gradient(60% 45% at 100% 0%,rgba(243,154,30,.20) 0%,rgba(243,154,30,0) 70%),radial-gradient(60% 45% at 0% 100%,rgba(31,127,196,.16) 0%,rgba(31,127,196,0) 70%),linear-gradient(180deg,#FDFBF7,#F7F1E7);color:#1D1D1F}
-.card{position:absolute;left:96px;right:96px;top:190px;bottom:150px;background:#fff;border:3px solid #1D1D1F;border-radius:26px;box-shadow:12px 12px 0 #1D1D1F;overflow:hidden}
-.strip{background:linear-gradient(120deg,#1F7FC4,#5BB4F0);color:#fff;padding:28px 36px 30px}
-.strip .mono{font-size:20px;opacity:.9}
-.strip h1{font:900 108px/.9 'Inter Tight';letter-spacing:-.055em;margin-top:10px}
-.strip .sb{font:600 30px 'Inter Tight';margin-top:8px;opacity:.95}
-.av{position:absolute;right:30px;top:24px;width:250px;height:250px;border-radius:50%;background:#E3F0FA;border:3px solid #1D1D1F;overflow:hidden}
-.av img{width:100%;height:100%;object-fit:cover;display:block}
-ul{list-style:none;padding:26px 36px 0}
-li{display:flex;gap:18px;align-items:flex-start;padding:20px 0;font:500 32px/1.32 Inter;letter-spacing:-.01em;border-bottom:1.5px dashed #E9E2D6}
-li svg{flex:0 0 34px;margin-top:4px}
-.note{position:absolute;right:34px;bottom:28px;width:460px;background:#FFE27A;padding:22px 26px 26px;transform:rotate(2.5deg);box-shadow:0 14px 24px -14px rgba(0,0,0,.35)}
-.note .mono{font-size:15px;color:#7A5A00}
-.note p{font:700 40px/1.1 Caveat;margin-top:8px;color:#1D1D1F}
+.z{z-index:10}
+.T{font-family:'Inter Tight',sans-serif;letter-spacing:-.045em;line-height:.95}
+.eb{font:600 24px/1.2 Inter;letter-spacing:-.005em}
+.sub{font:400 28px/1.42 Inter;letter-spacing:-.01em}
+.pg{position:absolute;right:96px;top:86px;z-index:20;font:500 22px Inter;opacity:.7}
+.ft{position:absolute;left:96px;bottom:62px;font:500 20px/1 Inter;opacity:.6;z-index:20}
+.bgi{position:absolute;inset:-70px;overflow:hidden}
+.bgi img{width:100%;height:100%;object-fit:cover;display:block;filter:blur(18px) saturate(1.15)}
+.fg{position:absolute;bottom:0;display:block}
+.gto{background:linear-gradient(95deg,#FFB547 0%,#F39A1E 45%,#E2620C 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gtb{background:linear-gradient(95deg,#4FB0F0 0%,#1F7FC4 50%,#0F4E86 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gtw{background:linear-gradient(180deg,#FFFFFF 30%,#FFE1B0 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gtwb{background:linear-gradient(180deg,#FFFFFF 25%,#A9DAFA 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.glass{background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(30px) saturate(1.6);backdrop-filter:blur(30px) saturate(1.6);border:1px solid rgba(255,255,255,.32);border-radius:34px}
+.glassl{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(30px) saturate(1.5);backdrop-filter:blur(30px) saturate(1.5);border:1px solid rgba(255,255,255,.85);border-radius:34px;box-shadow:0 30px 60px -34px rgba(15,40,80,.28)}
+.s::after{content:'';position:absolute;inset:0;z-index:15;pointer-events:none;opacity:.16;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+.light{background:radial-gradient(55% 40% at 100% 0%,rgba(243,154,30,.22),rgba(243,154,30,0) 70%),radial-gradient(60% 45% at 0% 100%,rgba(31,127,196,.18),rgba(31,127,196,0) 70%),linear-gradient(180deg,#FDFBF7,#F6F1E8);color:#1D1D1F}
+.gray{color:#6E6E73}
 
 </style>
 </helmet>
-<div class="s">
+<div class="s light">
+<div class="abs" style="left:0;right:0;top:0;height:720px;-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent);mask-image:linear-gradient(180deg,#000 62%,transparent)">
+<div class="bgi"><img src="/_blob/3aea07213c91d195380630f2795c5a7d" alt=""></div>
+<div class="abs" style="inset:0;background:linear-gradient(90deg,rgba(251,248,243,.92) 0%,rgba(251,248,243,.6) 42%,rgba(251,248,243,0) 70%)"></div>
+<img class="fg" src="/_blob/e2df65a925e30fc7b5bcbcd3ff4ed838" alt="Murid gaya belajar Visual" style="left:560px;height:660px">
+</div>
 <div class="hd on-light"><img src="/_blob/5ab6fb1a8223d874f1ee032cf6aed74c" alt="Logo Prestama Education"><div class="wm"><span class="wm1">PRESTAMA</span><span class="wm2">EDUCATION</span></div></div>
-<div class="mono abs pg" style="color:#1D1D1F">2 / 5</div>
-<div class="card">
-<div class="strip"><div class="mono">Tipe 01 / 03</div><h1>Visual</h1><div class="sb">Belajar lewat melihat</div></div>
-<div class="av"><img src="/_blob/c90e782495ca7580d23df16e1fc52c45" alt="Murid gaya belajar Visual"></div>
-<ul><li><svg width="34" height="30" viewBox="0 0 34 30"><path d="M3 16 C8 19 11 24 13 27 C17 18 23 9 31 3" stroke="#E8860C" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Mudah mengingat lewat gambar, warna, dan diagram</span></li><li><svg width="34" height="30" viewBox="0 0 34 30"><path d="M3 16 C8 19 11 24 13 27 C17 18 23 9 31 3" stroke="#E8860C" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Senang mencatat dan membuat coretan</span></li><li><svg width="34" height="30" viewBox="0 0 34 30"><path d="M3 16 C8 19 11 24 13 27 C17 18 23 9 31 3" stroke="#E8860C" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Lebih fokus jika materi ditunjukkan</span></li><li><svg width="34" height="30" viewBox="0 0 34 30"><path d="M3 16 C8 19 11 24 13 27 C17 18 23 9 31 3" stroke="#E8860C" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Mudah terdistraksi oleh hal yang berantakan</span></li></ul>
-<div class="note"><div class="mono">Cara mendampingi di rumah</div><p>— Pakai peta pikiran & stabilo warna</p><p>— Tempel ringkasan di meja belajar</p></div>
+<div class="pg" style="color:#1D1D1F">2 / 5</div>
+<div class="abs z" style="left:96px;top:250px">
+<div class="eb gray">Tipe 01 / 03</div>
+<h1 class="T" style="font-size:124px;font-weight:800;margin-top:8px;background:linear-gradient(95deg,#4FB0F0,#1F7FC4);-webkit-background-clip:text;background-clip:text;color:transparent">Visual</h1>
+<div class="T" style="font-size:36px;font-weight:600;letter-spacing:-.02em;margin-top:10px">Belajar lewat melihat</div>
+</div>
+<div class="abs z" style="left:96px;right:96px;top:640px"><div style="display:flex;gap:20px;align-items:center;padding:17px 0;border-top:1px solid rgba(29,29,31,.12)"><svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="url(#g00)"/><path d="M13 22.5l6 6 12-13" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="g00" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4FB0F0"/><stop offset="1" stop-color="#1F7FC4"/></linearGradient></defs></svg><span style="font:500 30px/1.3 Inter;letter-spacing:-.01em">Mudah mengingat lewat gambar, warna, dan diagram</span></div><div style="display:flex;gap:20px;align-items:center;padding:17px 0;border-top:1px solid rgba(29,29,31,.12)"><svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="url(#g01)"/><path d="M13 22.5l6 6 12-13" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="g01" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4FB0F0"/><stop offset="1" stop-color="#1F7FC4"/></linearGradient></defs></svg><span style="font:500 30px/1.3 Inter;letter-spacing:-.01em">Senang mencatat dan membuat coretan</span></div><div style="display:flex;gap:20px;align-items:center;padding:17px 0;border-top:1px solid rgba(29,29,31,.12)"><svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="url(#g02)"/><path d="M13 22.5l6 6 12-13" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="g02" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4FB0F0"/><stop offset="1" stop-color="#1F7FC4"/></linearGradient></defs></svg><span style="font:500 30px/1.3 Inter;letter-spacing:-.01em">Lebih fokus jika materi ditunjukkan</span></div><div style="display:flex;gap:20px;align-items:center;padding:17px 0;border-top:1px solid rgba(29,29,31,.12)"><svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="url(#g03)"/><path d="M13 22.5l6 6 12-13" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="g03" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4FB0F0"/><stop offset="1" stop-color="#1F7FC4"/></linearGradient></defs></svg><span style="font:500 30px/1.3 Inter;letter-spacing:-.01em">Mudah terdistraksi oleh hal yang berantakan</span></div></div>
+<div class="glassl abs z" style="left:96px;right:96px;top:1030px;padding:26px 34px;display:grid;grid-template-columns:auto 1fr;gap:10px 34px;align-items:center">
+<div class="eb" style="grid-row:span 2;width:230px;color:#1F7FC4">Cara mendampingi di rumah</div><p style="font:600 27px/1.3 Inter;letter-spacing:-.01em">Pakai peta pikiran &amp; stabilo warna</p><p style="font:600 27px/1.3 Inter;letter-spacing:-.01em">Tempel ringkasan di meja belajar</p>
 </div>
 <div class="ft" style="color:#1D1D1F">Langkah Pasti Menuju Prestasi</div>
 </div>

@@ -2,13 +2,13 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<title>V2 05 Empat Langkah</title>
+<title>V3 05 Empat Langkah</title>
 <script src="./support.js"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;family=DM+Serif+Display&amp;family=IBM+Plex+Mono:wght@500;600&amp;family=Inter:wght@400;500;600&amp;family=Inter+Tight:wght@500;600;700;800;900&amp;family=Montserrat:wght@800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@500;600;700;800;900&amp;family=Montserrat:wght@800&amp;display=swap">
 <style>
 *{box-sizing:border-box}
 body{margin:0}
@@ -19,32 +19,35 @@ h1,h2,h3,p,ul{margin:0;padding:0}
 .wm{display:flex;flex-direction:column;font-family:Montserrat,sans-serif;font-weight:800;line-height:.92;letter-spacing:.01em}
 .wm1{font-size:27px}.wm2{font-size:21.8px;letter-spacing:.035em}
 .on-light .wm1{color:#F39A1E}.on-light .wm2{color:#1F7FC4}.on-dark .wm{color:#fff}
-.mono{font-family:'IBM Plex Mono',monospace;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
-.hand{font-family:Caveat,cursive;font-weight:700}
-.T{font-family:'Inter Tight',sans-serif;letter-spacing:-.05em;line-height:.92}
-.ft{position:absolute;left:96px;bottom:62px;font:500 20px/1 'Inter Tight',sans-serif;opacity:.65;z-index:20}
-.pg{position:absolute;right:96px;top:84px;z-index:20;font-size:20px;opacity:.7}
 .abs{position:absolute}
-.s::after{content:'';position:absolute;inset:0;z-index:19;pointer-events:none;opacity:.22;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
-.shot{position:absolute;overflow:hidden;background:#EEE}
-.shot img{width:100%;height:100%;object-fit:cover;display:block}
-
-.s{background:radial-gradient(60% 45% at 100% 0%,rgba(243,154,30,.20) 0%,rgba(243,154,30,0) 70%),radial-gradient(60% 45% at 0% 100%,rgba(31,127,196,.16) 0%,rgba(31,127,196,0) 70%),linear-gradient(180deg,#FDFBF7,#F7F1E7);color:#1D1D1F}
-.stp{position:absolute;width:390px;display:grid;grid-template-columns:88px 1fr;gap:14px;align-items:start}
-.dot{display:grid;place-items:center;width:88px;height:88px;border-radius:50%;color:#fff;font:900 46px 'Inter Tight'}
-.stp>div{background:#fff;padding:4px 18px 14px;border-radius:18px;box-shadow:0 10px 24px -18px rgba(29,29,31,.35)}
-.stp h3{font:800 38px/1 'Inter Tight';letter-spacing:-.03em;margin:8px 0 8px}
-.stp p{font:400 23px/1.4 Inter;color:#6B6F76}
+.z{z-index:10}
+.T{font-family:'Inter Tight',sans-serif;letter-spacing:-.045em;line-height:.95}
+.eb{font:600 24px/1.2 Inter;letter-spacing:-.005em}
+.sub{font:400 28px/1.42 Inter;letter-spacing:-.01em}
+.pg{position:absolute;right:96px;top:86px;z-index:20;font:500 22px Inter;opacity:.7}
+.ft{position:absolute;left:96px;bottom:62px;font:500 20px/1 Inter;opacity:.6;z-index:20}
+.bgi{position:absolute;inset:-70px;overflow:hidden}
+.bgi img{width:100%;height:100%;object-fit:cover;display:block;filter:blur(18px) saturate(1.15)}
+.fg{position:absolute;bottom:0;display:block}
+.gto{background:linear-gradient(95deg,#FFB547 0%,#F39A1E 45%,#E2620C 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gtb{background:linear-gradient(95deg,#4FB0F0 0%,#1F7FC4 50%,#0F4E86 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gtw{background:linear-gradient(180deg,#FFFFFF 30%,#FFE1B0 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gtwb{background:linear-gradient(180deg,#FFFFFF 25%,#A9DAFA 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.glass{background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(30px) saturate(1.6);backdrop-filter:blur(30px) saturate(1.6);border:1px solid rgba(255,255,255,.32);border-radius:34px}
+.glassl{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(30px) saturate(1.5);backdrop-filter:blur(30px) saturate(1.5);border:1px solid rgba(255,255,255,.85);border-radius:34px;box-shadow:0 30px 60px -34px rgba(15,40,80,.28)}
+.s::after{content:'';position:absolute;inset:0;z-index:15;pointer-events:none;opacity:.16;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+.light{background:radial-gradient(55% 40% at 100% 0%,rgba(243,154,30,.22),rgba(243,154,30,0) 70%),radial-gradient(60% 45% at 0% 100%,rgba(31,127,196,.18),rgba(31,127,196,0) 70%),linear-gradient(180deg,#FDFBF7,#F6F1E8);color:#1D1D1F}
+.gray{color:#6E6E73}
 
 </style>
 </helmet>
-<div class="s">
+<div class="s light">
 <div class="hd on-light"><img src="/_blob/5ab6fb1a8223d874f1ee032cf6aed74c" alt="Logo Prestama Education"><div class="wm"><span class="wm1">PRESTAMA</span><span class="wm2">EDUCATION</span></div></div>
-<div class="mono abs pg" style="color:#1D1D1F">2 / 2</div>
-<h1 class="T abs" style="left:90px;top:215px;font-size:92px;font-weight:900">Empat langkah<br><span style="color:#F39A1E">Prestama.</span></h1>
-<svg class="abs" style="left:0;top:0" width="1080" height="1350" viewBox="0 0 1080 1350"><path d="M194 514 C194 600 640 600 644 694 C648 790 194 790 194 894 C194 990 640 980 644 1074" stroke="#1D1D1F" stroke-width="4" stroke-dasharray="2 16" stroke-linecap="round" fill="none"/></svg>
-<div class="stp" style="left:150px;top:470px"><span class="dot" style="background:linear-gradient(150deg,#FFC46B,#F08A12)">1</span><div><h3>Mengenali</h3><p>Memetakan gaya belajar dan kemampuan awal murid.</p></div></div><div class="stp" style="left:600px;top:650px"><span class="dot" style="background:linear-gradient(150deg,#5BB4F0,#1564A8)">2</span><div><h3>Merancang</h3><p>Menyusun langkah belajar yang sesuai kebutuhannya.</p></div></div><div class="stp" style="left:150px;top:850px"><span class="dot" style="background:linear-gradient(150deg,#FFC46B,#F08A12)">3</span><div><h3>Mendampingi</h3><p>Tentor datang ke rumah atau mengajar online, dengan metode yang paling cocok.</p></div></div><div class="stp" style="left:600px;top:1030px"><span class="dot" style="background:linear-gradient(150deg,#5BB4F0,#1564A8)">4</span><div><h3>Mengevaluasi</h3><p>Perkembangan dipantau dan dikomunikasikan kepada orang tua.</p></div></div>
-<div class="hand abs" style="right:96px;top:300px;font-size:44px;color:#1F7FC4;transform:rotate(-4deg)">dikabari terus ke orang tua!</div>
+<div class="pg" style="color:#1D1D1F">2 / 2</div>
+<h1 class="T abs" style="left:90px;top:215px;font-size:92px;font-weight:800">Empat langkah<br><span class="gto">Prestama.</span></h1>
+<div class="abs" style="left:143px;top:520px;width:2px;height:560px;background:linear-gradient(180deg,#F39A1E,#1F7FC4)"></div>
+<div class="abs" style="left:96px;right:96px;top:470px"><div style="display:grid;grid-template-columns:96px 1fr;gap:26px;margin-bottom:46px;position:relative"><span class="T" style="display:grid;place-items:center;width:96px;height:96px;border-radius:50%;color:#fff;font-size:44px;font-weight:800;background:linear-gradient(150deg,#FFC46B,#E2620C);box-shadow:0 18px 30px -16px rgba(226,98,12,.6)">1</span><div style="padding-top:8px"><h3 class="T" style="font-size:46px;font-weight:700;letter-spacing:-.035em;margin-bottom:8px">Mengenali</h3><p class="gray" style="font:400 26px/1.4 Inter">Memetakan gaya belajar dan kemampuan awal murid.</p></div></div><div style="display:grid;grid-template-columns:96px 1fr;gap:26px;margin-bottom:46px;position:relative"><span class="T" style="display:grid;place-items:center;width:96px;height:96px;border-radius:50%;color:#fff;font-size:44px;font-weight:800;background:linear-gradient(150deg,#5BB4F0,#0F4E86);box-shadow:0 18px 30px -16px rgba(15,78,134,.6)">2</span><div style="padding-top:8px"><h3 class="T" style="font-size:46px;font-weight:700;letter-spacing:-.035em;margin-bottom:8px">Merancang</h3><p class="gray" style="font:400 26px/1.4 Inter">Menyusun langkah belajar yang sesuai kebutuhannya.</p></div></div><div style="display:grid;grid-template-columns:96px 1fr;gap:26px;margin-bottom:46px;position:relative"><span class="T" style="display:grid;place-items:center;width:96px;height:96px;border-radius:50%;color:#fff;font-size:44px;font-weight:800;background:linear-gradient(150deg,#FFC46B,#E2620C);box-shadow:0 18px 30px -16px rgba(226,98,12,.6)">3</span><div style="padding-top:8px"><h3 class="T" style="font-size:46px;font-weight:700;letter-spacing:-.035em;margin-bottom:8px">Mendampingi</h3><p class="gray" style="font:400 26px/1.4 Inter">Tentor datang ke rumah atau mengajar online, dengan metode yang paling cocok.</p></div></div><div style="display:grid;grid-template-columns:96px 1fr;gap:26px;margin-bottom:46px;position:relative"><span class="T" style="display:grid;place-items:center;width:96px;height:96px;border-radius:50%;color:#fff;font-size:44px;font-weight:800;background:linear-gradient(150deg,#5BB4F0,#0F4E86);box-shadow:0 18px 30px -16px rgba(15,78,134,.6)">4</span><div style="padding-top:8px"><h3 class="T" style="font-size:46px;font-weight:700;letter-spacing:-.035em;margin-bottom:8px">Mengevaluasi</h3><p class="gray" style="font:400 26px/1.4 Inter">Perkembangan dipantau dan dikomunikasikan kepada orang tua.</p></div></div></div>
+<div class="abs eb" style="left:96px;top:1190px;color:#1F7FC4">Perkembangan anak dikabarkan rutin ke orang tua.</div>
 <div class="ft" style="color:#1D1D1F">Langkah Pasti Menuju Prestasi</div>
 </div>
 </x-dc>
