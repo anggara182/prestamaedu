@@ -25,11 +25,14 @@ h1,h2,h3,p,ul{margin:0;padding:0}
 .ft{position:absolute;left:96px;bottom:62px;font:500 20px/1 'Inter Tight',sans-serif;opacity:.65;z-index:20}
 .pg{position:absolute;right:96px;top:84px;z-index:20;font-size:20px;opacity:.7}
 .abs{position:absolute}
+.s::after{content:'';position:absolute;inset:0;z-index:19;pointer-events:none;opacity:.22;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+.shot{position:absolute;overflow:hidden;background:#EEE}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
 
-.s{background:#FBF8F3;color:#1D1D1F}
+.s{background:radial-gradient(60% 45% at 100% 0%,rgba(243,154,30,.20) 0%,rgba(243,154,30,0) 70%),radial-gradient(60% 45% at 0% 100%,rgba(31,127,196,.16) 0%,rgba(31,127,196,0) 70%),linear-gradient(180deg,#FDFBF7,#F7F1E7);color:#1D1D1F}
 .stp{position:absolute;width:390px;display:grid;grid-template-columns:88px 1fr;gap:14px;align-items:start}
 .dot{display:grid;place-items:center;width:88px;height:88px;border-radius:50%;color:#fff;font:900 46px 'Inter Tight'}
-.stp>div{background:#FBF8F3;padding-bottom:6px}
+.stp>div{background:#fff;padding:4px 18px 14px;border-radius:18px;box-shadow:0 10px 24px -18px rgba(29,29,31,.35)}
 .stp h3{font:800 38px/1 'Inter Tight';letter-spacing:-.03em;margin:8px 0 8px}
 .stp p{font:400 23px/1.4 Inter;color:#6B6F76}
 
@@ -40,7 +43,7 @@ h1,h2,h3,p,ul{margin:0;padding:0}
 <div class="mono abs pg" style="color:#1D1D1F">2 / 2</div>
 <h1 class="T abs" style="left:90px;top:215px;font-size:92px;font-weight:900">Empat langkah<br><span style="color:#F39A1E">Prestama.</span></h1>
 <svg class="abs" style="left:0;top:0" width="1080" height="1350" viewBox="0 0 1080 1350"><path d="M194 514 C194 600 640 600 644 694 C648 790 194 790 194 894 C194 990 640 980 644 1074" stroke="#1D1D1F" stroke-width="4" stroke-dasharray="2 16" stroke-linecap="round" fill="none"/></svg>
-<div class="stp" style="left:150px;top:470px"><span class="dot" style="background:#F39A1E">1</span><div><h3>Mengenali</h3><p>Memetakan gaya belajar dan kemampuan awal murid.</p></div></div><div class="stp" style="left:600px;top:650px"><span class="dot" style="background:#1F7FC4">2</span><div><h3>Merancang</h3><p>Menyusun langkah belajar yang sesuai kebutuhannya.</p></div></div><div class="stp" style="left:150px;top:850px"><span class="dot" style="background:#F39A1E">3</span><div><h3>Mendampingi</h3><p>Tentor datang ke rumah atau mengajar online, dengan metode yang paling cocok.</p></div></div><div class="stp" style="left:600px;top:1030px"><span class="dot" style="background:#1F7FC4">4</span><div><h3>Mengevaluasi</h3><p>Perkembangan dipantau dan dikomunikasikan kepada orang tua.</p></div></div>
+<div class="stp" style="left:150px;top:470px"><span class="dot" style="background:linear-gradient(150deg,#FFC46B,#F08A12)">1</span><div><h3>Mengenali</h3><p>Memetakan gaya belajar dan kemampuan awal murid.</p></div></div><div class="stp" style="left:600px;top:650px"><span class="dot" style="background:linear-gradient(150deg,#5BB4F0,#1564A8)">2</span><div><h3>Merancang</h3><p>Menyusun langkah belajar yang sesuai kebutuhannya.</p></div></div><div class="stp" style="left:150px;top:850px"><span class="dot" style="background:linear-gradient(150deg,#FFC46B,#F08A12)">3</span><div><h3>Mendampingi</h3><p>Tentor datang ke rumah atau mengajar online, dengan metode yang paling cocok.</p></div></div><div class="stp" style="left:600px;top:1030px"><span class="dot" style="background:linear-gradient(150deg,#5BB4F0,#1564A8)">4</span><div><h3>Mengevaluasi</h3><p>Perkembangan dipantau dan dikomunikasikan kepada orang tua.</p></div></div>
 <div class="hand abs" style="right:96px;top:300px;font-size:44px;color:#1F7FC4;transform:rotate(-4deg)">dikabari terus ke orang tua!</div>
 <div class="ft" style="color:#1D1D1F">Langkah Pasti Menuju Prestasi</div>
 </div>

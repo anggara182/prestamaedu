@@ -25,15 +25,18 @@ h1,h2,h3,p,ul{margin:0;padding:0}
 .ft{position:absolute;left:96px;bottom:62px;font:500 20px/1 'Inter Tight',sans-serif;opacity:.65;z-index:20}
 .pg{position:absolute;right:96px;top:84px;z-index:20;font-size:20px;opacity:.7}
 .abs{position:absolute}
+.s::after{content:'';position:absolute;inset:0;z-index:19;pointer-events:none;opacity:.22;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+.shot{position:absolute;overflow:hidden;background:#EEE}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
 
-.s{background:#FBF8F3;color:#1D1D1F}
+.s{background:radial-gradient(60% 45% at 100% 0%,rgba(243,154,30,.20) 0%,rgba(243,154,30,0) 70%),radial-gradient(60% 45% at 0% 100%,rgba(31,127,196,.16) 0%,rgba(31,127,196,0) 70%),linear-gradient(180deg,#FDFBF7,#F7F1E7);color:#1D1D1F}
 .card{position:absolute;left:96px;right:96px;top:190px;bottom:150px;background:#fff;border:3px solid #1D1D1F;border-radius:26px;box-shadow:12px 12px 0 #1D1D1F;overflow:hidden}
-.strip{background:#0F4E86;color:#fff;padding:28px 36px 30px}
+.strip{background:linear-gradient(120deg,#0F4E86,#2C8EDA);color:#fff;padding:28px 36px 30px}
 .strip .mono{font-size:20px;opacity:.9}
 .strip h1{font:900 108px/.9 'Inter Tight';letter-spacing:-.055em;margin-top:10px}
 .strip .sb{font:600 30px 'Inter Tight';margin-top:8px;opacity:.95}
 .av{position:absolute;right:30px;top:24px;width:250px;height:250px;border-radius:50%;background:#E3F0FA;border:3px solid #1D1D1F;overflow:hidden}
-.av img{position:absolute;left:50%;transform:translateX(-50%);top:4px;height:290px}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
 ul{list-style:none;padding:26px 36px 0}
 li{display:flex;gap:18px;align-items:flex-start;padding:20px 0;font:500 32px/1.32 Inter;letter-spacing:-.01em;border-bottom:1.5px dashed #E9E2D6}
 li svg{flex:0 0 34px;margin-top:4px}
@@ -48,7 +51,7 @@ li svg{flex:0 0 34px;margin-top:4px}
 <div class="mono abs pg" style="color:#1D1D1F">4 / 5</div>
 <div class="card">
 <div class="strip"><div class="mono">Tipe 03 / 03</div><h1>Kinestetik</h1><div class="sb">Belajar lewat bergerak & mencoba</div></div>
-<div class="av"><img src="/_blob/4596ca320785735824fc26c4bf4efe53" alt="Murid gaya belajar Kinestetik"></div>
+<div class="av"><img src="/_blob/454532aa02fc2a912c9d08fb1e2f7cb0" alt="Murid gaya belajar Kinestetik"></div>
 <ul><li><svg width="34" height="30" viewBox="0 0 34 30"><path d="M3 16 C8 19 11 24 13 27 C17 18 23 9 31 3" stroke="#E8860C" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Sulit duduk diam terlalu lama</span></li><li><svg width="34" height="30" viewBox="0 0 34 30"><path d="M3 16 C8 19 11 24 13 27 C17 18 23 9 31 3" stroke="#E8860C" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Lebih paham setelah mencoba langsung</span></li><li><svg width="34" height="30" viewBox="0 0 34 30"><path d="M3 16 C8 19 11 24 13 27 C17 18 23 9 31 3" stroke="#E8860C" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Senang merakit, menyusun, dan bergerak</span></li><li><svg width="34" height="30" viewBox="0 0 34 30"><path d="M3 16 C8 19 11 24 13 27 C17 18 23 9 31 3" stroke="#E8860C" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Sering memakai gerakan tangan saat bicara</span></li></ul>
 <div class="note"><div class="mono">Cara mendampingi di rumah</div><p>— Pakai benda nyata: koin, balok</p><p>— Jeda gerak singkat tiap 20–25 menit</p></div>
 </div>

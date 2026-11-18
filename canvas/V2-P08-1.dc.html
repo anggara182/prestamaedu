@@ -25,14 +25,17 @@ h1,h2,h3,p,ul{margin:0;padding:0}
 .ft{position:absolute;left:96px;bottom:62px;font:500 20px/1 'Inter Tight',sans-serif;opacity:.65;z-index:20}
 .pg{position:absolute;right:96px;top:84px;z-index:20;font-size:20px;opacity:.7}
 .abs{position:absolute}
+.s::after{content:'';position:absolute;inset:0;z-index:19;pointer-events:none;opacity:.22;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+.shot{position:absolute;overflow:hidden;background:#EEE}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
 
-.s{background:#1F7FC4;color:#fff}
+.s{background:radial-gradient(70% 55% at 88% 4%,#6CC2F5 0%,rgba(108,194,245,0) 62%),radial-gradient(80% 70% at 0% 100%,#0B3F78 0%,rgba(11,63,120,0) 65%),radial-gradient(45% 40% at 10% 25%,#3EA0E6 0%,rgba(62,160,230,0) 70%),linear-gradient(165deg,#2C8EDA,#1564A8);color:#fff}
 .cal{position:absolute;left:96px;top:470px;width:560px;height:560px;background:#fff;color:#0F4E86;border-radius:22px;transform:rotate(-4deg);box-shadow:16px 20px 0 rgba(15,78,134,.55);overflow:hidden}
-.cal .top{height:110px;background:#F39A1E;position:relative}
+.cal .top{height:110px;background:linear-gradient(120deg,#FFC46B,#F08A12);position:relative}
 .ring{position:absolute;top:-20px;width:30px;height:70px;border-radius:15px;background:#0F4E86}
 .cal .yr{font:900 230px/.9 'Inter Tight';letter-spacing:-.07em;text-align:center;margin-top:40px}
 .cal .lb{text-align:center;font-size:22px;color:#1F7FC4;margin-top:24px}
-.tear{position:absolute;left:0;right:0;bottom:0;height:26px;background:radial-gradient(circle at 13px 26px,#1F7FC4 12px,transparent 13px) 0 0/26px 26px repeat-x}
+.tear{position:absolute;left:0;right:0;bottom:0;height:26px;background:radial-gradient(circle at 13px 26px,#1C78C0 12px,transparent 13px) 0 0/26px 26px repeat-x}
 
 </style>
 </helmet>
@@ -42,8 +45,8 @@ h1,h2,h3,p,ul{margin:0;padding:0}
 <div class="mono abs" style="left:96px;top:225px;font-size:22px;color:#FFC266">Info pendidikan · SD &amp; SMP</div>
 <h1 class="T abs" style="left:90px;top:275px;font-size:150px;font-weight:900">Sudah dekat.</h1>
 <div class="cal"><div class="top"><span class="ring" style="left:120px"></span><span class="ring" style="left:410px"></span></div><div class="yr">2027</div><div class="mono lb">Tes Kemampuan Akademik</div><div class="tear"></div></div>
-<img class="abs" src="/_blob/844d2581f1df88ccf636625e6781f521" alt="Murid SMP berhijab membaca buku" style="left:600px;top:700px;height:560px">
-<img class="abs" src="/_blob/d7462127b55eb2cc4dd8be320015e5f8" alt="Murid SMP sedang berpikir" style="left:790px;top:860px;height:470px">
+<div class="shot" style="left:716px;top:470px;width:270px;height:330px;border-radius:24px;border:7px solid #fff;transform:rotate(5deg);box-shadow:0 26px 44px -24px rgba(0,20,60,.6)"><img src="/_blob/11c2cf5875db00e97d81719314110dc5" alt="Murid SMP berhijab membaca buku di ruang tamu"></div>
+<div class="shot" style="left:690px;top:800px;width:300px;height:380px;border-radius:24px;border:7px solid #fff;transform:rotate(-3deg);box-shadow:0 26px 44px -24px rgba(0,20,60,.6)"><img src="/_blob/5bf8013d95b76cb84a9753e2f25106e0" alt="Murid SMP menunjuk ke atas di kamar"></div>
 <p class="abs" style="left:96px;top:1110px;width:520px;font:400 27px/1.4 Inter;color:rgba(255,255,255,.92)">Jadwal, mata uji, dan kegunaannya untuk SPMB jalur prestasi.</p>
 <div class="abs mono" style="left:96px;top:1230px;font-size:20px">Geser →</div>
 </div>

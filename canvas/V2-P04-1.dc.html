@@ -25,9 +25,12 @@ h1,h2,h3,p,ul{margin:0;padding:0}
 .ft{position:absolute;left:96px;bottom:62px;font:500 20px/1 'Inter Tight',sans-serif;opacity:.65;z-index:20}
 .pg{position:absolute;right:96px;top:84px;z-index:20;font-size:20px;opacity:.7}
 .abs{position:absolute}
+.s::after{content:'';position:absolute;inset:0;z-index:19;pointer-events:none;opacity:.22;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+.shot{position:absolute;overflow:hidden;background:#EEE}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
 
-.s{background:#F39A1E;color:#fff}
-.hl{display:inline-block;background:#0F4E86;padding:0 22px 12px;transform:rotate(-2deg);margin-top:14px}
+.s{background:radial-gradient(70% 55% at 12% 6%,#FFD08A 0%,rgba(255,208,138,0) 62%),radial-gradient(75% 70% at 100% 100%,#E05A0C 0%,rgba(224,90,12,0) 62%),radial-gradient(50% 40% at 95% 20%,#FF8A3D 0%,rgba(255,138,61,0) 70%),linear-gradient(165deg,#F9AE3F,#F08A12);color:#fff}
+.hl{display:inline-block;background:linear-gradient(100deg,#0F4E86,#1F7FC4);padding:0 22px 12px;transform:rotate(-2deg);margin-top:14px}
 .tab{position:absolute;bottom:0;height:300px;border-radius:28px 28px 0 0;padding:24px 26px}
 .tab span{font-size:20px}
 
@@ -37,10 +40,10 @@ h1,h2,h3,p,ul{margin:0;padding:0}
 <div class="hd on-dark"><img src="/_blob/b82c6701e9cf3e412d1358fce5851ece" alt="Logo Prestama Education"><div class="wm"><span class="wm1">PRESTAMA</span><span class="wm2">EDUCATION</span></div></div>
 <div class="mono abs pg" style="color:#fff">1 / 5</div>
 <h1 class="T abs" style="left:90px;top:230px;width:900px;font-size:118px;font-weight:900">Anak Anda belajar dengan cara<br><span class="hl">yang mana?</span></h1>
-<div class="tab" style="left:96px;width:300px;background:#FBF8F3;color:#1F7FC4"><span class="mono">01 Visual</span></div>
-<div class="tab" style="left:330px;width:300px;background:#1F7FC4;bottom:-60px"><span class="mono">02 Auditori</span></div>
-<div class="tab" style="left:564px;width:300px;background:#0F4E86;bottom:-120px"><span class="mono">03 Kinestetik</span></div>
-<img class="abs" src="/_blob/ae6b9405d6d05a5ad1295c25fd3bf489" alt="Murid SD berhijab sedang berpikir" style="left:520px;top:690px;height:680px">
+<div class="tab" style="left:96px;width:300px;background:linear-gradient(180deg,#FFFFFF,#F7EBDD);color:#1F7FC4"><span class="mono">01 Visual</span></div>
+<div class="tab" style="left:330px;width:300px;background:linear-gradient(180deg,#4AA6E8,#1F7FC4);bottom:-60px"><span class="mono">02 Auditori</span></div>
+<div class="tab" style="left:564px;width:300px;background:linear-gradient(180deg,#1F6FB0,#0B3F78);bottom:-120px"><span class="mono">03 Kinestetik</span></div>
+<div class="shot" style="left:610px;top:690px;width:370px;height:420px;border-radius:30px;border:8px solid #fff;transform:rotate(4deg);box-shadow:0 30px 50px -26px rgba(120,40,0,.6);z-index:4"><img src="/_blob/7c0e39249798c7608ccf3686a697e4af" alt="Murid SD berhijab bingung memegang pipi di kamar"></div>
 <div class="abs" style="left:96px;top:870px;font:600 26px 'Inter Tight'">Geser untuk mengenali &nbsp;→</div>
 <div class="ft" style="color:#fff;bottom:auto;top:1290px;opacity:0">Langkah Pasti Menuju Prestasi</div>
 </div>
