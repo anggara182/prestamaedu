@@ -28,6 +28,18 @@ const base = { footA: [-48, 0] as [number, number], footB: [48, 0] as [number, n
 const at = (x: number, y: number, look: Look, rig: Rig) => <g transform={`translate(${x} ${y})`}><Figure look={look} rig={rig} /></g>;
 
 /* ---------- scenes ---------- */
+// lesDiRumah split into layers (v3 feed: room can be blurred/feathered while the people stay crisp on top)
+const LES_BG = <Room top={-1000} win={false} shelfX={330} clock={[-570, -850]} wall="#D9E9F6" />;
+const LES_FG = (
+  <>
+        {at(-230, 170, TUTOR, { expr: "senyum", ...base, elbows: [[-200, -560], [197, -546]], handA: [-60, -520], handB: [370, -520], gaze: [1, 0.8], turn: 0.3, head: { tilt: 6, dy: 6 } })}
+        {at(230, 210, STUDENT, { expr: "senyum", ...base, elbows: [[-150, -560], [150, -560]], handA: [-40, -528], handB: [62, -532], gaze: [-0.4, 1], turn: -0.15, head: { tilt: -5, dy: 10 }, inHandB: <Pencil /> })}
+        <Desk y={-330} />
+        <OpenBook x={200} y={-322} />
+        <PencilCup x={-520} y={-318} />
+        <BookStack x={520} y={-318} />
+  </>
+);
 const SEL_VB = "-680 -1000 1360 858";
 const SCENES: Record<string, { vb: string; node: React.ReactNode }> = {
   // Senin: 20 menit sehari. Duduk menulis, siku di meja.
@@ -63,13 +75,8 @@ const SCENES: Record<string, { vb: string; node: React.ReactNode }> = {
     vb: "-680 -1000 1360 760",
     node: (
       <>
-        <Room top={-1000} win={false} shelfX={330} clock={[-570, -850]} wall="#D9E9F6" />
-        {at(-230, 170, TUTOR, { expr: "senyum", ...base, elbows: [[-200, -560], [197, -546]], handA: [-60, -520], handB: [370, -520], gaze: [1, 0.8], turn: 0.3, head: { tilt: 6, dy: 6 } })}
-        {at(230, 210, STUDENT, { expr: "senyum", ...base, elbows: [[-150, -560], [150, -560]], handA: [-40, -528], handB: [62, -532], gaze: [-0.4, 1], turn: -0.15, head: { tilt: -5, dy: 10 }, inHandB: <Pencil /> })}
-        <Desk y={-330} />
-        <OpenBook x={200} y={-322} />
-        <PencilCup x={-520} y={-318} />
-        <BookStack x={520} y={-318} />
+        {LES_BG}
+        {LES_FG}
       </>
     ),
   },
@@ -175,6 +182,8 @@ const SCENES: Record<string, { vb: string; node: React.ReactNode }> = {
 };
 
 mkdirSync("out-w1", { recursive: true });
+writeFileSync("out-w1/scene-lesDiRumah-bg.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-680 -1000 1360 760">${renderToStaticMarkup(<g>{LES_BG}</g>)}</svg>`);
+writeFileSync("out-w1/scene-lesDiRumah-fg.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-680 -1000 1360 760">${renderToStaticMarkup(<g>{LES_FG}</g>)}</svg>`);
 for (const [name, sc] of Object.entries(SCENES)) {
   writeFileSync(`out-w1/scene-${name}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${sc.vb}">${renderToStaticMarkup(<g>{sc.node}</g>)}</svg>`);
 }
