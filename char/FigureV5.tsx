@@ -87,7 +87,7 @@ export const Head: React.FC<HeadProps> = ({ look, expr, gaze = [0, 0], turn = 0,
         <g>
           <path d={d} fill={look.hijab} />
           <clipPath id={`hb${id}`}><path d={d} /></clipPath>
-          <rect x="44" y="-170" width="140" height="420" fill={look.hijabShade} opacity="0.55" clipPath={`url(#hb${id})`} {...N} />
+          <ellipse cx="168" cy="10" rx="118" ry="240" fill={look.hijabShade} opacity="0.55" clipPath={`url(#hb${id})`} {...N} />
         </g>
       );
     }
@@ -198,9 +198,9 @@ export const Head: React.FC<HeadProps> = ({ look, expr, gaze = [0, 0], turn = 0,
     const x = side * (ex + 20) + fx * 0.9, y = kid ? 64 : 60;
     return (
       <g key={"c" + side} {...N}>
-        <ellipse cx={x} cy={y} rx="19" ry="11" fill="#F27C74" opacity={kid ? 0.4 : 0.28} />
+        <ellipse cx={x} cy={y} rx="18" ry="10" fill="#F27C74" opacity={kid ? 0.2 : 0.14} />
         {[0, 1, 2].map((k) => (
-          <path key={k} d={`M${x - 11 + k * 8} ${y + 6} l7 -11`} stroke="#E0605A" strokeWidth="3" opacity="0.75" strokeLinecap="round" />
+          <path key={k} d={`M${x - 9 + k * 7} ${y + 4} l5 -8`} stroke="#E0605A" strokeWidth="2" opacity="0.4" strokeLinecap="round" />
         ))}
       </g>
     );
@@ -222,21 +222,30 @@ export const Head: React.FC<HeadProps> = ({ look, expr, gaze = [0, 0], turn = 0,
   let behindFace: React.ReactNode = null;
   if (hj) {
     const outer = "M0 -152 C72 -152 124 -108 126 -20 C128 62 114 142 72 178 Q0 202 -72 178 C-114 142 -128 62 -126 -20 C-124 -108 -72 -152 0 -152Z";
+    // face window (18 Nov rev): covers more forehead, slimmer oval with a softly tapered chin
     const win = kid
-      ? "M-100 -30 C-100 -82 -58 -102 0 -102 C58 -102 100 -82 100 -30 C102 52 66 116 0 128 C-66 116 -102 52 -100 -30Z"
-      : "M-92 -34 C-92 -86 -54 -104 0 -104 C54 -104 92 -86 92 -34 C94 52 62 120 0 134 C-62 120 -94 52 -92 -34Z";
+      ? "M-96 -8 C-98 -56 -60 -80 0 -80 C60 -80 98 -56 96 -8 C97 54 60 114 0 126 C-60 114 -97 54 -96 -8Z"
+      : "M-88 -12 C-90 -60 -54 -84 0 -84 C54 -84 90 -60 88 -12 C89 56 54 120 0 132 C-54 120 -89 56 -88 -12Z";
+    const band = kid
+      ? "M-94 -22 C-92 -62 -56 -86 0 -86 C56 -86 92 -62 94 -22 C86 -56 52 -72 0 -72 C-52 -72 -86 -56 -94 -22Z"
+      : "M-86 -26 C-84 -66 -50 -90 0 -90 C50 -90 84 -66 86 -26 C78 -60 46 -76 0 -76 C-46 -76 -78 -60 -86 -26Z";
     front = (
       <g>
         <path d={outer + " " + win} fill={look.hijab} fillRule="evenodd" />
         <g {...N}>
           <clipPath id={`hr${id}`}><path d={outer + " " + win} clipRule="evenodd" /></clipPath>
           <g clipPath={`url(#hr${id})`}>
-            <rect x="48" y="-170" width="120" height="400" fill={look.hijabShade} opacity="0.6" />
+            <ellipse cx="172" cy="0" rx="120" ry="230" fill={look.hijabShade} opacity="0.6" />
             <path d="M-130 120 Q0 200 130 120 L130 220 L-130 220Z" fill={look.hijabShade} opacity="0.35" />
           </g>
         </g>
-        <path d={win} fill="none" stroke={look.hijabShade} strokeWidth="4" opacity="0.9" />
-        {kid && hs === "bergo" ? <path d="M-94 -58 C-90 -92 -54 -108 0 -108 C54 -108 90 -92 94 -58 C82 -84 50 -96 0 -96 C-50 -96 -82 -84 -94 -58Z" fill={look.hijabAccent ?? look.hijabShade} /> : null}
+        {/* soft shadow the hood casts onto the face edge (no hard rim around the face) */}
+        <g {...N}>
+          <clipPath id={`hw${id}`}><path d={win} /></clipPath>
+          <path d={win} fill="none" stroke={look.skinShade} strokeWidth="16" opacity="0.45" clipPath={`url(#hw${id})`} />
+        </g>
+        {/* ciput band along the forehead */}
+        <path d={band} fill={kid && hs === "bergo" ? look.hijabAccent ?? look.hijabShade : look.hijabShade} />
         {woman && hs === "pashmina" ? <path d="M108 70 C168 120 172 220 150 300 Q138 330 118 336 C140 250 132 160 100 120Z" fill={look.hijabShade} /> : null}
         <path d="M-70 -128 Q-20 -146 34 -138" stroke="#fff" strokeWidth="9" fill="none" opacity="0.35" strokeLinecap="round" />
       </g>
@@ -650,7 +659,7 @@ export const Figure: React.FC<{ look: Look; rig: Rig }> = ({ look, rig }) => {
         <path d={d} fill={look.hijab} stroke={look.hijabShade} strokeWidth="3" />
         <g {...N}>
           <clipPath id={`dr${id}`}><path d={d} /></clipPath>
-          <rect x={dw * 0.32} y={top} width={dw} height={dl + 260} fill={look.hijabShade} opacity="0.55" clipPath={`url(#dr${id})`} />
+          <ellipse cx={dw * 1.15} cy={shY + dl * 0.4} rx={dw * 0.8} ry={dl * 1.2} fill={look.hijabShade} opacity="0.5" clipPath={`url(#dr${id})`} />
         </g>
         <path d={`M${-dw * 0.48} ${shY + dl * 0.22} Q${-dw * 0.4} ${shY + dl * 0.62} ${-dw * 0.2} ${shY + dl * 0.9}`} stroke={look.hijabShade} strokeWidth="4" fill="none" opacity="0.8" strokeLinecap="round" />
         <path d={`M${dw * 0.1} ${shY + dl * 0.3} Q${dw * 0.16} ${shY + dl * 0.7} ${dw * 0.08} ${shY + dl * 0.98}`} stroke={look.hijabShade} strokeWidth="4" fill="none" opacity="0.6" strokeLinecap="round" />

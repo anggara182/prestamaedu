@@ -107,7 +107,7 @@ Aturan teknis:
   hidung garis kecil, senyum bergigi, rambut tebal dengan bidang highlight, bayangan cel, tangan berjari, seragam rapi.
 - **Usia karakter: hanya anak (SD), remaja (SMP), dan dewasa muda (kakak tentor). Jangan pakai bapak-bapak/ibu-ibu/kakek** (grup `ortu` di cast tidak dipakai). Tentor tanpa kumis.
 - Murid SMP `teen: true` → proporsi remaja (kepala 0.9, kaki 1.14). Tone kulit cenderung cerah (kuning langsat/cerah), sebagian sawo terang.
-- Pipi merona + arsir **hanya untuk perempuan**. Kerudung: satu tudung dengan "jendela wajah" (telinga & rambut tidak pernah terlihat), rumbai dada terpisah dari baju.
+- Pipi merona + arsir tipis **hanya untuk perempuan**. Kerudung: satu tudung dengan "jendela wajah" oval yang menutup dahi + pita ciput, bayangan lembut ke pipi (bukan garis tepi), telinga & rambut tidak pernah terlihat, rumbai dada terpisah dari baju.
 
 ## Rig karakter
 
