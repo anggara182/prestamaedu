@@ -101,7 +101,23 @@ Aturan teknis:
 - Karakter dianimasikan lewat rig per frame, **animate on 2s** (`video/src/charAnim.tsx`), semua gerak berperiode 7/n dtk.
 - Pipeline: `python3 src/motion_carousel.py video/src/slides-pXX.ts <slide.dc.html>...` → komposisi di `video/src/Root.tsx` → render Remotion.
 
-## Karakter v5 (page "Karakter v5", rig `char/FigureV5.tsx`)
+## Karakter di post (status 18 Nov)
+
+- Board v2 (Aktivasi v2 + Minggu 1 v2) memakai **karakter lama** (rig `char/Figure.tsx`, aset `out-v3`/`out-w1`): adrian, "malah lebih bagus yang pertama".
+  Adegan "Tentornya yang datang" pakai `char/render-w1-noibu.tsx` (kakak berkerudung pink, bukan ibu).
+- v5 hanya eksplorasi (dinilai "serem": mata beriris, kepala telur). Jangan dipakai di post.
+
+## Karakter v7 · gaya lembut (page "Karakter v7", rig `char/FigureV7.tsx`, sedang diuji)
+
+- Dari referensi adrian (avatar anak berponi bob, 18 Nov): kerangka, pose, dan badan tetap dari rig lama; yang diganti kepala dan tekstur.
+- Wajah bulat lebar hampir tanpa dagu, **mata titik hitam + satu kilau** (tanpa putih mata/iris/bulu mata), hidung lengkung kecil,
+  mulut kecil (senyum dengan gigi atas), pipi merah muda lembut hanya untuk perempuan, **tanpa garis tepi**, rambut satu bidang tanpa kilau.
+- Siswi tanpa kerudung: poni rata + bob (atau kuncir dua, `hairStyle: "kuncir"`). Cowok: poni pendek bergelombang, telinga terlihat.
+  Kerudung: tudung bulat dengan jendela wajah oval, bergo pakai pet tipis. Alis hanya tampil kalau dahi terlihat; siswi berponi hanya saat sedih.
+- Tekstur kuas/gouache lewat filter SVG `Texture` di `FigureV7.tsx` (tepi sedikit bergelombang, bercak halus, bintik); `texture={false}` untuk versi rata.
+- Render: `render-v7.tsx` (close-up, full body, ekspresi), `render-v7-fg.tsx` + `render-v7-lineup.tsx` (karakter post v2) → `char/out-v7/`.
+
+## Karakter v5 (page "Karakter v5", rig `char/FigureV5.tsx`, eksplorasi)
 
 - Gaya flat modern dari referensi adrian (18 Nov): kepala telur + dagu, mata putih + iris cokelat bergradasi + pupil + kilau kecil + garis bulu mata atas tipis,
   hidung garis kecil, senyum bergigi, rambut tebal dengan bidang highlight, bayangan cel, tangan berjari, seragam rapi.

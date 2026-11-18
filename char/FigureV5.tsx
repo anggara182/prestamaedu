@@ -36,9 +36,9 @@ const useBlink = (seed = 0) => {
   return ph < 3;
 };
 
-type Face = { eyes: "dot" | "happy" | "wide"; brow: number; browY: number; mouth: "grin" | "smile" | "frown" | "o" | "smirk" | "flat" };
+type Face = { eyes: "dot" | "happy" | "wide"; brow: number; browY: number; mouth: "grin" | "smileOpen" | "smile" | "frown" | "o" | "smirk" | "flat" };
 const FX: Record<Expr, Face> = {
-  senyum: { eyes: "dot", brow: -4, browY: -2, mouth: "grin" },
+  senyum: { eyes: "dot", brow: -4, browY: -2, mouth: "smileOpen" },
   netral: { eyes: "dot", brow: 0, browY: 0, mouth: "smile" },
   sedih: { eyes: "dot", brow: 20, browY: 4, mouth: "frown" },
   kaget: { eyes: "wide", brow: -8, browY: -14, mouth: "o" },
@@ -58,9 +58,10 @@ export const Head: React.FC<HeadProps> = ({ look, expr, gaze = [0, 0], turn = 0,
   const hj = (woman && (!look.hairStyle || look.hairStyle === "hijab")) || (kid && !!look.hijab);
   const hs = look.hijabStyle ?? "lebar";
   const t = clampN(turn, -1, 1);
-  const fx = t * 24;
+  const fx = t * 18;
   const W = kid ? 106 : 96;
-  const wl = W * (1 + 0.05 * t), wr = W * (1 - 0.09 * t), cx = t * 14;
+  // 3/4 turn: keep the skull symmetric (adrian 18 Nov: lopsided heads looked creepy), only a slight jaw shift
+  const wl = W * (1 + 0.02 * t), wr = W * (1 - 0.04 * t), cx = t * 6;
   const fs: FaceShape = kid ? V5.shape.face : "telur";
   const faceD = kid && fs === "bulat"
     ? `M${-wl - 8} 4 C${-wl - 8} -74 ${-wl * 0.62} -118 ${cx * 0.3} -118 C${wr * 0.62} -118 ${wr + 8} -74 ${wr + 8} 4 C${wr + 8} 78 ${wr * 0.6 + cx} 120 ${cx} 120 C${-wl * 0.6 + cx} 120 ${-wl - 8} 78 ${-wl - 8} 4Z`
@@ -82,7 +83,7 @@ export const Head: React.FC<HeadProps> = ({ look, expr, gaze = [0, 0], turn = 0,
     if (hj) {
       // hood seen from behind the face: dome + fall to the shoulders (the body drape covers the chest)
       const long = woman ? 176 : 164, wide = woman ? 124 : 128;
-      const d = `M-124 -6 C-128 -118 -66 -158 0 -158 C66 -158 128 -118 124 -6 C126 60 ${wide - 8} ${long - 50} ${wide} ${long} Q0 ${long + 24} ${-wide} ${long} C${-wide + 8} ${long - 50} -126 60 -124 -6Z`;
+      const d = `M-122 -6 C-126 -108 -64 -140 0 -140 C64 -140 126 -108 122 -6 C126 60 ${wide - 8} ${long - 50} ${wide} ${long} Q0 ${long + 24} ${-wide} ${long} C${-wide + 8} ${long - 50} -126 60 -122 -6Z`;
       return (
         <g>
           <path d={d} fill={look.hijab} />
@@ -178,12 +179,22 @@ export const Head: React.FC<HeadProps> = ({ look, expr, gaze = [0, 0], turn = 0,
   const my = kid ? 82 : 88, mx = fx * 1.1;
   const mouth: Record<Face["mouth"], React.ReactNode> = {
     grin: (
-      <g transform={`translate(${mx} ${my})`}>
+      <g transform={`translate(${mx} ${my}) scale(0.86)`}>
         <clipPath id={`m${id}`}><path d="M-27 -4 Q0 2 27 -4 Q23 30 0 32 Q-23 30 -27 -4Z" /></clipPath>
         <path d="M-27 -4 Q0 2 27 -4 Q23 30 0 32 Q-23 30 -27 -4Z" fill="#6E2219" />
         <g clipPath={`url(#m${id})`} {...N}>
           <path d="M-30 -8 L30 -8 L30 7 Q0 12 -30 7Z" fill="#fff" />
           <ellipse cx="0" cy="28" rx="13" ry="8" fill="#E9776A" />
+        </g>
+      </g>
+    ),
+    smileOpen: (
+      <g transform={`translate(${mx} ${my})`}>
+        <clipPath id={`ms${id}`}><path d="M-17 -2 Q0 3 17 -2 Q14 14 0 16 Q-14 14 -17 -2Z" /></clipPath>
+        <path d="M-17 -2 Q0 3 17 -2 Q14 14 0 16 Q-14 14 -17 -2Z" fill="#7A2A20" />
+        <g clipPath={`url(#ms${id})`} {...N}>
+          <path d="M-20 -6 L20 -6 L20 4 Q0 8 -20 4Z" fill="#fff" />
+          <ellipse cx="0" cy="16" rx="8" ry="5" fill="#E9776A" />
         </g>
       </g>
     ),
@@ -221,7 +232,7 @@ export const Head: React.FC<HeadProps> = ({ look, expr, gaze = [0, 0], turn = 0,
   let front: React.ReactNode = null;
   let behindFace: React.ReactNode = null;
   if (hj) {
-    const outer = "M0 -152 C72 -152 124 -108 126 -20 C128 62 114 142 72 178 Q0 202 -72 178 C-114 142 -128 62 -126 -20 C-124 -108 -72 -152 0 -152Z";
+    const outer = "M0 -134 C70 -134 122 -96 124 -18 C126 62 112 142 72 178 Q0 202 -72 178 C-112 142 -126 62 -124 -18 C-122 -96 -70 -134 0 -134Z";
     // face window (18 Nov rev): covers more forehead, slimmer oval with a softly tapered chin
     const win = kid
       ? "M-96 -8 C-98 -56 -60 -80 0 -80 C60 -80 98 -56 96 -8 C97 54 60 114 0 126 C-60 114 -97 54 -96 -8Z"
@@ -242,12 +253,12 @@ export const Head: React.FC<HeadProps> = ({ look, expr, gaze = [0, 0], turn = 0,
         {/* soft shadow the hood casts onto the face edge (no hard rim around the face) */}
         <g {...N}>
           <clipPath id={`hw${id}`}><path d={win} /></clipPath>
-          <path d={win} fill="none" stroke={look.skinShade} strokeWidth="16" opacity="0.45" clipPath={`url(#hw${id})`} />
+          <path d={win} fill="none" stroke={look.skinShade} strokeWidth="12" opacity="0.2" clipPath={`url(#hw${id})`} />
         </g>
         {/* ciput band along the forehead */}
         <path d={band} fill={kid && hs === "bergo" ? look.hijabAccent ?? look.hijabShade : look.hijabShade} />
         {woman && hs === "pashmina" ? <path d="M108 70 C168 120 172 220 150 300 Q138 330 118 336 C140 250 132 160 100 120Z" fill={look.hijabShade} /> : null}
-        <path d="M-70 -128 Q-20 -146 34 -138" stroke="#fff" strokeWidth="9" fill="none" opacity="0.35" strokeLinecap="round" />
+        <path d="M-66 -114 Q-20 -128 30 -122" stroke="#fff" strokeWidth="8" fill="none" opacity="0.3" strokeLinecap="round" />
       </g>
     );
   } else if (boy || man) {

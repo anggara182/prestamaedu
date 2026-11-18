@@ -178,9 +178,9 @@ const SCENES: Record<string, { vb: string; node: React.ReactNode }> = {
     node: (
       <>
         <Porch />
-        {at(-410, 60, SIS, { expr: "senyum", ...base, handA: [-150, -356], handB: [180, -880], gaze: [1, 0.2], turn: 0.35 })}
+        {at(-420, 60, SIS, { expr: "senyum", ...base, handA: [-150, -356], handB: [140, -420], gaze: [1, 0.2], turn: 0.25, head: { tilt: 3 } })}
         {at(-150, 120, GIRL, { expr: "senyum", ...base, elbows: [[-125, -555], [185, -640]], handA: [-140, -420], handB: [195, -790], gaze: [1, 0], turn: 0.35, head: { tilt: 4 } })}
-        {at(370, 60, TUTOR, { expr: "senyum", ...base, elbows: [[-170, -540], [150, -550]], handA: [-30, -645], handB: [150, -380], gaze: [-1, 0.2], turn: -0.35, head: { tilt: -4 }, inHandB: <ToteBag /> })}
+        {at(370, 60, TUTOR, { expr: "senyum", ...base, handA: [-250, -950], handB: [150, -380], gaze: [-1, 0.2], turn: -0.25, head: { tilt: -4 }, inHandB: <ToteBag /> })}
       </>
     ),
   },
