@@ -101,13 +101,14 @@ Aturan teknis:
 - Karakter dianimasikan lewat rig per frame, **animate on 2s** (`video/src/charAnim.tsx`), semua gerak berperiode 7/n dtk.
 - Pipeline: `python3 src/motion_carousel.py video/src/slides-pXX.ts <slide.dc.html>...` → komposisi di `video/src/Root.tsx` → render Remotion.
 
-## Karakter di post (status 18 Nov)
+## Karakter di post (status 19 Nov)
 
-- Board v2 (Aktivasi v2 + Minggu 1 v2) memakai **karakter lama** (rig `char/Figure.tsx`, aset `out-v3`/`out-w1`): adrian, "malah lebih bagus yang pertama".
-  Adegan "Tentornya yang datang" pakai `char/render-w1-noibu.tsx` (kakak berkerudung pink, bukan ibu).
-- v5 hanya eksplorasi (dinilai "serem": mata beriris, kepala telur). Jangan dipakai di post.
+- Board v2 (Aktivasi v2 + Minggu 1 v2) memakai **karakter v7 gradasi + grain** (adrian 19 Nov: "pake yang gradasi + grain, apply ke semua v2").
+  Aset final di `char/out-v7g/` (26 file), dibuat oleh `char/build-v7g.sh` dari `out-v7/` + `out-v7w1/`.
+- Adegan Minggu 1 (`render-v7-w1.tsx`) tanpa sosok orang tua: penyambut di pintu = kakak berkerudung pink, penenang di adegan PR sulit = kakak berkerudung.
+- Rig lama (`Figure.tsx`, aset `out-v3`/`out-w1`) dan v5 tidak dipakai lagi di post. Carousel Motion dan video Reels masih rig lama.
 
-## Karakter v7 · gaya lembut (page "Karakter v7", rig `char/FigureV7.tsx`, sedang diuji)
+## Karakter v7 · gaya lembut (page "Karakter v7", rig `char/FigureV7.tsx`, dipakai di post)
 
 - Dari referensi adrian (avatar anak berponi bob, 18 Nov): kerangka, pose, dan badan tetap dari rig lama; yang diganti kepala dan tekstur.
 - Wajah bulat lebar hampir tanpa dagu, **mata titik hitam + satu kilau** (tanpa putih mata/iris/bulu mata), hidung lengkung kecil,
@@ -120,7 +121,9 @@ Aturan teknis:
   Arah cahaya samping dipakai supaya tudung kerudung dan rumbai dada tidak membentuk sambungan.
 - Baris ketiga **Gradasi + grain** (`gradasi.py --grain F`): bintik halus monokrom ±4,5%, tanpa mengubah tepi.
   F ≈ 0,7 × piksel-per-unit saat tampil (0,7 untuk lembar 1080 px dan fg Nisa, 0,35 untuk lineup).
-- Render: `render-v7.tsx` (close-up, full body, ekspresi), `render-v7-fg.tsx` + `render-v7-lineup.tsx` (karakter post v2) → `char/out-v7/`.
+- Render: `render-v7.tsx` (close-up, full body, ekspresi), `render-v7-fg.tsx` + `render-v7-lineup.tsx` + `render-v7-extra.tsx` → `char/out-v7/`,
+  `render-v7-w1.tsx` (adegan Minggu 1) → `char/out-v7w1/`, lalu `build-v7g.sh` → `char/out-v7g/` (yang diunggah ke kanvas).
+- Gaya terpilih untuk post: **gradasi + grain**.
 
 ## Karakter v5 (page "Karakter v5", rig `char/FigureV5.tsx`, eksplorasi)
 
