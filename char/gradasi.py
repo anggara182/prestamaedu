@@ -3,7 +3,9 @@ cahaya dari kiri: terang -> warna dasar -> sedikit gelap keunguan ke kanan (obje
 Arah samping dipilih supaya tudung kerudung (kepala) dan rumbai dada (badan) tidak membentuk sambungan.
 Garis tebal (lengan/kaki/lengan baju, stroke >= 18) memakai gradasi kiri-kanan selebar tubuh (userSpaceOnUse).
 Fitur kecil wajah (mata, mulut, pipi), putih, bayangan lantai, dan latar lingkaran tidak diubah.
-Pakai: python3 gradasi.py in.svg out.svg [in2.svg out2.svg ...]"""
+Opsi --grain F (19 Nov): bintik halus monokrom di atas gradasi, tanpa mengubah bentuk/tepi. F = frekuensi noise
+per unit viewBox; pakai ~0.7 x (piksel per unit saat tampil), mis. 0.7 untuk lembar 1080 px, 0.35 untuk lineup.
+Pakai: python3 gradasi.py [--grain F] in.svg out.svg [in2.svg out2.svg ...]"""
 import re, sys
 
 EXCLUDE = {c.upper() for c in ["#2B201D", "#FFFFFF", "#FFFDF8", "#C8463F", "#EF8A80", "#9A3A33", "#E07A70", "#F2817F",
@@ -43,8 +45,26 @@ def gradientize(svg, light=0.2, dark=0.13):
     i = svg.index(">", svg.index("<svg")) + 1
     return svg[:i] + f"<defs>{defs}</defs>" + svg[i:]
 
+def add_grain(svg, freq, amt=0.09):
+    """Grain monokrom halus: warna x (1 - amt/2 + amt*noise), alpha tetap."""
+    f = (f'<filter id="grn" color-interpolation-filters="sRGB">'
+         f'<feTurbulence type="fractalNoise" baseFrequency="{freq}" numOctaves="2" seed="7" result="n"/>'
+         f'<feColorMatrix in="n" type="matrix" values="0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0 0 0 0 1" result="g"/>'
+         f'<feComposite in="SourceGraphic" in2="g" operator="arithmetic" k1="{amt * 2:.3f}" k2="{1 - amt:.3f}" k3="0" k4="0" result="t"/>'
+         f'<feComposite in="t" in2="SourceGraphic" operator="in"/></filter>')
+    i = svg.index("</defs>")
+    svg = svg[:i] + f + svg[i:]
+    j = svg.index("</defs>") + len("</defs>")
+    k = svg.rindex("</svg>")
+    return svg[:j] + '<g filter="url(#grn)">' + svg[j:k] + "</g>" + svg[k:]
+
 if __name__ == "__main__":
     a = sys.argv[1:]
+    grain = None
+    if a and a[0] == "--grain":
+        grain = float(a[1]); a = a[2:]
     for src, dst in zip(a[::2], a[1::2]):
-        open(dst, "w").write(gradientize(open(src).read()))
+        out = gradientize(open(src).read())
+        if grain: out = add_grain(out, grain)
+        open(dst, "w").write(out)
         print(dst)

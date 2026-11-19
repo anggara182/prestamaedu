@@ -118,6 +118,8 @@ Aturan teknis:
 - Dua opsi sedang dibandingkan di page "Karakter v7": baris atas **Rata** (warna datar) dan baris bawah **Gradasi**
   (`char/gradasi.py`: gradasi per bidang, cahaya dari kiri, bayangan keunguan tipis di kanan; lengan/kaki ikut gradasi kiri-kanan).
   Arah cahaya samping dipakai supaya tudung kerudung dan rumbai dada tidak membentuk sambungan.
+- Baris ketiga **Gradasi + grain** (`gradasi.py --grain F`): bintik halus monokrom ±4,5%, tanpa mengubah tepi.
+  F ≈ 0,7 × piksel-per-unit saat tampil (0,7 untuk lembar 1080 px dan fg Nisa, 0,35 untuk lineup).
 - Render: `render-v7.tsx` (close-up, full body, ekspresi), `render-v7-fg.tsx` + `render-v7-lineup.tsx` (karakter post v2) → `char/out-v7/`.
 
 ## Karakter v5 (page "Karakter v5", rig `char/FigureV5.tsx`, eksplorasi)
