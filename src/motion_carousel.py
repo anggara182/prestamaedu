@@ -8,7 +8,33 @@ import json, re, sys
 from pathlib import Path
 from bs4 import BeautifulSoup
 
-BLOB = {  # canvas blob id -> file in video/public/v3
+BLOB = {  # canvas blob id -> file in video/public/v7 (v3 ids kept for older slides)
+  'aafc5833925e87226a1609b2db2aa1db': 'fg-aisyah-dengar.svg',  # v7g
+  'f5a318ed498220953670d54670345958': 'fg-arya-silang.svg',  # v7g
+  'de6c4d6a2abcbd13367290300545c0f7': 'fg-bayu-balok.svg',  # v7g
+  'f3b89b29ee0f4a7902d80e6df22b0801': 'fg-dimas-pensil.svg',  # v7g
+  'e9474b7cf30d39d089aeab7644c4dbf8': 'fg-dinda-lambai.svg',  # v7g
+  '5a1cfdc222d453714af9941e95d9f060': 'fg-fajar-tunjuk.svg',  # v7g
+  'dc250fc4f9e6bd784f5617d9e3ba25c4': 'fg-nisa-tunjuk.svg',  # v7g
+  '2fd79a70595a5ae5145cdb3e95356928': 'fg-salma-buku.svg',  # v7g
+  '2befcaaa08c2118b4c9bdde8f0c30f81': 'fg-sekar-buku.svg',  # v7g
+  'cda935ed215682ce10f793933b23718f': 'fg-tari-mindmap.svg',  # v7g
+  'bd1cc09bf4b2426ebbdbeb9c95af5d0b': 'full-anak-tablet.svg',  # v7g
+  'ce98013f5dbc13e29f3fca08666bb87a': 'full-tentor-datang.svg',  # v7g
+  '6cc296a4be3c5a3a66749e71ef4e4033': 'layer-belajar20-fg.svg',  # v7g
+  'cf59dc97e522479d8a78feae02c544b9': 'layer-lesDiRumah-fg.svg',  # v7g
+  '89d5bf88e8e79a45bf26c3447af65973': 'layer-prSulit-fg.svg',  # v7g
+  'd2f68d7fd42a53c55f40f99f12a675ac': 'layer-selesai-fg.svg',  # v7g
+  'c71596ab41de23b5e53a3823f177d08c': 'layer-tanda1-fg.svg',  # v7g
+  '08a57678660add23f6229929d4f21ab9': 'layer-tanda2-fg.svg',  # v7g
+  '9ce27ba78d4b15a81fc3c09ae2843edc': 'layer-tanda3-fg.svg',  # v7g
+  '637477d8cb182167a4cb1c8a997a2f8b': 'layer-tanda4-fg.svg',  # v7g
+  '452f1ffe5b0871a4874fb9fc16c26db2': 'layer-tanda5-fg.svg',  # v7g
+  'b6871d0e3957996493ae14ee61c94df8': 'layer-tentorDatang-fg.svg',  # v7g
+  'b7a2fd98b74f00334c81a84ebe4a7d5e': 'lineup-aisyah.svg',  # v7g
+  'd2cfb2b3664022710e71f41f78aeeddb': 'lineup-bayu.svg',  # v7g
+  '9580e40d0b9300a1d21ba38659052aff': 'lineup-tari.svg',  # v7g
+  'c2e562a32c8b7c73a116cebc48b9c7c1': 'scene-lesDiRumah-fg.svg',  # v7g
     '31775c70662e6e7deca0da4119779fa7': 'layer-belajar20-bg.svg',
     'f4dc85ad147a84e05fbe2dd8f50c2a9e': 'full-anak-tablet.svg',
     '72c44de8a440a0fe190b3f010a1a8b18': 'fg-dimas-pensil.svg',

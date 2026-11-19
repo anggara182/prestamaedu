@@ -5,7 +5,8 @@ Garis tebal (lengan/kaki/lengan baju, stroke >= 18) memakai gradasi kiri-kanan s
 Fitur kecil wajah (mata, mulut, pipi), putih, bayangan lantai, dan latar lingkaran tidak diubah.
 Opsi --grain F (19 Nov): bintik halus monokrom di atas gradasi, tanpa mengubah bentuk/tepi. F = frekuensi noise
 per unit viewBox; pakai ~0.7 x (piksel per unit saat tampil), mis. 0.7 untuk lembar 1080 px, 0.35 untuk lineup.
-Pakai: python3 gradasi.py [--grain F] in.svg out.svg [in2.svg out2.svg ...]"""
+Opsi --no-gradient: hanya grain (dipakai untuk panel komik yang gradasinya sudah diberi per tokoh).
+Pakai: python3 gradasi.py [--grain F] [--no-gradient] in.svg out.svg [in2.svg out2.svg ...]"""
 import re, sys
 
 EXCLUDE = {c.upper() for c in ["#2B201D", "#FFFFFF", "#FFFDF8", "#C8463F", "#EF8A80", "#9A3A33", "#E07A70", "#F2817F",
@@ -60,11 +61,17 @@ def add_grain(svg, freq, amt=0.09):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    grain = None
-    if a and a[0] == "--grain":
-        grain = float(a[1]); a = a[2:]
+    grain, grad = None, True
+    while a and a[0].startswith("--"):
+        if a[0] == "--grain": grain = float(a[1]); a = a[2:]
+        elif a[0] == "--no-gradient": grad = False; a = a[1:]
+        else: sys.exit("opsi tidak dikenal: " + a[0])
     for src, dst in zip(a[::2], a[1::2]):
-        out = gradientize(open(src).read())
+        svg = open(src).read()
+        if grad: out = gradientize(svg)
+        else:
+            i = svg.index(">", svg.index("<svg")) + 1
+            out = svg[:i] + "<defs></defs>" + svg[i:]
         if grain: out = add_grain(out, grain)
         open(dst, "w").write(out)
         print(dst)

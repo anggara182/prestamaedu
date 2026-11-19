@@ -1,12 +1,13 @@
-// Animated characters for motion carousels: rig poses change over time (drawn on twos), rendered to SVG strings.
+// Animated characters for motion carousels (rig v7 gradasi + grain, 19 Nov 2026): rig poses change over time (drawn on twos), rendered to SVG strings.
 // Every motion uses periods of 7 s / n so the 7 s video loops seamlessly.
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { Figure, Rig } from "./rigv3/Figure";
-import { look } from "./rigv3/cast";
-import { POSES, ADULT, MindMap, Headphones, Block, Book } from "./rigv3/poses2";
-import { Finger } from "./rigv3/sets2";
-import { sceneFront } from "./rigv3/scenesW1";
+import { Figure, Rig } from "./rigv7/Figure";
+import { look } from "./rigv7/cast";
+import { POSES, ADULT, MindMap, Headphones, Block, Book } from "./rigv7/poses2";
+import { Finger } from "./rigv7/sets2";
+import { sceneFront } from "./rigv7/scenesW1";
+import { shade } from "./rigv7/gradasi";
 
 type P = [number, number];
 const TAU = Math.PI * 2;
@@ -70,6 +71,7 @@ void Headphones;
 
 const attr = (a: string, k: string) => a.match(new RegExp(`${k}="([^"]*)"`))?.[1] ?? "";
 
+let uidSeq = 0;
 /** Replace <img src="@@file"> tags of animated characters with inline SVG for drawing time t (seconds). */
 export const animateImgs = (html: string, t: number, drawing: number) => {
   (globalThis as unknown as { __rigFrame: number }).__rigFrame = (drawing * 104) / 42; // blink every 3.5 s
@@ -80,7 +82,8 @@ export const animateImgs = (html: string, t: number, drawing: number) => {
     let style = attr(a, "style");
     const h = Number(style.match(/height:\s*([\d.]+)px/)?.[1] ?? vh);
     style = style.replace(/;?\s*width:\s*[\d.]+px/, "") + `;width:${((h * vw) / vh).toFixed(1)}px`;
-    const inner = renderToStaticMarkup(<g>{d.draw(t)}</g>);
+    // v7: gradasi + grain seperti aset board (grain = 0,7 x piksel per unit tampil)
+    const inner = shade(renderToStaticMarkup(<g>{d.draw(t)}</g>), `a${++uidSeq}`, +(0.7 * (h / vh)).toFixed(3));
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${d.vb}" class="${attr(a, "class")}" style="${style}" role="img" aria-label="${attr(a, "alt")}">${inner}</svg>`;
   });
 };

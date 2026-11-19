@@ -1,5 +1,6 @@
 // BAHAS SOAL #2 v2 — same VO, timing and audio as BahasSoal02, restyled to the v2 (Apple-style) system:
-// blurred illustrated set behind orange scenes, frosted glass cards, straight typography, new rig characters.
+// blurred illustrated set behind orange scenes, frosted glass cards, straight typography.
+// 19 Nov 2026: karakter dan panel komik pakai rig v7 (gradasi + grain), aset di public/v7 dan public/ep02v7.
 import React, { useEffect, useState } from "react";
 import {
   AbsoluteFill, Audio, Img, Sequence, continueRender, delayRender, interpolate, spring, staticFile,
@@ -206,6 +207,19 @@ const Check: React.FC<{ s?: number; bg?: string; fg?: string }> = ({ s = 40, bg 
   <svg width={s} height={s} viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill={bg} /><path d="M12 21 L18 27 L29 14" stroke={fg} strokeWidth="4.5" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
 );
 
+/* Medium close-up for the hook: Zahra behind a desk (char/render-v7-hook02.tsx), full width, rises in from the bottom. */
+const HookDesk: React.FC<{ t: number; enter: number }> = ({ t, enter }) => {
+  if (t < enter) return null;
+  const p = pop(t, enter, { damping: 15, stiffness: 120, mass: 0.9 });
+  return (
+    <Img src={staticFile("v7/hook02-fg.svg")} style={{
+      position: "absolute", left: 0, top: 1110, width: 1080, height: 810,
+      transform: `translateY(${(1 - p) * 520 + bob(t, 4, 2.2)}px)`,
+      filter: "drop-shadow(0 -6px 40px rgba(120,50,0,.20))",
+    }} />
+  );
+};
+
 /* ---------- scene 1: hook (myth, not tied to the A–D options) ---------- */
 const Hook: React.FC = () => {
   const t = useT();
@@ -217,6 +231,8 @@ const Hook: React.FC = () => {
   const strike = ease(t, tStamp, tStamp + 0.4);
   return (
     <Scene win={S.hook} shake={shakeP}>
+      {/* 19 Nov: set kamar parsial (rak, jendela) di paling belakang + medium close-up Zahra di balik meja, supaya hook tidak kosong */}
+      <Img src={staticFile("v7/hook02-set.svg")} style={{ position: "absolute", left: 0, top: -15, width: 1080, height: 1950, filter: "blur(9px)", opacity: 0.75 * ease(t, 0.2, 1.0), transform: `scale(${1.04 - 0.03 * Math.min(1, t / 6)})`, transformOrigin: "50% 70%" }} />
       <div style={{ position: "absolute", left: 72, top: 370, font: `600 34px ${DISPLAY}`, color: "#fff", opacity: ease(t, 0.1, 0.6) * 0.9 }}>TKA SD · Bahasa Indonesia · Gagasan utama</div>
       <div style={{ position: "absolute", left: 72, right: 72, top: 450, textAlign: "center", font: `700 104px/1.04 ${DISPLAY}`, letterSpacing: "-.045em", color: "#fff" }}>
         {q.map((w, i) => {
@@ -234,7 +250,7 @@ const Hook: React.FC = () => {
       <div style={{ position: "absolute", left: 0, right: 0, top: 1010, display: "flex", justifyContent: "center" }}>
         <div style={{ font: `800 112px/1 ${DISPLAY}`, letterSpacing: "-.045em", ...BLUE_TXT, opacity: stamp, transform: `scale(${1.6 - 0.6 * stamp})`, filter: `blur(${(1 - stamp) * 10}px)` }}>Belum tentu.</div>
       </div>
-      <Char name="v3/fg-zahra-pipi.svg" x={540} bottom={1932} h={760} ar={680 / 800} enter={0.9} />
+      <HookDesk t={t} enter={0.9} />
     </Scene>
   );
 };
@@ -270,10 +286,10 @@ const Soal: React.FC = () => {
 /* ---------- scene 3: cara 1 · lihat polanya (illustrated panels) ---------- */
 const PANEL_AR = 1400 / 1170;
 const PANELS = [
-  { src: "ep02v2/panel-siram.svg", cap: "Menyiram setiap pagi" },
-  { src: "ep02v2/panel-pupuk.svg", cap: "Memberi pupuk" },
-  { src: "ep02v2/panel-potong.svg", cap: "Memotong daun kuning" },
-  { src: "ep02v2/panel-subur.svg", cap: "Tumbuh subur, berbuah lebat" },
+  { src: "ep02v7/panel-siram.svg", cap: "Menyiram setiap pagi" },
+  { src: "ep02v7/panel-pupuk.svg", cap: "Memberi pupuk" },
+  { src: "ep02v7/panel-potong.svg", cap: "Memotong daun kuning" },
+  { src: "ep02v7/panel-subur.svg", cap: "Tumbuh subur, berbuah lebat" },
 ];
 const Box: React.FC<{ label: string; main?: boolean; on: number }> = ({ label, main, on }) => (
   <div style={{
@@ -380,7 +396,7 @@ const Praktik: React.FC = () => {
       <div style={{ position: "absolute", left: (1080 - CW) / 2, top: 480, width: CW, opacity: book, transform: `translateY(${(1 - book) * 80}px)` }}>
         <div style={{ position: "absolute", left: -22, top: 10, bottom: -10, width: 30, borderRadius: "14px 0 0 14px", background: "linear-gradient(180deg,#1E78CC,#0F4E86)" }} />
         <div style={{ position: "relative", borderRadius: "8px 22px 22px 8px", overflow: "hidden", height: CH, boxShadow: "0 40px 80px -30px rgba(18,60,120,.45)" }}>
-          <Img src={staticFile("ep02v2/panel-subur.svg")} style={{ width: "100%", height: "100%", display: "block" }} />
+          <Img src={staticFile("ep02v7/panel-subur.svg")} style={{ width: "100%", height: "100%", display: "block" }} />
           <div style={{ position: "absolute", left: 0, right: 0, top: 0, padding: "22px 26px 26px", background: "rgba(255,255,255,.72)", backdropFilter: "blur(18px)", minHeight: 160 }}>
             <div style={{ font: `600 22px ${DISPLAY}`, color: C.muted, marginBottom: 6 }}>Judul</div>
             <div style={{ font: `800 44px/1.1 ${DISPLAY}`, letterSpacing: "-.03em", color: C.ink }}>
@@ -508,8 +524,8 @@ const Cta: React.FC = () => {
       <div style={{ position: "absolute", left: 72, right: 72, top: 950, textAlign: "center", font: `600 46px/1.25 ${DISPLAY}`, color: "#fff", opacity: biar, transform: `translateY(${(1 - biar) * 30}px)` }}>
         biar nggak ketinggalan materi lain
       </div>
-      <Char name="v3/fg-dinda-lambai.svg" x={360} bottom={1932} h={820} ar={760 / 860} enter={S.cta[0] + 0.5} />
-      <Char name="v3/fg-salma-buku.svg" x={770} bottom={1932} h={700} ar={680 / 820} enter={S.cta[0] + 0.75} ph={1.3} />
+      <Char name="v7/fg-dinda-lambai.svg" x={360} bottom={1932} h={820} ar={760 / 860} enter={S.cta[0] + 0.5} />
+      <Char name="v7/fg-salma-buku.svg" x={770} bottom={1932} h={700} ar={680 / 820} enter={S.cta[0] + 0.75} ph={1.3} />
     </Scene>
   );
 };

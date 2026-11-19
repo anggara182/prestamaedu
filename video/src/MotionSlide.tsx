@@ -44,7 +44,7 @@ export const MotionSlide: React.FC<{ css: string; html: string; ambient?: boolea
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const drawing = Math.floor(frame / 2); // animate on twos
-  const body = animateImgs(html, (drawing * 2) / fps, drawing).replace(/@@([\w.-]+)/g, (_, f) => staticFile(`v3/${f}`));
+  const body = animateImgs(html, (drawing * 2) / fps, drawing).replace(/@@([\w.-]+)/g, (_, f) => staticFile(`v7/${f}`));
   return (
     <AbsoluteFill style={{ background: "#fff" }}>
       <style>{FONT_CSS() + css + ANIM_CSS}</style>

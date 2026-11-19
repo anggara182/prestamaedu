@@ -51,6 +51,8 @@ VO lewat `video/vo/make_vo.py`.
 Referensi: `video/src/BahasSoal01.tsx`, output `output/video/bahas-soal-01.mp4`, detail di `PILAR-BAHAS-SOAL.md`.
 
 1. **Hook** (latar oranye, tanpa subtitle): **jangan kaitkan dengan pilihan A–D.** Pakai mitos/anggapan umum yang dibantah, mis. "Gagasan utama pasti ada di kalimat pertama. Yakin? Belum tentu!" Kata kunci mitos dicoret + cap (BELUM TENTU!/SALAH). Karakter murid boleh.
+   **Jangan banyak ruang kosong** (adrian 19 Nov): karakter tampil besar (medium close-up, wajah di bawah blok teks dan di dalam area aman),
+   ditambah set parsial dan properti (meja, lembar soal, buku, rak/jendela samar di latar). Contoh: hook Bahas Soal #2 v2 (`char/render-v7-hook02.tsx`).
 2. **Soal** (latar terang): kartu soal di atas, pilihan A–D tepat di bawah kartu.
    **Soal cerita:** saat soal dibacakan, tampilkan **adegan cerita beranimasi** sesuai konteks (tokoh bergerak, benda
    muncul/berpindah mengikuti kata VO, chip angka besar). Komponen `video/src/story.tsx` (rig hidup dari `video/src/rig/`,
@@ -100,13 +102,19 @@ Aturan teknis:
 - Video per slide 1080×1350, 24 fps, 7 dtk, loop mulus. **Tanpa transisi**: desain lengkap dari frame pertama, yang bergerak hanya karakter.
 - Karakter dianimasikan lewat rig per frame, **animate on 2s** (`video/src/charAnim.tsx`), semua gerak berperiode 7/n dtk.
 - Pipeline: `python3 src/motion_carousel.py video/src/slides-pXX.ts <slide.dc.html>...` → komposisi di `video/src/Root.tsx` → render Remotion.
+- Sejak 19 Nov karakter carousel memakai **rig v7** (`video/src/rigv7/`, salinan `char/FigureV7.tsx` + cast/poses/sets + adegan Minggu 1)
+  dengan gradasi + grain per frame lewat `video/src/rigv7/gradasi.ts` (port JS `char/gradasi.py`; grain = 0,7 × skala tampil, id SVG dibuat unik).
+  Gambar statis slide dari `video/public/v7/`. Grain per frame membuat render ±5 menit per slide (4 core).
 
 ## Karakter di post (status 19 Nov)
 
 - Board v2 (Aktivasi v2 + Minggu 1 v2) memakai **karakter v7 gradasi + grain** (adrian 19 Nov: "pake yang gradasi + grain, apply ke semua v2").
   Aset final di `char/out-v7g/` (26 file), dibuat oleh `char/build-v7g.sh` dari `out-v7/` + `out-v7w1/`.
 - Adegan Minggu 1 (`render-v7-w1.tsx`) tanpa sosok orang tua: penyambut di pintu = kakak berkerudung pink, penenang di adegan PR sulit = kakak berkerudung.
-- Rig lama (`Figure.tsx`, aset `out-v3`/`out-w1`) dan v5 tidak dipakai lagi di post. Carousel Motion dan video Reels masih rig lama.
+- Rig lama (`Figure.tsx`, aset `out-v3`/`out-w1`) dan v5 tidak dipakai lagi di post. Carousel Motion (P04 + Minggu 1) dan Reels Bahas Soal #2 v2
+  sudah ikut v7 (19 Nov). Reels lain (Bahas Soal #1/#3, Tips Ngajar #1, Trik Kilat #1) masih rig lama.
+- Reels Bahas Soal #2 v2: hook = Zahra medium close-up di balik meja + set kamar parsial berona oranye (`render-v7-hook02.tsx`); karakter statis dari `video/public/v7/`, panel komik Dika dari `char/render-v7-ep02.tsx`
+  (gradasi hanya di tokoh, latar rata, lalu `gradasi.py --grain 0.28 --no-gradient`) → `video/public/ep02v7/`. Audio diambil dari render lama (sudah −14 LUFS).
 
 ## Karakter v7 · gaya lembut (page "Karakter v7", rig `char/FigureV7.tsx`, dipakai di post)
 
@@ -137,4 +145,5 @@ Aturan teknis:
 
 - Celana pendek anak laki-laki bertulang (ikut paha). Rok pendek melebar mengikuti kaki.
 - Rok panjang berhijab dan rok tentor: kaki tidak digambar (hanya sepatu), ujung rok ikut kaki: aurat selalu tertutup.
-- `char/Figure.tsx` sumber utama; salin ke `video/src/rigv3/Figure.tsx` setiap ada perubahan.
+- `char/FigureV7.tsx` sumber utama sekarang; salin ke `video/src/rigv7/Figure.tsx` (juga cast/poses2/sets/sets2) setiap ada perubahan.
+  `char/Figure.tsx` + `video/src/rigv3/` = rig lama (Reels lama).
