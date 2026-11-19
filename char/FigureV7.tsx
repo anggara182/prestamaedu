@@ -623,7 +623,7 @@ export const Texture: React.FC<{ id: string; strength?: number }> = ({ id, stren
   </filter>
 );
 
-export const Figure: React.FC<{ look: Look; rig: Rig; texture?: boolean }> = ({ look, rig, texture = true }) => {
+export const Figure: React.FC<{ look: Look; rig: Rig; texture?: boolean }> = ({ look, rig, texture = false }) => {
   const id = useId().replace(/[^a-zA-Z0-9]/g, "");
   const girl = look.kind === "girl";
   const bw = look.build === "gemuk" ? 1.22 : look.build === "kurus" ? 0.88 : 1;

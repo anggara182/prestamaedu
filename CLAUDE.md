@@ -114,7 +114,10 @@ Aturan teknis:
   mulut kecil (senyum dengan gigi atas), pipi merah muda lembut hanya untuk perempuan, **tanpa garis tepi**, rambut satu bidang tanpa kilau.
 - Siswi tanpa kerudung: poni rata + bob (atau kuncir dua, `hairStyle: "kuncir"`). Cowok: poni pendek bergelombang, telinga terlihat.
   Kerudung: tudung bulat dengan jendela wajah oval, bergo pakai pet tipis. Alis hanya tampil kalau dahi terlihat; siswi berponi hanya saat sedih.
-- Tekstur kuas/gouache lewat filter SVG `Texture` di `FigureV7.tsx` (tepi sedikit bergelombang, bercak halus, bintik); `texture={false}` untuk versi rata.
+- **Tanpa tekstur kuas** (adrian 19 Nov: "gausa pake texture kuasnya"). Filter `Texture` masih ada di `FigureV7.tsx` tapi default mati.
+- Dua opsi sedang dibandingkan di page "Karakter v7": baris atas **Rata** (warna datar) dan baris bawah **Gradasi**
+  (`char/gradasi.py`: gradasi per bidang, cahaya dari kiri, bayangan keunguan tipis di kanan; lengan/kaki ikut gradasi kiri-kanan).
+  Arah cahaya samping dipakai supaya tudung kerudung dan rumbai dada tidak membentuk sambungan.
 - Render: `render-v7.tsx` (close-up, full body, ekspresi), `render-v7-fg.tsx` + `render-v7-lineup.tsx` (karakter post v2) → `char/out-v7/`.
 
 ## Karakter v5 (page "Karakter v5", rig `char/FigureV5.tsx`, eksplorasi)
