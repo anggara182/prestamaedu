@@ -16,7 +16,7 @@ const S = {
 } as const;
 
 /* ---------- hands: palms to the viewer, thumbs inward, fingers numbered 1..10 left to right ---------- */
-const SKIN = { base: "#C98A5E", light: "#DDA375", shade: "#A86C45" };
+const SKIN = { base: "#E3AE85", light: "#EFC6A3", shade: "#C99068" }; // palet kulit cerah v7 (21 Nov)
 const PALM_TOP = 360;
 type F = { x: number; w: number; h: number; thumb?: -1 | 1 };
 const LEFT: F[] = [{ x: 52, w: 62, h: 150 }, { x: 124, w: 64, h: 192 }, { x: 198, w: 64, h: 214 }, { x: 272, w: 62, h: 190 }, { x: 0, w: 66, h: 150, thumb: 1 }];

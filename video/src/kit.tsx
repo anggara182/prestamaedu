@@ -81,7 +81,7 @@ export const Char: React.FC<{ name: string; x: number; bottom: number; h: number
   const off = (1 - p) * (from === "bottom" ? 700 : 0);
   const offX = (1 - p) * (from === "left" ? -700 : from === "right" ? 700 : 0);
   return (
-    <Img src={staticFile(`char/${name}.svg`)} style={{
+    <Img src={staticFile(`v7char/${name}.svg`)} style={{
       position: "absolute", left: x - w / 2, top: bottom - h, height: h, width: w,
       transform: `translate(${offX}px, ${off + (noBob ? 0 : bob(t, 6, 2.2, ph))}px) ${flip ? "scaleX(-1)" : ""}`,
       filter: "drop-shadow(0 20px 28px rgba(40,20,0,.14))",

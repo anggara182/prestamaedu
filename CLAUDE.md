@@ -112,7 +112,10 @@ Aturan teknis:
   Aset final di `char/out-v7g/` (26 file), dibuat oleh `char/build-v7g.sh` dari `out-v7/` + `out-v7w1/`.
 - Adegan Minggu 1 (`render-v7-w1.tsx`) tanpa sosok orang tua: penyambut di pintu = kakak berkerudung pink, penenang di adegan PR sulit = kakak berkerudung.
 - Rig lama (`Figure.tsx`, aset `out-v3`/`out-w1`) dan v5 tidak dipakai lagi di post. Carousel Motion (P04 + Minggu 1) dan Reels Bahas Soal #2 v2
-  sudah ikut v7 (19 Nov). Reels lain (Bahas Soal #1/#3, Tips Ngajar #1, Trik Kilat #1) masih rig lama.
+  sudah ikut v7 (19 Nov). Reels lain (Bahas Soal #1/#3, Tips Ngajar #1, Trik Kilat #1) ikut v7 sejak 21 Nov:
+  `kit.tsx`/`BahasSoal01.tsx` memuat karakter dari `video/public/v7char/` (dari `render-v7-chars.tsx`, `render-v7-cast.tsx` + `gradasi.py --grain`),
+  adegan cerita `story.tsx` pakai `rigv7` + `shade()` per frame, adegan Minggu 2 dari `render-v7-w2.tsx` (gradasi hanya di tokoh) → `public/v7w2/`.
+  CTA Tips Ngajar #1 pakai Kak Dinda (bukan Bunda). Audio tiap Reels diambil dari render lama (−14 LUFS).
 - Reels Bahas Soal #2 v2: hook = Zahra medium close-up di balik meja + set kamar parsial berona oranye (`render-v7-hook02.tsx`); karakter statis dari `video/public/v7/`, panel komik Dika dari `char/render-v7-ep02.tsx`
   (gradasi hanya di tokoh, latar rata, lalu `gradasi.py --grain 0.28 --no-gradient`) → `video/public/ep02v7/`. Audio diambil dari render lama (sudah −14 LUFS).
 

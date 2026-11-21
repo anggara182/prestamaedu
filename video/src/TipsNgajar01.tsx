@@ -73,7 +73,7 @@ const Hook: React.FC = () => {
         </div>
       </div>
       <div style={{ position: "absolute", left: 100, width: 880, top: 1000, height: 555, borderRadius: 40, overflow: "hidden", boxShadow: "0 30px 60px rgba(120,55,0,.35)", border: "8px solid rgba(255,255,255,.9)", opacity: scene, transform: `translateY(${(1 - scene) * 300 + bob(t, 4, 1.6)}px)` }}>
-        <Img src={staticFile("w2/scene-bundaTemani.svg")} style={{ width: "100%", display: "block", marginTop: -10 }} />
+        <Img src={staticFile("v7w2/scene-bundaTemani.svg")} style={{ width: "100%", display: "block", marginTop: -10 }} />
       </div>
     </Scene>
   );
@@ -236,7 +236,7 @@ const Cta: React.FC = () => {
       </div>
       <FollowButton t={t} tFollow={at("l7", "follow")} top={900} />
       <div style={{ position: "absolute", left: 72, right: 72, top: 1050, textAlign: "center", font: `600 44px/1.25 ${DISPLAY}`, color: "#fff", opacity: biar, transform: `translateY(${(1 - biar) * 30}px)` }}>biar nggak ketinggalan tips ngajar lainnya</div>
-      <Char name="cast/ortu-bunda-wave-med" x={340} bottom={1932} h={720} ar={680 / 790} enter={S.cta[0] + 0.5} />
+      <Char name="cast/tentor-dinda-wave-med" x={340} bottom={1932} h={720} ar={680 / 790} enter={S.cta[0] + 0.5} />
       <Char name="cast/sd-bayu-cheer-med" x={770} bottom={1932} h={600} ar={680 / 790} enter={S.cta[0] + 0.75} ph={1.3} />
     </Scene>
   );

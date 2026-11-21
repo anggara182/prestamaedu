@@ -1,9 +1,18 @@
-// Animated story scenes for soal cerita (shown while the soal is read). Characters are the live SVG rig (rig/Figure.tsx),
+// Animated story scenes for soal cerita (shown while the soal is read). Characters are the live SVG rig (rigv7/Figure.tsx),
 // so arms, steps, heads and blinks move per frame. Every beat is passed in as a VO word time.
 import React from "react";
-import { Figure, Rig, P } from "./rig/Figure";
-import { look, base } from "./rig/cast";
-import { Porch, Donut } from "./rig/sets";
+import { renderToStaticMarkup } from "react-dom/server";
+import { Figure as Figure7, Rig, P, Look } from "./rigv7/Figure";
+import { look, base } from "./rigv7/cast";
+import { Porch, Donut } from "./rigv7/sets";
+import { shade } from "./rigv7/gradasi";
+
+// 21 Nov 2026: rig v7 + gradasi/grain per frame (sama dengan board dan carousel). Panel cerita ±0,67 px/unit.
+let uidSeq = 0;
+const Figure: React.FC<{ look: Look; rig: Rig }> = ({ look: lk, rig }) => (
+  <g dangerouslySetInnerHTML={{ __html: shade(renderToStaticMarkup(<Figure7 look={lk} rig={rig} />), `st${++uidSeq}`, 0.45) }} />
+);
+const rigClock = (t: number) => { (globalThis as unknown as { __rigFrame: number }).__rigFrame = Math.round(t * 30); };
 import { ease, pop } from "./kit";
 
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
@@ -73,6 +82,7 @@ const holdJar = (extra: Partial<Rig> = {}): Rig => ({ expr: "senyum", ...base, e
 
 export type RaniTimes = { a0: number; n24: number; b0: number; give: [number, number, number]; c0: number; q: number; sisa: number; end: number };
 export const RaniStory: React.FC<{ t: number; T: RaniTimes }> = ({ t, T }) => {
+  rigClock(t);
   const wA = shotW(t, T.a0, T.b0), wB = shotW(t, T.b0, T.c0), wC = shotW(t, T.c0, T.end + 5);
   const zoom = (a: number, b: number) => `translate(0 -686) scale(${1 + 0.05 * ease(t, a, b)}) translate(0 686)`;
   // shot A: Rani walks in with a jar of 24
@@ -177,6 +187,7 @@ const PlateOf: React.FC<{ d: number[] }> = ({ d }) => (
 
 export type IbuTimes = { a0: number; boxes: number; kotak: number; b0: number; lid: number; six: number; c0: number; nine: number; tetangga: number; sisa: number; end: number };
 export const IbuStory: React.FC<{ t: number; T: IbuTimes }> = ({ t, T }) => {
+  rigClock(t);
   const wA = shotW(t, T.a0, T.b0), wB = shotW(t, T.b0, T.c0), wC = shotW(t, T.c0, T.end + 5);
   const zoom = (a: number, b: number) => `translate(0 -800) scale(${1 + 0.05 * ease(t, a, b)}) translate(0 800)`;
   const holdBoxes: Rig = { expr: "senyum", ...base, elbows: [[-185, -540], [185, -540]], handA: [-162, -405], handB: [162, -405], gaze: [0.4, 0.2], head: { tilt: 3 } };
