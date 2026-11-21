@@ -155,3 +155,10 @@ Aturan teknis:
 
 - Foto profil terpilih: **03 · logo cream** (`output/sosmed/03-logo-cream.png`, 1080×1080). Opsi lain + generator: `src/sosmed_kit.py`. Hanya logo redesign (lampu oranye, buku biru).
 - Bio: 5 opsi di `output/sosmed/bio.json` (semua ≤150 karakter); link bio `wa.me/6285729269143`. Nama: "Prestama Education · Les Privat SD & SMP".
+
+## Jadwal posting IG (mulai 21 Nov 2026)
+
+- 3× sehari **12.00 · 15.00 · 18.30 WIB**, akun Repliz IG @prestamaedu.id saja (`src/repliz_prestama.py`, id akun dikunci di file).
+- Rencana + caption final: `jadwal/posting_plan.py` → `jadwal/JADWAL-POSTING.md`. Penjadwal anti-dobel: `jadwal/push_schedule.py` (log `jadwal/repliz-ids.json`).
+- Gambar IG harus **JPEG/WebP** (bukan PNG). Ekspor board: `output/posting/*.jpg`. Carousel = type `album`, Reels = type `reel` + cover `customThumbnail` (`output/cover-reels/*.jpg`, `src/cover_reels_v7.py`), `isShareToFeed: false`.
+- Tantangan → pembahasan Reels selalu keesokan harinya.
