@@ -82,7 +82,7 @@ Aturan teknis:
 ## Repliz (penjadwalan)
 
 - Kunci `REPLIZ_ACCESS_KEY`/`REPLIZ_SECRET_KEY` di environment membuka workspace yang juga berisi akun WNI dan akun horor.
-  **Jangan pernah menyentuh akun selain Prestama.** Akun Prestama belum ditautkan (cek 17 Nov 2026).
+  **Jangan pernah menyentuh akun selain Prestama.** Akun Prestama: Instagram **@prestamaedu.id** ("Bimbingan Belajar Prestama", id `6b014746fc43f81b78b16870`, tertaut 21 Nov 2026). Filter selalu by id ini.
 - Sebelum menjadwalkan apa pun, kirim usulan jadwal (tanggal, jam, akun) dan tunggu persetujuan.
 
 ## Arah desain v2 (disetujui 18 Nov 2026, page "Post Aktivasi v2")
@@ -150,3 +150,8 @@ Aturan teknis:
 - Rok panjang berhijab dan rok tentor: kaki tidak digambar (hanya sepatu), ujung rok ikut kaki: aurat selalu tertutup.
 - `char/FigureV7.tsx` sumber utama sekarang; salin ke `video/src/rigv7/Figure.tsx` (juga cast/poses2/sets/sets2) setiap ada perubahan.
   `char/Figure.tsx` + `video/src/rigv3/` = rig lama (Reels lama).
+
+## Sosmed kit (page "Sosmed Kit", 21 Nov)
+
+- Foto profil terpilih: **03 · logo cream** (`output/sosmed/03-logo-cream.png`, 1080×1080). Opsi lain + generator: `src/sosmed_kit.py`. Hanya logo redesign (lampu oranye, buku biru).
+- Bio: 5 opsi di `output/sosmed/bio.json` (semua ≤150 karakter); link bio `wa.me/6285729269143`. Nama: "Prestama Education · Les Privat SD & SMP".
