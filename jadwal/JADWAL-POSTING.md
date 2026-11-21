@@ -82,7 +82,7 @@ Gaya belajar si kecil yang mana? Ceritakan di kolom komentar.
 ---
 
 ## Sen 23 Nov · 12:00 · 05 · Kenali dulu, baru ajari (carousel 2)
-_carousel_ · ⚠️ PERLU DICEK: alur 4 langkah (asesmen di awal, laporan ke orang tua) sesuai proses asli Prestama
+_carousel_
 
 Sebelum mengajar, kami mengenal terlebih dulu.
 

@@ -50,7 +50,7 @@ post("2026-11-23T12:00", "05 · Kenali dulu, baru ajari (carousel 2)", "carousel
 
 Setiap murid Prestama Education menjalani empat langkah: mengenali, merancang, mendampingi, dan mengevaluasi. Semua bersama satu tentor yang sama, di rumah atau lewat les online, sehingga setiap sesi punya arah yang jelas.
 
-""" + WA, "#PrestamaEducation #LesPrivat #GayaBelajarAnak #LesPrivatJogja", "PERLU DICEK: alur 4 langkah (asesmen di awal, laporan ke orang tua) sesuai proses asli Prestama")
+""" + WA, "#PrestamaEducation #LesPrivat #GayaBelajarAnak #LesPrivatJogja")  # alur 4 langkah dikonfirmasi adrian 21 Nov
 post("2026-11-23T15:00", "08 · TKA 2027 (carousel 2)", "carousel", ["V2-P08-1", "V2-P08-2"], """Tes Kemampuan Akademik (TKA) 2027 untuk SD dan SMP sudah semakin dekat.
 
 Mata uji: Matematika dan Bahasa Indonesia. Nilai TKA juga dapat dipakai sebagai salah satu komponen SPMB jalur prestasi, dengan bobot yang berbeda di tiap daerah.
