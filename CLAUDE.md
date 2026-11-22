@@ -162,3 +162,5 @@ Aturan teknis:
 - Rencana + caption final: `jadwal/posting_plan.py` → `jadwal/JADWAL-POSTING.md`. Penjadwal anti-dobel: `jadwal/push_schedule.py` (log `jadwal/repliz-ids.json`).
 - Gambar IG harus **JPEG/WebP** (bukan PNG). Ekspor board: `output/posting/*.jpg`. Carousel = type `album`, Reels = type `reel` + cover `customThumbnail` (`output/cover-reels/*.jpg`, `src/cover_reels_v7.py`), `isShareToFeed: false`.
 - Tantangan → pembahasan Reels selalu keesokan harinya.
+- **Carousel yang punya versi motion WAJIB diupload versi motion** (video 7 dtk per slide, `output/video/carousel-*/`), bukan gambar diam
+  (adrian 22 Nov). Carousel tanpa versi motion (05, 08) tetap gambar. Post 04 Gaya belajar terlanjur tayang 22 Nov sebagai gambar diam.
