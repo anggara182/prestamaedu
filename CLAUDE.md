@@ -156,6 +156,21 @@ Aturan teknis:
 - Foto profil terpilih: **03 · logo cream** (`output/sosmed/03-logo-cream.png`, 1080×1080). Opsi lain + generator: `src/sosmed_kit.py`. Hanya logo redesign (lampu oranye, buku biru).
 - Bio: 5 opsi di `output/sosmed/bio.json` (semua ≤150 karakter); link bio `wa.me/6285729269143`. Nama: "Prestama Education · Les Privat SD & SMP".
 
+## Variasi desain feed (wajib, adrian 23 Nov: "desainnya jadi sama semua generic")
+
+- **Jangan satu template untuk satu minggu.** Bingkai tetap (logo kiri atas, eyebrow, footer tagline, grain, palet), tapi komposisi tiap post
+  dipilih dari isinya: adegan dengan tokoh beraksi, angka raksasa, benda pahlawan (jam, buku tulis, papan tulis, keranjang HP), kartu level,
+  tabel/kamus, papan klip, sticky note, sampul buku, tangga, tipografi raksasa. Bentuk yang sama tidak dipakai dua post berturut-turut.
+- Tokoh berdiri sendirian maksimal ±1 dari 4 post; sisanya adegan (meja, berdua, di dalam tile), close-up properti, atau tanpa tokoh.
+  Skala tokoh berganti (kecil di samping benda, MCU besar, badan penuh). Satu tokoh tidak tampil besar di dua post berdekatan.
+- Judul lebar penuh 2–3 baris, kata kunci **DM Serif Display italic** (`<em>`), posisi judul bervariasi (atas, tengah, di bawah adegan).
+- Lebih banyak latar cream; oranye/biru penuh jadi selingan. Teks kecil di oranye masuk kartu putih (kontras putih di oranye cuma 2,2:1).
+- "Berani sesekali": cap miring, tipografi raksasa, kartu sedikit miring (±2–3°), maksimal ±1 dari 4 post.
+- Kode: `jadwal/feedv3.py` (bingkai + CSS) dan `jadwal/minggu3.py` (isi per post), adegan baru `char/render-v7-w3b.tsx` → `char/out-v7w3b/`,
+  render `python3 jadwal/build_v3.py minggu3`. Motion carousel v3: `python3 src/motion_v3.py video/src/slides-w3.ts <dc.html...>`
+  (MotionSlide sekarang memuat DM Serif italic + Caveat). Id aset kanvas: `jadwal/canvas-ids-w3.json`.
+- Versi pertama Minggu 3 (satu template) disimpan di `jadwal/minggu3_v1.py`, tidak dipakai.
+
 ## Jadwal posting IG (mulai 21 Nov 2026)
 
 - 3× sehari **12.00 · 15.00 · 18.30 WIB**, akun Repliz IG @prestamaedu.id saja (`src/repliz_prestama.py`, id akun dikunci di file).

@@ -9,6 +9,8 @@ const FONT_CSS = () => `
 @font-face{font-family:Inter;font-weight:100 900;src:url(${staticFile("fonts/Inter-400.woff2")}) format('woff2')}
 ${[500, 600, 700, 800, 900].map((w) => `@font-face{font-family:'Inter Tight';font-weight:${w};src:url(${staticFile(`fonts/InterTight-${w}.woff2`)}) format('woff2')}`).join("\n")}
 @font-face{font-family:Montserrat;font-weight:800;src:url(${staticFile("fonts/Montserrat-800.woff2")}) format('woff2')}
+@font-face{font-family:'DM Serif Display';font-style:italic;font-weight:400;src:url(${staticFile("fonts/DMSerifDisplay-italic.woff2")}) format('woff2')}
+@font-face{font-family:Caveat;font-weight:500 700;src:url(${staticFile("fonts/Caveat-700.woff2")}) format('woff2')}
 `;
 
 // Apple-ish motion: soft blur-in text, characters rising in then breathing, slow Ken Burns on blurred sets.
@@ -34,7 +36,7 @@ const ANIM_CSS = `
 const useFonts = () => {
   const [h] = useState(() => delayRender("fonts"));
   useEffect(() => {
-    const fams = ["400 20px Inter", "600 20px Inter", "800 20px 'Inter Tight'", "700 20px 'Inter Tight'", "900 20px 'Inter Tight'", "800 20px Montserrat"];
+    const fams = ["400 20px Inter", "600 20px Inter", "800 20px 'Inter Tight'", "700 20px 'Inter Tight'", "900 20px 'Inter Tight'", "800 20px Montserrat", "italic 400 20px 'DM Serif Display'", "700 20px Caveat"];
     Promise.all(fams.map((f) => document.fonts.load(f))).then(() => continueRender(h));
   }, [h]);
 };
