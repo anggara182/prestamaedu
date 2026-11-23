@@ -130,7 +130,7 @@ Simpan buat latihan bareng si kecil di rumah 📌""", "#PrestamaEducation #SoalC
     f"""<div class="abs z" style="left:96px;top:200px;width:888px"><div class="eb">4 langkah · geser →</div>
 <h1 class="T" style="font-size:100px;margin-top:22px">Soal cerita? <em>Pahami dulu,</em> baru hitung.</h1></div>
 <div class="card abs z" style="left:96px;width:600px;top:630px;padding:34px 38px"><div style="font:700 21px/1 'Inter Tight';letter-spacing:.07em;text-transform:uppercase;color:#C96F00;margin-bottom:14px">Contoh soal</div><p style="font:500 30px/1.55 Inter">{SOAL}</p></div>
-<div class="abs num gtw" style="left:610px;top:590px;font-size:200px;z-index:12">?</div>
+<div class="abs num gtw" style="left:760px;top:470px;font-size:230px;z-index:12">?</div>
 {fig('w3-nisa-mikir', 560, 700)}""",
     step('01', 'Baca sampai <em>selesai.</em>', 'Jangan langsung berhenti di angka pertama.') + soalcard(535, read=True) + fig('w3-nisa-buku', 560, 520, z=11),
     step('02', 'Tandai angka dan <em>kata kuncinya.</em>') + soalcard(555, marked=True)
