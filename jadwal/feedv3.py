@@ -8,12 +8,15 @@ R = '/home/user/prestamadailypost'
 ASSETS = {  # nama placeholder -> file lokal (relatif R)
     'logo-w': 'assets/logo-white.png', 'logo-c': 'assets/logo-blue-orange.png',
     'bg-kamar': 'char/out-v3/bg-kamar.svg', 'bg-kelas': 'char/out-v3/bg-kelas.svg', 'bg-ruangtamu': 'char/out-v3/bg-ruangtamu.svg',
+    'bg-teras': 'char/out-v3/bg-teras.svg', 'bg-halaman': 'char/out-v3/bg-halaman.svg',
 }
 for f in os.listdir(f'{R}/char/out-v7feedg'):
     if f.endswith('.svg'): ASSETS[f[:-4]] = f'char/out-v7feedg/{f}'
 for f in os.listdir(f'{R}/char/out-v7w3b'):
     if f.startswith('g-scene-'): ASSETS[f[2:-4]] = f'char/out-v7w3b/{f}'
 ASSETS['lineup-bayu'] = 'char/out-v7g/lineup-bayu.svg'
+for f in os.listdir(f'{R}/char/out-w2v2'):
+    if f.endswith('.svg'): ASSETS[f[:-4]] = f'char/out-w2v2/{f}'
 
 INK, GRAY, OR, ORD, BL, BLD, CR = '#1D1D1F', '#6E6E73', '#F39A1E', '#E2620C', '#1F7FC4', '#0F4E86', '#FBF8F3'
 
@@ -62,6 +65,26 @@ h1,h2,h3,p,ul{margin:0;padding:0}
 .wa{display:inline-flex;align-items:center;gap:14px;padding:18px 30px;border-radius:999px;background:#fff;color:#0F4E86;font:800 30px/1 'Inter Tight',sans-serif;box-shadow:0 18px 40px -20px rgba(4,24,60,.5)}
 .wa i{width:40px;height:40px;border-radius:50%;background:#25B35A;display:grid;place-items:center}
 .num{font-family:'Inter Tight',sans-serif;font-weight:900;letter-spacing:-.015em;line-height:.9}
+
+/* ===== v2 (disetujui 18 Nov): tipografi Apple, kata kunci gradasi, tanpa kapsul & tanpa miring ===== */
+.T{letter-spacing:0;line-height:1.05}
+.T em{font:inherit;font-style:normal;-webkit-background-clip:text;background-clip:text;color:transparent}
+.cream .T em{background-image:linear-gradient(95deg,#4FB0F0 0%,#1F7FC4 50%,#0F4E86 100%);color:transparent}
+.orange .T em{background-image:linear-gradient(180deg,#1E78CC 0%,#1259A6 100%);color:transparent}
+.blue .T em{background-image:linear-gradient(180deg,#FFFFFF 30%,#FFE1B0 100%);color:transparent}
+.gtb{background:linear-gradient(95deg,#4FB0F0 0%,#1F7FC4 50%,#0F4E86 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gto{background:linear-gradient(95deg,#FFB547 0%,#F39A1E 45%,#E2620C 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gtw{background:linear-gradient(180deg,#FFFFFF 30%,#FFE1B0 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gtob{background:linear-gradient(180deg,#1E78CC 0%,#1259A6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eb{font:600 24px/1.2 Inter,sans-serif;letter-spacing:-.005em}
+.cream .eb{color:#6E6E73}.blue .eb,.orange .eb{color:#fff;opacity:.85}
+.lead{font:400 28px/1.42 Inter,sans-serif}
+.chip{border-radius:16px}.wa{border-radius:22px}.pin{border-radius:16px;padding:9px 18px 9px 9px}.pin b{border-radius:10px}
+.link{font:600 24px/1.2 Inter,sans-serif}.cream .link{color:#1F7FC4}.blue .link,.orange .link{color:#fff}
+.bgi{position:absolute;inset:-70px;overflow:hidden}
+.bgi img{width:100%;height:100%;object-fit:cover;display:block;filter:blur(26px) saturate(1.2)}
+.grade{position:absolute;inset:0;pointer-events:none}
+.glassl{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(30px) saturate(1.5);backdrop-filter:blur(30px) saturate(1.5);border:1px solid rgba(255,255,255,.85);border-radius:34px;box-shadow:0 30px 60px -34px rgba(15,40,80,.28),inset 0 1px 0 rgba(255,255,255,.95)}
 </style>"""
 
 THEME = {'C': 'cream', 'B': 'blue', 'O': 'orange'}
@@ -88,9 +111,24 @@ def head(th, kicker, pg=''):
     return (f'<div class="hd"><img src="@@{logo}" alt="Logo Prestama Education"><div class="wm"><span class="wm1">PRESTAMA</span>'
             f'<span class="wm2">EDUCATION</span></div><span class="pg">{_h.escape(pg)}</span></div>')
 
-def page(title, th, body, pg='', foot=True, extra_css=''):
+OV = {  # overlay warna di atas set ter-blur (sama dengan feedgen.THEME v2)
+    'O': 'radial-gradient(70% 50% at 10% 0%,rgba(255,200,120,.75),rgba(255,200,120,0) 70%),linear-gradient(180deg,rgba(244,150,28,.95) 0%,rgba(243,146,24,.86) 45%,rgba(236,112,10,.70) 100%)',
+    'B': 'linear-gradient(90deg,rgba(14,70,128,.96) 0%,rgba(20,96,168,.88) 45%,rgba(31,127,196,.66) 100%)',
+}
+PB = ''.join(f'<div class="abs" style="inset:0;-webkit-backdrop-filter:blur({b}px);backdrop-filter:blur({b}px);-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,0) {a}%,#000 {a+20}%);mask-image:linear-gradient(to top,rgba(0,0,0,0) {a}%,#000 {a+20}%)"></div>' for a, b in [(0, 1.1), (20, 2.2), (40, 4.5), (60, 9.0), (80, 18.0)])
+FADE = ','.join(f'rgba(0,0,0,{v}) {i*3.6:.1f}%' for i, v in enumerate([0, .02, .07, .15, .27, .41, .56, .7, .82, .91, .97, 1]))
+def backdrop(th, bg, h=700):
+    """Set ilustrasi ter-blur: penuh + overlay di oranye/biru; di cream hanya bagian bawah, memudar dengan progressive blur."""
+    if not bg: return ''
+    if th in OV:
+        return f'<div class="bgi"><img src="@@bg-{bg}" alt=""></div><div class="abs" style="inset:0;background:{OV[th]}"></div>'
+    return (f'<div class="abs" style="left:0;right:0;bottom:0;height:{h}px;-webkit-mask-image:linear-gradient(180deg,{FADE});mask-image:linear-gradient(180deg,{FADE})">'
+            f'<div class="bgi" style="inset:-40px"><img src="@@bg-{bg}" alt="" style="filter:blur(22px) saturate(1.15)"></div><div class="grade" style="background:rgba(251,248,243,.35)"></div>'
+            f'<div class="abs" style="left:0;right:0;top:0;height:260px;pointer-events:none">{PB}</div></div>')
+
+def page(title, th, body, pg='', foot=True, extra_css='', bg='kamar', bgh=700):
     cls = THEME[th]
-    inner = head(th, '', pg) + body + ('<div class="ft">Langkah Pasti Menuju Prestasi</div>' if foot else '')
+    inner = backdrop(th, bg, bgh) + head(th, '', pg) + body + ('<div class="ft">Langkah Pasti Menuju Prestasi</div>' if foot else '')
     css = CSS.replace('</style>', extra_css + '</style>') if extra_css else CSS
     return f'''<!doctype html>
 <html lang="id">

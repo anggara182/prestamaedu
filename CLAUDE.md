@@ -163,13 +163,17 @@ Aturan teknis:
   tabel/kamus, papan klip, sticky note, sampul buku, tangga, tipografi raksasa. Bentuk yang sama tidak dipakai dua post berturut-turut.
 - Tokoh berdiri sendirian maksimal ±1 dari 4 post; sisanya adegan (meja, berdua, di dalam tile), close-up properti, atau tanpa tokoh.
   Skala tokoh berganti (kecil di samping benda, MCU besar, badan penuh). Satu tokoh tidak tampil besar di dua post berdekatan.
-- Judul lebar penuh 2–3 baris, kata kunci **DM Serif Display italic** (`<em>`), posisi judul bervariasi (atas, tengah, di bawah adegan).
+- Judul lebar penuh 2–3 baris, posisi bervariasi (atas, tengah, di bawah adegan). **Gaya tetap v2** (adrian 23 Nov: "samain lah"): kata kunci `<em>` = gradasi
+  Inter Tight (biru di cream, biru #1E78CC→#1259A6 di oranye, putih→peach di biru), BUKAN serif italic; `.T` line-height 1.05, letter-spacing 0;
+  latar set ilustrasi ter-blur (`page(..., bg='kamar|kelas|ruangtamu|teras|halaman')`: penuh + overlay di oranye/biru, bagian bawah memudar di cream);
+  tanpa kapsul (chip/pin/tombol radius 16–22) dan tanpa elemen miring; penanda mitos = ikon X + teks MITOS seperti W1V2.
 - Lebih banyak latar cream; oranye/biru penuh jadi selingan. Teks kecil di oranye masuk kartu putih (kontras putih di oranye cuma 2,2:1).
-- "Berani sesekali": cap miring, tipografi raksasa, kartu sedikit miring (±2–3°), maksimal ±1 dari 4 post.
+- "Berani sesekali" lewat tipografi/angka raksasa bergradasi, bukan bentuk miring. Maksimal ±1 dari 4 post.
 - Kode: `jadwal/feedv3.py` (bingkai + CSS) dan `jadwal/minggu3.py` (isi per post), adegan baru `char/render-v7-w3b.tsx` → `char/out-v7w3b/`,
   render `python3 jadwal/build_v3.py minggu3`. Motion carousel v3: `python3 src/motion_v3.py video/src/slides-w3.ts <dc.html...>`
   (MotionSlide sekarang memuat DM Serif italic + Caveat). Id aset kanvas: `jadwal/canvas-ids-w3.json`.
 - Versi pertama Minggu 3 (satu template) disimpan di `jadwal/minggu3_v1.py`, tidak dipakai.
+- Minggu 2 versi v2: `jadwal/minggu2v2.py` (aset `char/out-w2v2/`), isi & caption tetap di `posting_plan.py`.
 
 ## Jadwal posting IG (mulai 21 Nov 2026)
 
