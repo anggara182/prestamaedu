@@ -246,24 +246,30 @@ Jawab dengan angkanya di komentar 👇 Setiap anak punya waktu fokus yang berbed
 </div>
 <div class="abs z" style="left:96px;right:96px;top:1150px;display:flex;justify-content:space-between;align-items:center;font:700 32px/1 'Inter Tight';color:#0F4E86">Jawab angkanya di komentar 👇</div>""", pg="Kuis")
 
-# ======================================================================================= 08 · B
-seg = lambda w, c, t, fgc='#fff': f'<div style="flex:{w};height:96px;border-radius:20px;background:{c};display:grid;place-items:center;font:800 28px/1 \'Inter Tight\';color:{fgc}">{t}</div>'
+# ======================================================================================= 08 · B (garis waktu sesi)
+IC_BOOK = '<svg width="54" height="54" viewBox="0 0 24 24"><path d="M3 5.5C5.5 4 9 4 12 6c3-2 6.5-2 9-.5V19c-2.5-1.5-6-1.5-9 .5-3-2-6.5-2-9-.5Z" fill="#1F7FC4"/><path d="M12 6v13.5" stroke="#fff" stroke-width="1.6"/></svg>'
+IC_CUP = '<svg width="44" height="44" viewBox="0 0 24 24"><path d="M5 4h14l-1.6 15.2A2 2 0 0 1 15.4 21H8.6a2 2 0 0 1-2-1.8Z" fill="#fff"/><path d="M6 9h12" stroke="#1F7FC4" stroke-width="1.6"/></svg>'
+def blk(flex, big, small, bg, fg, icon, bs):
+    return (f'<div style="flex:{flex};border-radius:28px;background:{bg};color:{fg};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-shadow:0 22px 40px -24px rgba(4,24,60,.55)">'
+            f'{icon}<span class="num" style="font-size:{bs}px">{big}</span><span style="font:700 22px/1 Inter;opacity:.85">{small}</span></div>')
+JEDA = [('Minum air putih', '1'), ('Peregangan sebentar', '2'), ('Lihat jauh ke luar jendela', '3')]
 single("2026-12-02T12:00", "Belajar 25 menit, jeda 5 menit", "B", """
 Belajar 25 menit, lalu jeda 5 menit ⏱️
 
-Saat jeda: minum, peregangan, atau jalan sebentar. Setelah itu lanjut lagi. Jeda singkat yang teratur membantu anak tetap segar dan fokus lebih lama.
+Saat jeda: minum, peregangan, atau lihat jauh ke luar jendela. Setelah itu lanjut lagi. Jeda singkat yang teratur membantu anak tetap segar dan fokus lebih lama.
 
 Mau coba di sesi belajar nanti sore? Simpan dulu post ini 📌""", "#PrestamaEducation #TipsBelajar #BelajarRutin #LesPrivatJogja", f"""
-<div class="abs z" style="left:84px;top:170px;white-space:nowrap"><span class="num" style="font-size:330px">25</span><span class="num" style="font-size:330px;color:#FFC266">+5</span></div>
-<div class="abs z" style="left:96px;top:520px;width:560px">
-  <h1 class="T" style="font-size:72px">Belajar 25 menit, <em>jeda 5 menit.</em></h1>
-  <p class="lead" style="margin-top:26px;width:500px">Minum, peregangan, lalu lanjut. Fokusnya lebih awet.</p>
+<div class="abs z" style="left:96px;top:200px;width:888px"><div class="eb">Tips belajar</div>
+<h1 class="T" style="font-size:100px;margin-top:22px">Belajar 25 menit, <em>jeda 5 menit.</em></h1></div>
+<div class="abs z" style="left:72px;right:72px;top:540px;height:260px;display:flex;gap:12px">
+  {blk(5, '25', 'menit belajar', '#fff', '#0F4E86', IC_BOOK, 120)}{blk(1.7, '5', 'jeda', '#FFC266', '#0F4E86', IC_CUP, 84)}{blk(5, '25', 'menit belajar', '#fff', '#0F4E86', IC_BOOK, 120)}{blk(1.7, '5', 'jeda', '#FFC266', '#0F4E86', IC_CUP, 84)}
 </div>
-{fig('w3-tari-sorak', 560, 820, bottom=150)}
-<div class="glass abs z" style="left:72px;right:72px;bottom:110px;padding:26px 28px">
-  <div style="display:flex;gap:10px">{seg(5, '#fff', 'Belajar', '#0F4E86')}{seg(1, '#FFC266', 'Jeda', '#0F4E86')}{seg(5, '#fff', 'Belajar', '#0F4E86')}{seg(1, '#FFC266', 'Jeda', '#0F4E86')}</div>
-  <div style="display:flex;justify-content:space-between;margin-top:14px;font:600 22px/1 Inter;opacity:.85"><span>25 menit</span><span>5</span><span>25 menit</span><span>5</span></div>
-</div>""", pg="Tips belajar", foot=False)
+<div class="abs z" style="left:96px;top:826px;font:600 24px/1 Inter;opacity:.85">Dua putaran ≈ 1 jam</div>
+<div class="glass abs z" style="left:72px;width:600px;top:900px;padding:32px 36px">
+  <div style="font:800 32px/1 'Inter Tight';margin-bottom:10px">Saat jeda, coba:</div>
+  {''.join(f'<div style="display:flex;align-items:center;gap:18px;padding:16px 0;border-top:1px solid rgba(255,255,255,.25);font:600 28px/1.2 Inter"><span style="flex:0 0 44px;height:44px;border-radius:50%;background:#FFC266;color:#0F4E86;display:grid;place-items:center;font:800 22px/1 Inter Tight,sans-serif">{e}</span>{t}</div>' for t, e in JEDA)}
+</div>
+{fig('w3-tari-sorak', 640, 560, alt='Tari meregangkan kedua tangan ke atas')}""", pg="", foot=False)
 
 # ======================================================================================= 09 · C (Tantangan, format seri sama dengan #2/#3)
 single("2026-12-02T15:00", "Tantangan #4", "C", """
@@ -274,7 +280,7 @@ Baca kalimatnya baik-baik, lalu tulis jawabanmu (A, B, C, atau D) di kolom komen
 Pembahasan lengkapnya tayang besok di Reels!""", "#PrestamaEducation #TantanganPrestama #TKA2027 #LatihanSoal", f"""
 <div class="abs z" style="left:96px;top:200px;width:480px"><div class="eb">Tantangan Prestama #4</div>
 <h1 class="T" style="font-size:86px;margin-top:22px">Apa arti <em>kata ini?</em></h1></div>
-<div class="tile abs" style="left:600px;top:150px;width:384px;height:336px;background:#FDEBD3"><img src="@@w3-zahra-kaget" alt="Zahra kaget memegang pipi" style="position:absolute;width:150%;left:-96px;top:-10px"></div>
+<div class="tile abs" style="left:600px;top:150px;width:384px;height:336px;background:#FDEBD3"><img src="@@w3-zahra-kaget" alt="Zahra kaget memegang pipi" style="position:absolute;width:132%;left:-62px;top:6px"></div>
 <div class="card abs z" style="left:96px;right:96px;top:540px;padding:40px 44px">
 <div style="font:700 21px/1 'Inter Tight';letter-spacing:.07em;text-transform:uppercase;color:#C96F00;margin-bottom:16px">Bahasa Indonesia SD · Arti kata</div>
 <p style="font:400 31px/1.55 Inter;padding:24px 28px;background:#FBF8F3;border-radius:20px;margin-bottom:26px">Meskipun hujan deras, Bima tetap berangkat ke sekolah. Ia <b>gigih</b> karena tidak mau ketinggalan ujian.</p>
@@ -290,30 +296,25 @@ carousel("2026-12-02T18:30", "Mitos: harus hafal semua rumus", "O", """
 Rumus lebih mudah diingat kalau anak paham dari mana asalnya. Misalnya luas persegi panjang = panjang × lebar, karena kita sebenarnya menghitung banyaknya kotak satuan di dalamnya.
 
 Pernah dengar mitos belajar lainnya? Tulis di komentar, nanti kita bahas 👇""", "#PrestamaEducation #MitosFakta #TipsBelajar #LesPrivatSD", [
-    f"""<div class="abs z" style="left:96px;top:200px"><div class="eb">Mitos atau fakta?</div></div>
-<div class="abs" style="left:60px;right:60px;top:290px;height:620px;border-radius:30px;background:#20473B;border:18px solid #B9844F;box-shadow:0 40px 80px -40px rgba(80,30,0,.7)">
-  <div class="hand" style="position:absolute;left:56px;right:56px;top:70px;font-size:104px;line-height:1.05;color:#F4F1E8">“Anak harus hafal semua rumus.”</div>
-  <div class="hand" style="position:absolute;left:56px;bottom:46px;font-size:40px;color:#F4F1E8;opacity:.7">L = p × l &nbsp;&nbsp; K = 4 × s &nbsp;&nbsp; V = s × s × s</div>
+    f"""<style>.ft{{display:none}}</style><div class="abs z" style="left:96px;top:200px"><div class="eb">Mitos atau fakta?</div></div>
+<div class="abs" style="left:60px;right:60px;top:280px;height:560px;border-radius:30px;background:#20473B;border:18px solid #B9844F;box-shadow:0 40px 80px -40px rgba(80,30,0,.7)">
+  <div class="hand" style="position:absolute;left:56px;right:56px;top:60px;font-size:108px;line-height:1.02;color:#F4F1E8">“Anak harus hafal semua rumus.”</div>
+  <div class="hand" style="position:absolute;left:56px;bottom:40px;font-size:40px;color:#F4F1E8;opacity:.65">L = p × l &nbsp;&nbsp; K = 4 × s &nbsp;&nbsp; V = s × s × s</div>
 </div>
-<div class="abs" style="left:640px;top:820px;z-index:13;transform:rotate(-9deg);padding:18px 36px;border:7px solid #fff;border-radius:18px;color:#fff;font:900 76px/1 'Inter Tight';letter-spacing:.06em;background:rgba(15,78,134,.92)">MITOS</div>
-<style>.ft{{display:none}}</style>{fig('w3-dimas-mikir', 120, 430, z=11)}
-<div class="abs z" style="left:560px;bottom:150px;width:430px;font:700 32px/1.3 'Inter Tight'">Geser untuk faktanya →</div>""",
+<div class="abs" style="left:610px;top:750px;z-index:13;transform:rotate(-9deg);padding:18px 36px;border:7px solid #fff;border-radius:18px;color:#fff;font:900 80px/1 'Inter Tight';letter-spacing:.06em;background:rgba(15,78,134,.94)">MITOS</div>
+{fig('w3-dimas-mikir', 30, 620, z=11, alt='Dimas berpikir di depan papan tulis')}
+<div class="abs z" style="right:80px;bottom:110px"><span class="chip" style="background:#fff;color:#0F4E86;font-size:30px;padding:18px 30px">Geser untuk faktanya →</span></div>""",
     f"""<div class="abs z" style="left:96px;top:200px;width:888px"><div class="eb">Faktanya</div>
 <h1 class="T" style="font-size:84px;margin-top:22px">Rumus lebih nempel kalau <em>paham asalnya.</em></h1></div>
-<div class="card abs z" style="left:72px;right:72px;top:620px;padding:40px 44px;display:flex;gap:36px;align-items:center">
-  <div style="position:relative;padding:0 0 44px 44px"><svg viewBox="0 0 548 364" width="400" height="266">{GRID}</svg>
+<div class="card abs z" style="left:72px;width:620px;top:560px;padding:36px 40px 40px">
+  <div style="position:relative;padding:0 0 44px 44px"><svg viewBox="0 0 548 364" width="490" height="326" style="display:block">{GRID}</svg>
     <span style="position:absolute;left:44px;right:0;bottom:0;text-align:center;font:700 26px Inter;color:#C96F00">panjang = 6</span>
-    <span style="position:absolute;left:-30px;top:110px;transform:rotate(-90deg);font:700 26px Inter;color:#C96F00">lebar = 4</span></div>
-  <div style="font:700 40px/1.35 'Inter Tight'">6 × 4 =<br><span class="em-o" style="font-size:80px">24</span><br><span style="font:500 26px/1.3 Inter;color:#6E6E73">kotak satuan</span></div>
+    <span style="position:absolute;left:-34px;top:146px;transform:rotate(-90deg);font:700 26px Inter;color:#C96F00">lebar = 4</span></div>
+  <div style="margin-top:22px;font:800 46px/1.2 'Inter Tight'">6 × 4 = <span class="em-o">24</span> <span style="font:500 26px Inter;color:#6E6E73">kotak satuan</span></div>
+  <div style="margin-top:22px;padding:20px 24px;border-radius:20px;background:#E3F0FA;font:800 34px/1.2 'Inter Tight';color:#0F4E86">Jadi, luas = panjang × lebar</div>
 </div>
-<div class="card abs z" style="left:72px;width:600px;top:1060px;padding:26px 32px;font:700 38px/1.2 'Inter Tight';color:#0F4E86">Luas = panjang × lebar</div>
-{fig('w3-fajar-tunjuk', 700, 420, z=11)}""",
+{fig('w3-fajar-tunjuk', 600, 760, z=11, alt='Fajar menunjuk ke atas')}""",
 ])
-
-reel("2026-12-03T12:00", "🎬 Bahas Soal #4", "bahas-soal-04", "cover-bs04", """Arti kata sulit harus dicari di kamus? Belum tentu! 👀
-Ini pembahasan Tantangan #4: cari petunjuk di sekitar kata, lalu coba ganti dengan pilihan jawaban.
-
-Jawabanmu kemarin bener nggak? Simpan buat latihan TKA, dan """ + FOLLOW + " materi lainnya.", "#BahasSoal #TKA2027 #LesPrivatSD")
 
 # ======================================================================================= 11 · C (angka besar, tanpa tokoh)
 single("2026-12-03T15:00", "Tidur cukup", "C", """
@@ -399,7 +400,7 @@ Kata baru apa yang si kecil temukan minggu ini? 👇""", "#PrestamaEducation #Ge
 
 # ======================================================================================= 15 · C (carousel Kisi-kisi TKA SMP)
 def icotile(svg, title):
-    return f'<div class="card" style="padding:44px 36px 52px;border-radius:30px"><div style="width:96px;height:96px;border-radius:24px;background:#E3F0FA;display:grid;place-items:center;margin-bottom:22px">{svg}</div><b style="font:800 38px/1.1 \'Inter Tight\'">{title}</b></div>'
+    return f'<div class="card" style="padding:34px 34px 40px;border-radius:30px"><div style="width:96px;height:96px;border-radius:24px;background:#E3F0FA;display:grid;place-items:center;margin-bottom:22px">{svg}</div><b style="font:800 38px/1.1 \'Inter Tight\'">{title}</b></div>'
 I_BIL = '<span style="font:900 40px/1 \'Inter Tight\';color:#1F7FC4">123</span>'
 I_ALJ = '<span style="font:italic 400 50px/1 \'DM Serif Display\';color:#1F7FC4">x+y</span>'
 I_GEO = '<svg width="58" height="58" viewBox="0 0 24 24"><path d="M3 20h18L12 4Z" fill="none" stroke="#1F7FC4" stroke-width="2.4" stroke-linejoin="round"/><path d="M6 20v-3M10 20v-2M14 20v-2M18 20v-3" stroke="#F39A1E" stroke-width="2"/></svg>'
@@ -424,7 +425,8 @@ Acuan: kerangka asesmen TKA SMP 2026 (Pusmendik Kemendikdasmen). Pantau pembarua
 <h1 class="T" style="font-size:100px;margin-top:18px"><em>Matematika</em></h1>
 <p class="lead" style="margin-top:20px">Empat bagian yang diuji:</p></div>
 <div class="abs z" style="left:72px;right:72px;top:560px;display:grid;grid-template-columns:1fr 1fr;gap:22px">
-{icotile(I_BIL, 'Bilangan')}{icotile(I_ALJ, 'Aljabar')}{icotile(I_GEO, 'Geometri &amp; pengukuran')}{icotile(I_DAT, 'Data &amp; peluang')}</div>""",
+{icotile(I_BIL, 'Bilangan')}{icotile(I_ALJ, 'Aljabar')}{icotile(I_GEO, 'Geometri &amp; pengukuran')}{icotile(I_DAT, 'Data &amp; peluang')}</div>
+<div class="abs z" style="left:72px;right:72px;top:1130px;padding:24px 30px;border-radius:26px;background:#FDEBD3;font:600 27px/1.4 Inter;color:#9A5400">Tips: latihan per bagian, mulai dari yang paling belum dikuasai.</div>""",
     f"""<div class="abs z" style="left:96px;top:200px;width:888px"><div class="eb">02 · Mata uji</div>
 <h1 class="T" style="font-size:100px;margin-top:18px"><em>Bahasa Indonesia</em></h1>
 <p class="lead" style="margin-top:20px">Fokusnya kemampuan membaca.</p></div>
@@ -442,20 +444,22 @@ Acuan: kerangka asesmen TKA SMP 2026 (Pusmendik Kemendikdasmen). Pantau pembarua
 
 # ======================================================================================= 16 · B (tangga)
 STEPS = ''.join(f'<rect x="{i * 180}" y="{560 - (i + 1) * 100}" width="{1080 - i * 180}" height="{(i + 1) * 100 + 200}" fill="{["#FBF8F3", "#F6EEDF", "#EFE3CD", "#E8D7BA", "#E0CBA6"][i]}"/><rect x="{i * 180}" y="{560 - (i + 1) * 100}" width="{1080 - i * 180}" height="16" fill="#FFC266"/>' for i in range(5))
+STEPLBL = ''.join(f'<div class="abs" style="left:{i * 180 + 22}px;top:{1350 - 760 + 560 - (i + 1) * 100 + 34}px;font:700 24px/1 \'Inter Tight\';color:#9A7A4E;z-index:6">{t}</div>' for i, t in enumerate(['Mulai', 'Coba', 'Ulang', 'Lancar', 'Bisa!']))
 single("2026-12-05T12:00", "Pelan-pelan tetap melangkah", "B", """
 Pelan-pelan, tetap melangkah 🪜
 
-Setiap anak punya kecepatan belajarnya sendiri. Yang penting terus maju, satu anak tangga demi satu anak tangga.
+Setiap anak punya kecepatan belajarnya sendiri. Mulai, coba, ulang, sampai lancar. Yang penting terus maju, satu anak tangga demi satu anak tangga.
 
 Langkah Pasti Menuju Prestasi ✨""", "#PrestamaEducation #SemangatBelajar #LangkahPastiMenujuPrestasi", f"""
-<div class="abs z" style="left:96px;top:205px;width:888px">
+<div class="abs z" style="left:96px;top:200px;width:888px">
   <div class="eb">Semangat belajar</div>
-  <h1 class="T" style="font-size:108px;margin-top:22px">Pelan-pelan, <em>tetap melangkah.</em></h1>
+  <h1 class="T" style="font-size:104px;margin-top:22px">Pelan-pelan, <em>tetap melangkah.</em></h1>
 </div>
 <svg class="abs" style="left:0;bottom:0" width="1080" height="760" viewBox="0 0 1080 760">{STEPS}</svg>
-<svg class="abs" style="left:900px;top:520px;z-index:6" width="110" height="170" viewBox="0 0 110 170"><rect x="8" y="0" width="8" height="170" rx="4" fill="#0F4E86"/><path d="M16 6 H100 L80 34 L100 62 H16Z" fill="#F39A1E"/><path d="M50 22l4 9 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1Z" fill="#fff"/></svg>
-{fig('lineup-bayu', 158, 440, top=530, z=7, alt='Bayu berdiri di anak tangga')}
-<div class="abs z" style="left:96px;bottom:90px;width:600px;font:600 30px/1.35 Inter;color:#6E6E73">Setiap anak punya kecepatannya sendiri.</div>""", pg="Semangat belajar", foot=False)
+{STEPLBL}
+<svg class="abs" style="left:880px;top:470px;z-index:6" width="120" height="180" viewBox="0 0 120 180"><rect x="8" y="0" width="8" height="180" rx="4" fill="#0F4E86"/><path d="M16 6 H108 L86 36 L108 66 H16Z" fill="#F39A1E"/><path d="M52 24l4 9 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1Z" fill="#fff"/></svg>
+{fig('scene-naik', 10, 560, top=507, z=7, alt='Bayu melangkah naik ke anak tangga berikutnya')}
+<div class="abs z" style="left:400px;top:1130px;width:600px;font:600 30px/1.35 Inter;color:#6E6E73">Setiap anak punya kecepatannya sendiri.</div>""", pg="", foot=False)
 
 # ======================================================================================= 17 · C (kartu level naik)
 def lvl(x, y, n, soal, done=False, r=0):

@@ -88,6 +88,11 @@ const SCENES: Record<string, { vb: string; node: React.ReactNode }> = {
       </>
     ),
   },
+  // Post 16: Bayu melangkah naik satu anak tangga (badan penuh, kaki kanan terangkat).
+  naik: {
+    vb: "-360 -1250 720 1290",
+    node: at(0, 0, "sd-bayu", { expr: "senyum", footA: [-40, 0], footB: [120, -230], handA: [-190, -560], handB: [220, -960], gaze: [0.5, -0.3], turn: 0.2, head: { tilt: 5 } }),
+  },
   // Post 5: Nisa memegang lembar latihan bercentang, bangga dengan usahanya.
   puji: {
     vb: "-340 -1150 680 1150",

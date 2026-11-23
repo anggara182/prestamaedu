@@ -67,13 +67,13 @@ h1,h2,h3,p,ul{margin:0;padding:0}
 THEME = {'C': 'cream', 'B': 'blue', 'O': 'orange'}
 VB = {'KID': (680, 800), 'ADU': (760, 860), 'TALL': (720, 900), 'TALL2': (760, 950)}
 FIGVB = {  # rasio lebar/tinggi tiap figur (dari video/src/rigv7/figs.tsx)
-    'lineup-bayu': (660, 1300), 'w3-tari-sorak': VB['TALL'], 'w3-zahra-lambai': VB['TALL'], 'w3-fajar-tunjuk': VB['TALL2'],
+    'lineup-bayu': (660, 1300), 'scene-naik': (720, 1290), 'w3-tari-sorak': VB['TALL'], 'w3-zahra-lambai': VB['TALL'], 'w3-fajar-tunjuk': VB['TALL2'],
 }
 
 def fw(name, h):
     """Lebar tampil figur untuk tinggi h."""
     if name.startswith('scene-'):
-        w, hh = (680, 1150) if name == 'scene-puji' else (1360, 858)
+        w, hh = {'scene-puji': (680, 1150), 'scene-naik': (720, 1290)}.get(name, (1360, 858))
     else:
         w, hh = FIGVB.get(name, VB['ADU'] if ('laila' in name or 'dinda' in name) else VB['KID'])
     return round(h * w / hh)
