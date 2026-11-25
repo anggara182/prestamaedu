@@ -1,6 +1,6 @@
-# Jadwal Minggu 3 · versi ulang 23 Nov (29 Nov – 6 Des 2026) · IG @prestamaedu.id
+# Jadwal Minggu 3 · terjadwal di Repliz 25 Nov (29 Nov – 6 Des 2026) · IG @prestamaedu.id
 
-Tema: membaca & memahami soal. 3× sehari 12.00 · 15.00 · 18.30 WIB. Board: canvas page "Minggu 3", file `output/posting/W3-*.jpg`.
+Tema: membaca & memahami soal. 3× sehari 12.00 · 15.00 · 18.30 WIB. Board: canvas page "Minggu 3" (gaya v2), carousel = video motion.
 
 ## 01 · 2026-11-29 15:00 · Single · Tanya bagian yang bikin bingung · oranye
 
@@ -94,7 +94,7 @@ Jawab dengan angkanya di komentar 👇 Setiap anak punya waktu fokus yang berbed
 
 Belajar 25 menit, lalu jeda 5 menit ⏱️
 
-Saat jeda: minum, peregangan, atau jalan sebentar. Setelah itu lanjut lagi. Jeda singkat yang teratur membantu anak tetap segar dan fokus lebih lama.
+Saat jeda: minum, peregangan, atau lihat jauh ke luar jendela. Setelah itu lanjut lagi. Jeda singkat yang teratur membantu anak tetap segar dan fokus lebih lama.
 
 Mau coba di sesi belajar nanti sore? Simpan dulu post ini 📌
 
@@ -193,7 +193,7 @@ Acuan: kerangka asesmen TKA SMP 2026 (Pusmendik Kemendikdasmen). Pantau pembarua
 
 Pelan-pelan, tetap melangkah 🪜
 
-Setiap anak punya kecepatan belajarnya sendiri. Yang penting terus maju, satu anak tangga demi satu anak tangga.
+Setiap anak punya kecepatan belajarnya sendiri. Mulai, coba, ulang, sampai lancar. Yang penting terus maju, satu anak tangga demi satu anak tangga.
 
 Langkah Pasti Menuju Prestasi ✨
 

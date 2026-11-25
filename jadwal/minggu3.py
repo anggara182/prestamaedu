@@ -316,6 +316,11 @@ Pernah dengar mitos belajar lainnya? Tulis di komentar, nanti kita bahas 👇"""
 {fig('w3-fajar-tunjuk', 600, 760, z=11, alt='Fajar menunjuk ke atas')}""",
 ])
 
+reel("2026-12-03T12:00", "🎬 Bahas Soal #4", "bahas-soal-04", "cover-bs04", """Arti kata sulit harus dicari di kamus? Belum tentu! 👀
+Ini pembahasan Tantangan #4: cari petunjuk di sekitar kata, lalu coba ganti dengan pilihan jawaban.
+
+Jawabanmu kemarin bener nggak? Simpan buat latihan TKA, dan """ + FOLLOW + " materi lainnya.", "#BahasSoal #TKA2027 #LesPrivatSD")
+
 # ======================================================================================= 11 · C (angka besar, tanpa tokoh)
 single("2026-12-03T15:00", "Tidur cukup", "C", """
 Anak usia 6–12 tahun dianjurkan tidur 9–12 jam setiap hari 😴
