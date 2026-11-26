@@ -158,3 +158,61 @@ add(4, 2, 'tentor', 'E Komik tentor', 'O', KM + f"""
 <div class="km-b" style="left:110px;top:330px;width:330px">“Bagian ini yang bikin bingung, Kak.”</div>
 <div class="km-b" style="left:620px;top:740px;width:340px;background:#E3F0FA">“Yuk, kita urai pelan-pelan.”</div>
 {panel(72, 876, 936, 330, '#fff', '2', '<div style="position:absolute;left:50px;top:80px;font:800 40px/1.25 Inter Tight,sans-serif;color:#1D1D1F">Tentor datang ke rumah di Jogja,<br>atau online dari luar Jogja.</div><div style="position:absolute;left:50px;bottom:40px;font:800 34px/1 Inter Tight,sans-serif;color:#E2620C">WA 0857-2926-9143</div>')}""", bg=None, foot=False)
+
+# ============================================================ OBJEK SEKOLAH (adrian 26 Nov: "tambahin objek anak sekolah ... biar ga avatar doang")
+from props import P
+EXTRA = {
+    'X00-semangat': P('tumpukan', 96, 1010, 330) + P('pensil', 120, 960, 300, rot=-6, z=7),
+    'X01-coret': P('pensil', 540, 1110, 460, rot=-14) + P('penghapus', 860, 1010, 150, rot=10) + P('stabilo', 96, 1110, 260, rot=6),
+    'X02-tentor': P('bukutulis', 880, 200, 130, rot=10, z=12) + P('pensil', 640, 770, 320, rot=-8, z=12),
+    'X10-semangat': P('krayon', 80, 1030, 230, rot=-6) + P('pensil', 300, 1180, 300, rot=-8, z=7),
+    'X11-coret': P('pensil', 330, 600, 420, rot=18, z=12) + P('penghapus', 880, 600, 140, rot=-12, z=12),
+    'X12-tentor': P('tumpukan', 80, 960, 360) + P('weker', 340, 1010, 150, jam=(16, 0), z=7),
+    'X20-semangat': P('pensil', 110, 1130, 330, rot=-6, z=12) + P('rautan', 470, 1120, 90, rot=8, z=12) + P('klip', 860, 160, 60, rot=12),
+    'X21-coret': P('pensil', 560, 460, 360, rot=28, z=12) + P('klip', 100, 430, 56, z=12) + P('stabilo', 720, 1090, 260, rot=-10),
+    'X22-tentor': P('krayon', 110, 990, 220, rot=-6, z=12) + P('pensil', 360, 1180, 300, rot=4, z=12),
+    'X30-semangat': P('tempatpensil', 80, 1010, 380, z=7) + P('weker', 470, 1000, 150, jam=(19, 30), z=7),
+    'X31-coret': P('pensil', 560, 1195, 380, rot=-8, z=12) + P('penghapus', 380, 1215, 130, rot=6, z=12),
+    'X32-tentor': P('bukutulis', 860, 430, 130, rot=10, z=4),
+    'X40-semangat': P('weker', 372, 590, 110, jam=(21, 0)) + P('tumpukan', 300, 650, 180) + P('bukuterbuka', 132, 1010, 300) + P('pensil', 440, 1090, 200, rot=-20, z=7),
+    'X41-coret': P('pensil', 800, 600, 180, rot=-24, z=13),
+}
+def _inject(h, extra):
+    i = h.rindex('</div>\n</x-dc>')
+    return h[:i] + extra + h[i:]
+BOARDS[:] = [(n, _inject(h, EXTRA[n]) if n in EXTRA else h, r, c) for n, h, r, c in BOARDS]
+
+# ============================================================ F · FLAT-LAY (meja belajar dari atas, objek jadi tokoh utama)
+DIR.append('F · Flat-lay meja belajar')
+FL = """<style>
+.desk{position:absolute;inset:0;background:linear-gradient(135deg,#EBCFA6,#D9B183);}
+.desk::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(8deg,rgba(150,95,40,.07) 0 3px,transparent 3px 46px),repeating-linear-gradient(-4deg,rgba(255,255,255,.06) 0 2px,transparent 2px 70px)}
+.sheet{position:absolute;background:#FFFDF8;box-shadow:0 30px 50px -24px rgba(80,45,10,.5);color:#1D1D1F}
+</style>"""
+def addF(colix, name, title, body):
+    BOARDS.append((f'X5{colix}-{name}', page(title, 'C', FL + '<div class="desk"></div>' + body, bg=None, foot=False), 5, colix))
+addF(0, 'semangat', 'F Flatlay semangat', f"""
+<div class="sheet" style="left:150px;top:230px;width:640px;height:760px;padding:64px 60px;transform:rotate(-2deg);z-index:5">
+  <div style="font:600 24px/1 Inter;color:#6E6E73">Catatan malam ini</div>
+  <h1 class="T" style="font-size:96px;font-weight:800;margin-top:20px">Belum bisa semua? <em>Wajar.</em></h1>
+  <div class="hand" style="margin-top:40px;font-size:52px;line-height:1.35">☑ Bab 1 · Pecahan<br>☐ Bab 2 · besok saja</div>
+</div>
+{P('pensil', 600, 1010, 420, rot=-24, z=8)}{P('penghapus', 840, 860, 150, rot=18)}{P('rautan', 880, 1100, 110, rot=-12)}
+{P('tumpukan', 650, 140, 360, rot=6, z=4)}{P('weker', 60, 1020, 210, jam=(21, 0), rot=-8)}{P('botol', 900, 420, 120, rot=14)}
+{P('sticky', 300, 1060, 230, rot=6, teks='semangat!', z=9)}""")
+addF(1, 'coret', 'F Flatlay coret', f"""
+<div class="sheet" style="left:120px;top:250px;width:700px;height:860px;padding:56px 56px;transform:rotate(1.5deg);z-index:5">
+  <div style="display:flex;justify-content:space-between;font:600 22px/1 Inter;color:#6E6E73"><span>Latihan IPS</span><span>Nama: ............</span></div>
+  <h1 class="T" style="font-size:80px;font-weight:800;margin-top:30px">Coret dulu yang <em>jelas salah.</em></h1>
+  <div style="margin-top:36px;font:600 30px/1.4 Inter">Ibu kota Provinsi Jawa Tengah adalah …</div>
+  <div style="margin-top:20px;font:500 34px/1.9 Inter"><div><s style="text-decoration-color:#E2620C;text-decoration-thickness:5px;color:#9C958A">A. Surabaya</s></div><div style="color:#0F4E86;font-weight:700">B. Semarang ✓</div><div><s style="text-decoration-color:#E2620C;text-decoration-thickness:5px;color:#9C958A">C. Bandung</s></div><div>D. Surakarta</div></div>
+</div>
+{P('pensil', 560, 760, 440, rot=-38, z=8)}{P('penggaris', 40, 1150, 560, rot=-4)}{P('kalkulator', 840, 140, 180, rot=12)}
+{P('stabilo', 760, 1110, 280, rot=20)}{P('penghapus', 880, 640, 150, rot=-14)}{P('klip', 760, 230, 60, rot=8, z=9)}""")
+addF(2, 'tentor', 'F Flatlay tentor', f"""
+<div class="sheet" style="left:110px;top:200px;width:560px;height:520px;padding:20px 20px 90px;transform:rotate(-3deg);z-index:5"><img src="@@scene-temani" alt="Kak Laila menemani Fajar belajar malam" style="width:100%;display:block"><div class="hand" style="position:absolute;left:30px;bottom:24px;font-size:42px">jelang ujian, ada temannya ✏️</div></div>
+<div class="sheet" style="left:420px;top:720px;width:560px;height:440px;padding:46px 48px;transform:rotate(2deg);z-index:6;border-radius:6px">
+  <h1 class="T" style="font-size:64px;font-weight:800">Les privat <em>SD &amp; SMP</em></h1>
+  <div style="margin-top:24px;font:600 28px/1.6 Inter">Ke rumah: Kota Jogja &amp; sekitarnya<br>Online: dari luar Jogja</div>
+  <div style="margin-top:20px;font:800 34px/1 'Inter Tight';color:#E2620C">WA 0857-2926-9143</div></div>
+{P('tas', 740, 130, 260, rot=10)}{P('tempatpensil', 40, 820, 340, rot=-10)}{P('bukutulis', 90, 1060, 200, rot=8)}{P('weker', 820, 1170, 150, jam=(16, 0), rot=-10)}{P('pensil', 300, 1180, 320, rot=-6, z=8)}""")
