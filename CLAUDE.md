@@ -174,6 +174,9 @@ Aturan teknis:
   (MotionSlide sekarang memuat DM Serif italic + Caveat). Id aset kanvas: `jadwal/canvas-ids-w3.json`.
 - Versi pertama Minggu 3 (satu template) disimpan di `jadwal/minggu3_v1.py`, tidak dipakai.
 - **Minggu 4 (7–13 Des)** ada di kanvas terpisah "Prestama Minggu 4" (https://claude.ai/artifact/JcidXqdvzUCXxSRu3b16bS) supaya kanvas lama tidak berat. Sumber `jadwal/minggu4.py`, adegan `char/render-v7-w4.tsx` → `char/out-v7w4/`, id aset kanvas baru `jadwal/canvas-ids-w4.json`, draf jadwal `jadwal/JADWAL-MINGGU4.md`.
+- **Objek sekolah** (`jadwal/props.py`, 40 objek SVG: alat tulis, buku, tas, kalkulator, jangka, busur, globe, piala, kotak bekal, dll., cahaya dari kiri seperti karakter v7). Pakai `P('nama', x, y, w, rot)`.
+  **Tidak semua post diberi objek** (adrian 26 Nov: "sesuaiin aja"): tambahkan hanya kalau objeknya relevan dengan isi post (mis. alat tulis di tips ujian, jam di jadwal); post layanan/kutipan boleh tanpa objek.
+- Eksplorasi Minggu 4 (page "Eksplorasi"): adrian suka arah **C Buku catatan, D Widget, E Komik, F Flat-lay**; A Editorial dan B Poster tidak dilanjutkan. Eksplorasi lanjutan dari keempat arah itu.
 - Minggu 2 versi v2: `jadwal/minggu2v2.py` (aset `char/out-w2v2/`), isi & caption tetap di `posting_plan.py`.
 
 ## Jadwal posting IG (mulai 21 Nov 2026)
