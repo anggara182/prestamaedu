@@ -15,6 +15,8 @@ for f in os.listdir(f'{R}/char/out-v7feedg'):
 for f in os.listdir(f'{R}/char/out-v7w3b'):
     if f.startswith('g-scene-'): ASSETS[f[2:-4]] = f'char/out-v7w3b/{f}'
 ASSETS['lineup-bayu'] = 'char/out-v7g/lineup-bayu.svg'
+for f in os.listdir(f'{R}/char/out-v7w4'):
+    if f.startswith('g-scene-'): ASSETS[f[2:-4]] = f'char/out-v7w4/{f}'
 for f in os.listdir(f'{R}/char/out-w2v2'):
     if f.endswith('.svg'): ASSETS[f[:-4]] = f'char/out-w2v2/{f}'
 

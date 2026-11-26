@@ -173,6 +173,7 @@ Aturan teknis:
   render `python3 jadwal/build_v3.py minggu3`. Motion carousel v3: `python3 src/motion_v3.py video/src/slides-w3.ts <dc.html...>`
   (MotionSlide sekarang memuat DM Serif italic + Caveat). Id aset kanvas: `jadwal/canvas-ids-w3.json`.
 - Versi pertama Minggu 3 (satu template) disimpan di `jadwal/minggu3_v1.py`, tidak dipakai.
+- **Minggu 4 (7–13 Des)** ada di kanvas terpisah "Prestama Minggu 4" (https://claude.ai/artifact/JcidXqdvzUCXxSRu3b16bS) supaya kanvas lama tidak berat. Sumber `jadwal/minggu4.py`, adegan `char/render-v7-w4.tsx` → `char/out-v7w4/`, id aset kanvas baru `jadwal/canvas-ids-w4.json`, draf jadwal `jadwal/JADWAL-MINGGU4.md`.
 - Minggu 2 versi v2: `jadwal/minggu2v2.py` (aset `char/out-w2v2/`), isi & caption tetap di `posting_plan.py`.
 
 ## Jadwal posting IG (mulai 21 Nov 2026)
