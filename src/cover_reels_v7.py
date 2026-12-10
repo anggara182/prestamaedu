@@ -24,6 +24,9 @@ covers={
  'cover-bs02':cover('B','BAHAS SOAL #2','TKA SD · Bahasa Indonesia','Gagasan utama <em>di mana?</em>',[('sd-aisyah-book-med',250,150,820)]),
  'cover-bs03':cover('B','BAHAS SOAL #3','TKA SD · Soal cerita','Ada “sisa”, <em>pasti dikurangi?</em>',[('sd-dimas-think-med',250,150,820)],140),
  'cover-tn01':cover('O','TIPS NGAJAR #1','Tips ngajar di rumah','3 langkah <em>soal cerita</em>',[('tentor-dinda-point-med',40,150,880),('sd-bayu-book-med',520,150,700)]),
+ 'cover-tn02':cover('O','TIPS NGAJAR #2','Tips ngajar di rumah','Anak susah <em>diajak baca?</em>',[('sd-aisyah-book-med',250,150,820)]),
+ 'cover-bs04':cover('B','BAHAS SOAL #4','TKA SD · Bahasa Indonesia','Arti kata <em>tanpa kamus?</em>',[('sd-rendi-think-med',250,150,820)]),
+ 'cover-tk02':cover('W','TRIK KILAT #2','Trik kilat · Matematika SD','Kali 11 <em>tanpa coret!</em>',[('sd-tari-cheer-med',230,150,860)]),
  'cover-tk01':cover('W','TRIK KILAT #1','Trik kilat · Matematika SD','Perkalian 9 <em>pakai jari!</em>',[('sd-tari-cheer-med',230,150,860)]),
 }
 

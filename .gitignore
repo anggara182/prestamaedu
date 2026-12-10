@@ -13,3 +13,5 @@ char/out-v4/
 char/out-v5/
 char/shape/out/
 char/styles6/pixsrc.*
+__pycache__/
+*.pyc

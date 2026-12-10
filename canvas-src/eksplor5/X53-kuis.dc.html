@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>F Flatlay kuis</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=Caveat:wght@500;700&amp;family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@400;500;600;700;800;900&amp;family=Montserrat:wght@800&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0}
+h1,h2,h3,p,ul{margin:0;padding:0}
+.slide{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased}
+.cream{background:radial-gradient(60% 42% at 100% 0%,rgba(243,154,30,.16),rgba(243,154,30,0) 70%),radial-gradient(60% 45% at 0% 100%,rgba(31,127,196,.12),rgba(31,127,196,0) 70%),linear-gradient(180deg,#FDFBF7,#F6F1E8);color:#1D1D1F}
+.blue{background:radial-gradient(120% 90% at 85% 0%,#3497DC 0%,#1F7FC4 52%,#145E9E 100%);color:#fff}
+.orange{background:radial-gradient(120% 90% at 85% 8%,#F8B04A 0%,#F39A1E 55%,#E8860C 100%);color:#fff}
+.slide::after{content:'';position:absolute;inset:0;z-index:30;pointer-events:none;opacity:.16;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+.hd{position:absolute;top:70px;left:96px;right:96px;display:flex;align-items:center;gap:14px;z-index:20}
+.hd img{height:52px}
+.wm{display:flex;flex-direction:column;font-family:Montserrat,sans-serif;font-weight:800;line-height:.92;letter-spacing:.01em}
+.wm1{font-size:27px}.wm2{font-size:21.8px;letter-spacing:.035em}
+.cream .wm1{color:#F39A1E}.cream .wm2{color:#1F7FC4}.blue .wm,.orange .wm{color:#fff}
+.pg{margin-left:auto;font:600 22px/1 'Inter Tight',sans-serif;opacity:.65}
+.ft{position:absolute;left:96px;bottom:62px;font:500 20px/1 'Inter Tight',sans-serif;opacity:.6;z-index:20}
+.abs{position:absolute}.z{z-index:10}
+.eb{font:600 28px/1.2 'Inter Tight',sans-serif;letter-spacing:-.005em}
+.cream .eb{color:#C96F00}.blue .eb{color:#FFC266}.orange .eb{color:#fff;opacity:.95}
+.T{font-family:'Inter Tight',sans-serif;font-weight:800;letter-spacing:-.015em;line-height:1.02;text-wrap:balance}
+.T em{font:italic 400 1.06em/1 'DM Serif Display',serif;letter-spacing:0}
+.cream .T em{color:#1F7FC4}.blue .T em{color:#FFC266}.orange .T em{color:#0F4E86}
+.em-o{font-style:normal;background:linear-gradient(95deg,#FFB547 0%,#F39A1E 45%,#E2620C 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font:400 30px/1.42 Inter,sans-serif;letter-spacing:-.01em;text-wrap:pretty}
+.cream .lead{color:#6E6E73}.blue .lead{color:rgba(255,255,255,.9)}.orange .lead{color:#fff}
+.card{background:#fff;border-radius:32px;box-shadow:0 26px 60px -30px rgba(29,29,31,.28);color:#1D1D1F}
+.glass{background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(30px) saturate(1.6);backdrop-filter:blur(30px) saturate(1.6);border:1px solid rgba(255,255,255,.32);border-radius:32px;box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+.tile{border-radius:36px;overflow:hidden;box-shadow:0 30px 70px -40px rgba(29,29,31,.45)}
+.tile img{display:block;width:100%}
+.pin{position:absolute;display:flex;align-items:center;gap:10px;padding:9px 20px 9px 9px;border-radius:999px;background:#fff;box-shadow:0 10px 24px rgba(29,29,31,.16);font:700 24px/1 'Inter Tight',sans-serif;letter-spacing:-.01em;color:#1D1D1F;white-space:nowrap;z-index:12}
+.pin b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#F39A1E;color:#fff;font:800 19px/1 'Inter Tight',sans-serif}
+.bub{position:absolute;padding:22px 30px;border-radius:30px;background:#fff;color:#1D1D1F;font:700 32px/1.2 'Inter Tight',sans-serif;letter-spacing:-.01em;box-shadow:0 18px 40px -18px rgba(29,29,31,.35);z-index:12}
+.bub::after{content:'';position:absolute;width:30px;height:30px;background:inherit;transform:rotate(45deg);border-radius:4px}
+.bub.bl::after{left:46px;bottom:-12px}.bub.br::after{right:46px;bottom:-12px}
+.hand{font-family:Caveat,cursive;font-weight:700}
+.fg{position:absolute;display:block}
+.cream .fg{filter:drop-shadow(0 24px 40px rgba(16,28,58,.18))}
+.orange .fg{filter:drop-shadow(0 28px 50px rgba(140,60,0,.30))}
+.blue .fg{filter:drop-shadow(0 28px 50px rgba(4,24,60,.34))}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:999px;font:700 24px/1 'Inter Tight',sans-serif;white-space:nowrap}
+.wa{display:inline-flex;align-items:center;gap:14px;padding:18px 30px;border-radius:999px;background:#fff;color:#0F4E86;font:800 30px/1 'Inter Tight',sans-serif;box-shadow:0 18px 40px -20px rgba(4,24,60,.5)}
+.wa i{width:40px;height:40px;border-radius:50%;background:#25B35A;display:grid;place-items:center}
+.num{font-family:'Inter Tight',sans-serif;font-weight:900;letter-spacing:-.015em;line-height:.9}
+
+/* ===== v2 (disetujui 18 Nov): tipografi Apple, kata kunci gradasi, tanpa kapsul & tanpa miring ===== */
+.T{letter-spacing:0;line-height:1.05}
+.T em{font:inherit;font-style:normal;-webkit-background-clip:text;background-clip:text;color:transparent}
+.cream .T em{background-image:linear-gradient(95deg,#4FB0F0 0%,#1F7FC4 50%,#0F4E86 100%);color:transparent}
+.orange .T em{background-image:linear-gradient(180deg,#1E78CC 0%,#1259A6 100%);color:transparent}
+.blue .T em{background-image:linear-gradient(180deg,#FFFFFF 30%,#FFE1B0 100%);color:transparent}
+.gtb{background:linear-gradient(95deg,#4FB0F0 0%,#1F7FC4 50%,#0F4E86 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gto{background:linear-gradient(95deg,#FFB547 0%,#F39A1E 45%,#E2620C 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gtw{background:linear-gradient(180deg,#FFFFFF 30%,#FFE1B0 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gtob{background:linear-gradient(180deg,#1E78CC 0%,#1259A6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eb{font:600 24px/1.2 Inter,sans-serif;letter-spacing:-.005em}
+.cream .eb{color:#6E6E73}.blue .eb,.orange .eb{color:#fff;opacity:.85}
+.lead{font:400 28px/1.42 Inter,sans-serif}
+.chip{border-radius:16px}.wa{border-radius:22px}.pin{border-radius:16px;padding:9px 18px 9px 9px}.pin b{border-radius:10px}
+.link{font:600 24px/1.2 Inter,sans-serif}.cream .link{color:#1F7FC4}.blue .link,.orange .link{color:#fff}
+.bgi{position:absolute;inset:-70px;overflow:hidden}
+.bgi img{width:100%;height:100%;object-fit:cover;display:block;filter:blur(26px) saturate(1.2)}
+.grade{position:absolute;inset:0;pointer-events:none}
+.glassl{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(30px) saturate(1.5);backdrop-filter:blur(30px) saturate(1.5);border:1px solid rgba(255,255,255,.85);border-radius:34px;box-shadow:0 30px 60px -34px rgba(15,40,80,.28),inset 0 1px 0 rgba(255,255,255,.95)}
+</style></helmet>
+<div class="slide cream">
+<div class="hd"><img src="@@logo-c" alt="Logo Prestama Education"><div class="wm"><span class="wm1">PRESTAMA</span><span class="wm2">EDUCATION</span></div><span class="pg"></span></div><style>
+.desk{position:absolute;inset:0;background:linear-gradient(135deg,#EBCFA6,#D9B183);}
+.desk::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(8deg,rgba(150,95,40,.07) 0 3px,transparent 3px 46px),repeating-linear-gradient(-4deg,rgba(255,255,255,.06) 0 2px,transparent 2px 70px)}
+.sheet{position:absolute;background:#FFFDF8;box-shadow:0 30px 50px -24px rgba(80,45,10,.5);color:#1D1D1F}
+</style><div class="desk"></div>
+<div class="sheet" style="left:120px;top:200px;width:840px;height:360px;padding:46px 48px;transform:rotate(-1.5deg);z-index:5"><div style="font:600 24px/1 Inter;color:#6E6E73">Kuis orang tua</div><h1 class="T" style="font-size:84px;font-weight:800;margin-top:16px">Mapel paling bikin <em>deg-degan?</em></h1></div>
+<svg class="prop" role="img" aria-label="buku" viewBox="0 0 248 330" width="210" height="279" style="position:absolute;transform:rotate(-8deg);left:90px;top:640px;z-index:6;filter:drop-shadow(0 18px 22px rgba(29,29,31,.18))"><defs>
+<linearGradient id="pp-yel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD66B"/><stop offset=".5" stop-color="#F7AE2B"/><stop offset="1" stop-color="#DE8A10"/></linearGradient>
+<linearGradient id="pp-wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9C08A"/><stop offset="1" stop-color="#F6DDB5"/></linearGradient>
+<linearGradient id="pp-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2F4F7"/><stop offset=".5" stop-color="#B9C0CA"/><stop offset="1" stop-color="#8E97A3"/></linearGradient>
+<linearGradient id="pp-pink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC2CE"/><stop offset="1" stop-color="#EE8EA2"/></linearGradient>
+<linearGradient id="pp-ruler" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE3FA" stop-opacity=".95"/><stop offset="1" stop-color="#7CC0EE" stop-opacity=".95"/></linearGradient>
+<linearGradient id="pp-blue" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3C97DA"/><stop offset="1" stop-color="#17649C"/></linearGradient>
+<linearGradient id="pp-orange" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFB547"/><stop offset="1" stop-color="#E2700C"/></linearGradient>
+<linearGradient id="pp-green" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#48C987"/><stop offset="1" stop-color="#1F8F55"/></linearGradient>
+<linearGradient id="pp-page" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFDF7"/><stop offset="1" stop-color="#EFE6D6"/></linearGradient>
+<linearGradient id="pp-dark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A4250"/><stop offset="1" stop-color="#1E232C"/></linearGradient>
+</defs><rect x="20" y="10" width="226" height="316" rx="10" fill="url(#pp-page)"/><linearGradient id="bkblue" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3C97DA"/><stop offset="1" stop-color="#17649C"/></linearGradient><rect x="0" y="0" width="236" height="320" rx="12" fill="url(#bkblue)"/><rect x="0" y="0" width="34" height="320" rx="10" fill="#17649C" opacity=".55"/><text x="128" y="120" text-anchor="middle" font-family="Inter Tight" font-weight="800" font-size="30" fill="#fff">1 · MTK</text></svg><svg class="prop" role="img" aria-label="buku" viewBox="0 0 248 330" width="210" height="279" style="position:absolute;transform:rotate(4deg);left:330px;top:620px;z-index:6;filter:drop-shadow(0 18px 22px rgba(29,29,31,.18))"><defs>
+<linearGradient id="pp-yel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD66B"/><stop offset=".5" stop-color="#F7AE2B"/><stop offset="1" stop-color="#DE8A10"/></linearGradient>
+<linearGradient id="pp-wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9C08A"/><stop offset="1" stop-color="#F6DDB5"/></linearGradient>
+<linearGradient id="pp-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2F4F7"/><stop offset=".5" stop-color="#B9C0CA"/><stop offset="1" stop-color="#8E97A3"/></linearGradient>
+<linearGradient id="pp-pink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC2CE"/><stop offset="1" stop-color="#EE8EA2"/></linearGradient>
+<linearGradient id="pp-ruler" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE3FA" stop-opacity=".95"/><stop offset="1" stop-color="#7CC0EE" stop-opacity=".95"/></linearGradient>
+<linearGradient id="pp-blue" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3C97DA"/><stop offset="1" stop-color="#17649C"/></linearGradient>
+<linearGradient id="pp-orange" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFB547"/><stop offset="1" stop-color="#E2700C"/></linearGradient>
+<linearGradient id="pp-green" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#48C987"/><stop offset="1" stop-color="#1F8F55"/></linearGradient>
+<linearGradient id="pp-page" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFDF7"/><stop offset="1" stop-color="#EFE6D6"/></linearGradient>
+<linearGradient id="pp-dark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A4250"/><stop offset="1" stop-color="#1E232C"/></linearGradient>
+</defs><rect x="20" y="10" width="226" height="316" rx="10" fill="url(#pp-page)"/><linearGradient id="bkgreen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#48C987"/><stop offset="1" stop-color="#1F8F55"/></linearGradient><rect x="0" y="0" width="236" height="320" rx="12" fill="url(#bkgreen)"/><rect x="0" y="0" width="34" height="320" rx="10" fill="#1F8F55" opacity=".55"/><text x="128" y="120" text-anchor="middle" font-family="Inter Tight" font-weight="800" font-size="30" fill="#fff">2 · IPA</text></svg><svg class="prop" role="img" aria-label="buku" viewBox="0 0 248 330" width="210" height="279" style="position:absolute;transform:rotate(-3deg);left:570px;top:650px;z-index:6;filter:drop-shadow(0 18px 22px rgba(29,29,31,.18))"><defs>
+<linearGradient id="pp-yel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD66B"/><stop offset=".5" stop-color="#F7AE2B"/><stop offset="1" stop-color="#DE8A10"/></linearGradient>
+<linearGradient id="pp-wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9C08A"/><stop offset="1" stop-color="#F6DDB5"/></linearGradient>
+<linearGradient id="pp-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2F4F7"/><stop offset=".5" stop-color="#B9C0CA"/><stop offset="1" stop-color="#8E97A3"/></linearGradient>
+<linearGradient id="pp-pink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC2CE"/><stop offset="1" stop-color="#EE8EA2"/></linearGradient>
+<linearGradient id="pp-ruler" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE3FA" stop-opacity=".95"/><stop offset="1" stop-color="#7CC0EE" stop-opacity=".95"/></linearGradient>
+<linearGradient id="pp-blue" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3C97DA"/><stop offset="1" stop-color="#17649C"/></linearGradient>
+<linearGradient id="pp-orange" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFB547"/><stop offset="1" stop-color="#E2700C"/></linearGradient>
+<linearGradient id="pp-green" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#48C987"/><stop offset="1" stop-color="#1F8F55"/></linearGradient>
+<linearGradient id="pp-page" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFDF7"/><stop offset="1" stop-color="#EFE6D6"/></linearGradient>
+<linearGradient id="pp-dark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A4250"/><stop offset="1" stop-color="#1E232C"/></linearGradient>
+</defs><rect x="20" y="10" width="226" height="316" rx="10" fill="url(#pp-page)"/><linearGradient id="bkorange" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFB547"/><stop offset="1" stop-color="#E2700C"/></linearGradient><rect x="0" y="0" width="236" height="320" rx="12" fill="url(#bkorange)"/><rect x="0" y="0" width="34" height="320" rx="10" fill="#E2700C" opacity=".55"/><text x="128" y="120" text-anchor="middle" font-family="Inter Tight" font-weight="800" font-size="30" fill="#fff">3 · BIN</text></svg><svg class="prop" role="img" aria-label="buku" viewBox="0 0 248 330" width="210" height="279" style="position:absolute;transform:rotate(7deg);left:800px;top:630px;z-index:6;filter:drop-shadow(0 18px 22px rgba(29,29,31,.18))"><defs>
+<linearGradient id="pp-yel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD66B"/><stop offset=".5" stop-color="#F7AE2B"/><stop offset="1" stop-color="#DE8A10"/></linearGradient>
+<linearGradient id="pp-wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9C08A"/><stop offset="1" stop-color="#F6DDB5"/></linearGradient>
+<linearGradient id="pp-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2F4F7"/><stop offset=".5" stop-color="#B9C0CA"/><stop offset="1" stop-color="#8E97A3"/></linearGradient>
+<linearGradient id="pp-pink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC2CE"/><stop offset="1" stop-color="#EE8EA2"/></linearGradient>
+<linearGradient id="pp-ruler" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE3FA" stop-opacity=".95"/><stop offset="1" stop-color="#7CC0EE" stop-opacity=".95"/></linearGradient>
+<linearGradient id="pp-blue" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3C97DA"/><stop offset="1" stop-color="#17649C"/></linearGradient>
+<linearGradient id="pp-orange" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFB547"/><stop offset="1" stop-color="#E2700C"/></linearGradient>
+<linearGradient id="pp-green" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#48C987"/><stop offset="1" stop-color="#1F8F55"/></linearGradient>
+<linearGradient id="pp-page" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFDF7"/><stop offset="1" stop-color="#EFE6D6"/></linearGradient>
+<linearGradient id="pp-dark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A4250"/><stop offset="1" stop-color="#1E232C"/></linearGradient>
+</defs><rect x="20" y="10" width="226" height="316" rx="10" fill="url(#pp-page)"/><linearGradient id="bknavy" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2A5E95"/><stop offset="1" stop-color="#0F3E6E"/></linearGradient><rect x="0" y="0" width="236" height="320" rx="12" fill="url(#bknavy)"/><rect x="0" y="0" width="34" height="320" rx="10" fill="#0F3E6E" opacity=".55"/><text x="128" y="120" text-anchor="middle" font-family="Inter Tight" font-weight="800" font-size="30" fill="#fff">4 · BIG</text></svg>
+<div class="sheet" style="left:300px;top:1040px;width:480px;height:140px;padding:46px 48px;transform:rotate(2deg);z-index:6"><div class="hand" style="font-size:52px;line-height:1">tulis angkanya di komentar ↓</div></div>
+<svg class="prop" role="img" aria-label="pensil" viewBox="0 0 576 60" width="360" height="38" style="position:absolute;transform:rotate(-16deg);left:680px;top:1170px;z-index:8;filter:drop-shadow(0 18px 22px rgba(29,29,31,.18))"><defs>
+<linearGradient id="pp-yel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD66B"/><stop offset=".5" stop-color="#F7AE2B"/><stop offset="1" stop-color="#DE8A10"/></linearGradient>
+<linearGradient id="pp-wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9C08A"/><stop offset="1" stop-color="#F6DDB5"/></linearGradient>
+<linearGradient id="pp-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2F4F7"/><stop offset=".5" stop-color="#B9C0CA"/><stop offset="1" stop-color="#8E97A3"/></linearGradient>
+<linearGradient id="pp-pink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC2CE"/><stop offset="1" stop-color="#EE8EA2"/></linearGradient>
+<linearGradient id="pp-ruler" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE3FA" stop-opacity=".95"/><stop offset="1" stop-color="#7CC0EE" stop-opacity=".95"/></linearGradient>
+<linearGradient id="pp-blue" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3C97DA"/><stop offset="1" stop-color="#17649C"/></linearGradient>
+<linearGradient id="pp-orange" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFB547"/><stop offset="1" stop-color="#E2700C"/></linearGradient>
+<linearGradient id="pp-green" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#48C987"/><stop offset="1" stop-color="#1F8F55"/></linearGradient>
+<linearGradient id="pp-page" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFDF7"/><stop offset="1" stop-color="#EFE6D6"/></linearGradient>
+<linearGradient id="pp-dark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A4250"/><stop offset="1" stop-color="#1E232C"/></linearGradient>
+</defs><path d="M0 30 L92 4 L92 56 Z" fill="url(#pp-wood)"/><path d="M0 30 L30 21.5 L30 38.5 Z" fill="#2B2F38"/><rect x="92" y="4" width="388" height="17.3" fill="#FFD66B"/><rect x="92" y="21.3" width="388" height="17.4" fill="#F7AE2B"/><rect x="92" y="38.7" width="388" height="17.3" fill="#DE8A10"/><rect x="480" y="2" width="44" height="56" fill="url(#pp-metal)"/><rect x="486" y="2" width="3" height="56" fill="#8E97A3"/><rect x="496" y="2" width="3" height="56" fill="#8E97A3"/><rect x="506" y="2" width="3" height="56" fill="#8E97A3"/><rect x="516" y="2" width="3" height="56" fill="#8E97A3"/><rect x="524" y="4" width="50" height="52" rx="12" fill="url(#pp-pink)"/></svg><svg class="prop" role="img" aria-label="stabilo" viewBox="0 0 330 70" width="230" height="49" style="position:absolute;transform:rotate(14deg);left:60px;top:1120px;z-index:6;filter:drop-shadow(0 18px 22px rgba(29,29,31,.18))"><defs>
+<linearGradient id="pp-yel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD66B"/><stop offset=".5" stop-color="#F7AE2B"/><stop offset="1" stop-color="#DE8A10"/></linearGradient>
+<linearGradient id="pp-wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9C08A"/><stop offset="1" stop-color="#F6DDB5"/></linearGradient>
+<linearGradient id="pp-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2F4F7"/><stop offset=".5" stop-color="#B9C0CA"/><stop offset="1" stop-color="#8E97A3"/></linearGradient>
+<linearGradient id="pp-pink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC2CE"/><stop offset="1" stop-color="#EE8EA2"/></linearGradient>
+<linearGradient id="pp-ruler" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE3FA" stop-opacity=".95"/><stop offset="1" stop-color="#7CC0EE" stop-opacity=".95"/></linearGradient>
+<linearGradient id="pp-blue" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3C97DA"/><stop offset="1" stop-color="#17649C"/></linearGradient>
+<linearGradient id="pp-orange" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFB547"/><stop offset="1" stop-color="#E2700C"/></linearGradient>
+<linearGradient id="pp-green" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#48C987"/><stop offset="1" stop-color="#1F8F55"/></linearGradient>
+<linearGradient id="pp-page" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFDF7"/><stop offset="1" stop-color="#EFE6D6"/></linearGradient>
+<linearGradient id="pp-dark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A4250"/><stop offset="1" stop-color="#1E232C"/></linearGradient>
+</defs><rect x="60" y="6" width="250" height="58" rx="18" fill="#FFE14D"/><rect x="230" y="6" width="80" height="58" rx="18" fill="#2B2F38" opacity=".15"/><path d="M0 35 L60 14 L60 56 Z" fill="#F3C200"/><rect x="0" y="27" width="16" height="16" fill="#F3C200"/></svg><svg class="prop" role="img" aria-label="klip kertas" viewBox="0 0 60 150" width="56" height="140" style="position:absolute;transform:rotate(10deg);left:900px;top:220px;z-index:9;filter:drop-shadow(0 18px 22px rgba(29,29,31,.18))"><defs>
+<linearGradient id="pp-yel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD66B"/><stop offset=".5" stop-color="#F7AE2B"/><stop offset="1" stop-color="#DE8A10"/></linearGradient>
+<linearGradient id="pp-wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9C08A"/><stop offset="1" stop-color="#F6DDB5"/></linearGradient>
+<linearGradient id="pp-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2F4F7"/><stop offset=".5" stop-color="#B9C0CA"/><stop offset="1" stop-color="#8E97A3"/></linearGradient>
+<linearGradient id="pp-pink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC2CE"/><stop offset="1" stop-color="#EE8EA2"/></linearGradient>
+<linearGradient id="pp-ruler" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE3FA" stop-opacity=".95"/><stop offset="1" stop-color="#7CC0EE" stop-opacity=".95"/></linearGradient>
+<linearGradient id="pp-blue" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3C97DA"/><stop offset="1" stop-color="#17649C"/></linearGradient>
+<linearGradient id="pp-orange" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFB547"/><stop offset="1" stop-color="#E2700C"/></linearGradient>
+<linearGradient id="pp-green" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#48C987"/><stop offset="1" stop-color="#1F8F55"/></linearGradient>
+<linearGradient id="pp-page" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFDF7"/><stop offset="1" stop-color="#EFE6D6"/></linearGradient>
+<linearGradient id="pp-dark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A4250"/><stop offset="1" stop-color="#1E232C"/></linearGradient>
+</defs><path d="M40 40 V120 a15 15 0 0 1 -30 0 V30 a22 22 0 0 1 44 0 V110 a8 8 0 0 1 -16 0 V45" fill="none" stroke="url(#pp-metal)" stroke-width="7" stroke-linecap="round"/></svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1080,"height":1350}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

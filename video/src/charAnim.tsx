@@ -8,6 +8,7 @@ import { POSES, ADULT, MindMap, Headphones, Block, Book } from "./rigv7/poses2";
 import { Finger } from "./rigv7/sets2";
 import { sceneFront } from "./rigv7/scenesW1";
 import { shade } from "./rigv7/gradasi";
+import { FIGS, drawFig } from "./rigv7/figs";
 
 type P = [number, number];
 const TAU = Math.PI * 2;
@@ -67,6 +68,8 @@ const DEFS: Record<string, Def> = {
     draw: scene(n),
   }])),
 };
+// Minggu 3+: semua figur feed dari rigv7/figs.tsx
+Object.keys(FIGS).forEach((n) => { DEFS[`${n}.svg`] = { vb: FIGS[n].vb, draw: (t) => drawFig(n, t) }; });
 void Headphones;
 
 const attr = (a: string, k: string) => a.match(new RegExp(`${k}="([^"]*)"`))?.[1] ?? "";

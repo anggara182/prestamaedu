@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>F Flatlay rumus</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=Caveat:wght@500;700&amp;family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@400;500;600;700;800;900&amp;family=Montserrat:wght@800&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0}
+h1,h2,h3,p,ul{margin:0;padding:0}
+.slide{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased}
+.cream{background:radial-gradient(60% 42% at 100% 0%,rgba(243,154,30,.16),rgba(243,154,30,0) 70%),radial-gradient(60% 45% at 0% 100%,rgba(31,127,196,.12),rgba(31,127,196,0) 70%),linear-gradient(180deg,#FDFBF7,#F6F1E8);color:#1D1D1F}
+.blue{background:radial-gradient(120% 90% at 85% 0%,#3497DC 0%,#1F7FC4 52%,#145E9E 100%);color:#fff}
+.orange{background:radial-gradient(120% 90% at 85% 8%,#F8B04A 0%,#F39A1E 55%,#E8860C 100%);color:#fff}
+.slide::after{content:'';position:absolute;inset:0;z-index:30;pointer-events:none;opacity:.16;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+.hd{position:absolute;top:70px;left:96px;right:96px;display:flex;align-items:center;gap:14px;z-index:20}
+.hd img{height:52px}
+.wm{display:flex;flex-direction:column;font-family:Montserrat,sans-serif;font-weight:800;line-height:.92;letter-spacing:.01em}
+.wm1{font-size:27px}.wm2{font-size:21.8px;letter-spacing:.035em}
+.cream .wm1{color:#F39A1E}.cream .wm2{color:#1F7FC4}.blue .wm,.orange .wm{color:#fff}
+.pg{margin-left:auto;font:600 22px/1 'Inter Tight',sans-serif;opacity:.65}
+.ft{position:absolute;left:96px;bottom:62px;font:500 20px/1 'Inter Tight',sans-serif;opacity:.6;z-index:20}
+.abs{position:absolute}.z{z-index:10}
+.eb{font:600 28px/1.2 'Inter Tight',sans-serif;letter-spacing:-.005em}
+.cream .eb{color:#C96F00}.blue .eb{color:#FFC266}.orange .eb{color:#fff;opacity:.95}
+.T{font-family:'Inter Tight',sans-serif;font-weight:800;letter-spacing:-.015em;line-height:1.02;text-wrap:balance}
+.T em{font:italic 400 1.06em/1 'DM Serif Display',serif;letter-spacing:0}
+.cream .T em{color:#1F7FC4}.blue .T em{color:#FFC266}.orange .T em{color:#0F4E86}
+.em-o{font-style:normal;background:linear-gradient(95deg,#FFB547 0%,#F39A1E 45%,#E2620C 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font:400 30px/1.42 Inter,sans-serif;letter-spacing:-.01em;text-wrap:pretty}
+.cream .lead{color:#6E6E73}.blue .lead{color:rgba(255,255,255,.9)}.orange .lead{color:#fff}
+.card{background:#fff;border-radius:32px;box-shadow:0 26px 60px -30px rgba(29,29,31,.28);color:#1D1D1F}
+.glass{background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(30px) saturate(1.6);backdrop-filter:blur(30px) saturate(1.6);border:1px solid rgba(255,255,255,.32);border-radius:32px;box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+.tile{border-radius:36px;overflow:hidden;box-shadow:0 30px 70px -40px rgba(29,29,31,.45)}
+.tile img{display:block;width:100%}
+.pin{position:absolute;display:flex;align-items:center;gap:10px;padding:9px 20px 9px 9px;border-radius:999px;background:#fff;box-shadow:0 10px 24px rgba(29,29,31,.16);font:700 24px/1 'Inter Tight',sans-serif;letter-spacing:-.01em;color:#1D1D1F;white-space:nowrap;z-index:12}
+.pin b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#F39A1E;color:#fff;font:800 19px/1 'Inter Tight',sans-serif}
+.bub{position:absolute;padding:22px 30px;border-radius:30px;background:#fff;color:#1D1D1F;font:700 32px/1.2 'Inter Tight',sans-serif;letter-spacing:-.01em;box-shadow:0 18px 40px -18px rgba(29,29,31,.35);z-index:12}
+.bub::after{content:'';position:absolute;width:30px;height:30px;background:inherit;transform:rotate(45deg);border-radius:4px}
+.bub.bl::after{left:46px;bottom:-12px}.bub.br::after{right:46px;bottom:-12px}
+.hand{font-family:Caveat,cursive;font-weight:700}
+.fg{position:absolute;display:block}
+.cream .fg{filter:drop-shadow(0 24px 40px rgba(16,28,58,.18))}
+.orange .fg{filter:drop-shadow(0 28px 50px rgba(140,60,0,.30))}
+.blue .fg{filter:drop-shadow(0 28px 50px rgba(4,24,60,.34))}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:999px;font:700 24px/1 'Inter Tight',sans-serif;white-space:nowrap}
+.wa{display:inline-flex;align-items:center;gap:14px;padding:18px 30px;border-radius:999px;background:#fff;color:#0F4E86;font:800 30px/1 'Inter Tight',sans-serif;box-shadow:0 18px 40px -20px rgba(4,24,60,.5)}
+.wa i{width:40px;height:40px;border-radius:50%;background:#25B35A;display:grid;place-items:center}
+.num{font-family:'Inter Tight',sans-serif;font-weight:900;letter-spacing:-.015em;line-height:.9}
+
+/* ===== v2 (disetujui 18 Nov): tipografi Apple, kata kunci gradasi, tanpa kapsul & tanpa miring ===== */
+.T{letter-spacing:0;line-height:1.05}
+.T em{font:inherit;font-style:normal;-webkit-background-clip:text;background-clip:text;color:transparent}
+.cream .T em{background-image:linear-gradient(95deg,#4FB0F0 0%,#1F7FC4 50%,#0F4E86 100%);color:transparent}
+.orange .T em{background-image:linear-gradient(180deg,#1E78CC 0%,#1259A6 100%);color:transparent}
+.blue .T em{background-image:linear-gradient(180deg,#FFFFFF 30%,#FFE1B0 100%);color:transparent}
+.gtb{background:linear-gradient(95deg,#4FB0F0 0%,#1F7FC4 50%,#0F4E86 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gto{background:linear-gradient(95deg,#FFB547 0%,#F39A1E 45%,#E2620C 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gtw{background:linear-gradient(180deg,#FFFFFF 30%,#FFE1B0 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gtob{background:linear-gradient(180deg,#1E78CC 0%,#1259A6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eb{font:600 24px/1.2 Inter,sans-serif;letter-spacing:-.005em}
+.cream .eb{color:#6E6E73}.blue .eb,.orange .eb{color:#fff;opacity:.85}
+.lead{font:400 28px/1.42 Inter,sans-serif}
+.chip{border-radius:16px}.wa{border-radius:22px}.pin{border-radius:16px;padding:9px 18px 9px 9px}.pin b{border-radius:10px}
+.link{font:600 24px/1.2 Inter,sans-serif}.cream .link{color:#1F7FC4}.blue .link,.orange .link{color:#fff}
+.bgi{position:absolute;inset:-70px;overflow:hidden}
+.bgi img{width:100%;height:100%;object-fit:cover;display:block;filter:blur(26px) saturate(1.2)}
+.grade{position:absolute;inset:0;pointer-events:none}
+.glassl{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(30px) saturate(1.5);backdrop-filter:blur(30px) saturate(1.5);border:1px solid rgba(255,255,255,.85);border-radius:34px;box-shadow:0 30px 60px -34px rgba(15,40,80,.28),inset 0 1px 0 rgba(255,255,255,.95)}
+</style></helmet>
+<div class="slide cream">
+<div class="hd"><img src="@@logo-c" alt="Logo Prestama Education"><div class="wm"><span class="wm1">PRESTAMA</span><span class="wm2">EDUCATION</span></div><span class="pg"></span></div><style>
+.desk{position:absolute;inset:0;background:linear-gradient(135deg,#EBCFA6,#D9B183);}
+.desk::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(8deg,rgba(150,95,40,.07) 0 3px,transparent 3px 46px),repeating-linear-gradient(-4deg,rgba(255,255,255,.06) 0 2px,transparent 2px 70px)}
+.sheet{position:absolute;background:#FFFDF8;box-shadow:0 30px 50px -24px rgba(80,45,10,.5);color:#1D1D1F}
+</style><div class="desk"></div>
+<div class="sheet" style="left:110px;top:190px;width:760px;height:900px;padding:48px 50px;transform:rotate(-2deg);z-index:5;background-color:#FFFDF8;background-image:linear-gradient(#DCE9F5 1.5px,transparent 1.5px),linear-gradient(90deg,#DCE9F5 1.5px,transparent 1.5px);background-size:44px 44px">
+  <div style="font:600 24px/1 Inter;color:#6E6E73">Latihan · Luas</div>
+  <h1 class="T" style="font-size:80px;font-weight:800;margin-top:16px">Luas persegi panjang = <em>p × l</em></h1>
+  <svg viewBox="0 0 528 264" width="528" height="264" style="display:block;margin-top:40px" aria-hidden="true"><rect x="0" y="0" width="88" height="88" fill="#E3F0FA" stroke="#1F7FC4" stroke-width="3"/><rect x="88" y="0" width="88" height="88" fill="#BFE3FA" stroke="#1F7FC4" stroke-width="3"/><rect x="176" y="0" width="88" height="88" fill="#E3F0FA" stroke="#1F7FC4" stroke-width="3"/><rect x="264" y="0" width="88" height="88" fill="#BFE3FA" stroke="#1F7FC4" stroke-width="3"/><rect x="352" y="0" width="88" height="88" fill="#E3F0FA" stroke="#1F7FC4" stroke-width="3"/><rect x="440" y="0" width="88" height="88" fill="#BFE3FA" stroke="#1F7FC4" stroke-width="3"/><rect x="0" y="88" width="88" height="88" fill="#BFE3FA" stroke="#1F7FC4" stroke-width="3"/><rect x="88" y="88" width="88" height="88" fill="#E3F0FA" stroke="#1F7FC4" stroke-width="3"/><rect x="176" y="88" width="88" height="88" fill="#BFE3FA" stroke="#1F7FC4" stroke-width="3"/><rect x="264" y="88" width="88" height="88" fill="#E3F0FA" stroke="#1F7FC4" stroke-width="3"/><rect x="352" y="88" width="88" height="88" fill="#BFE3FA" stroke="#1F7FC4" stroke-width="3"/><rect x="440" y="88" width="88" height="88" fill="#E3F0FA" stroke="#1F7FC4" stroke-width="3"/><rect x="0" y="176" width="88" height="88" fill="#E3F0FA" stroke="#1F7FC4" stroke-width="3"/><rect x="88" y="176" width="88" height="88" fill="#BFE3FA" stroke="#1F7FC4" stroke-width="3"/><rect x="176" y="176" width="88" height="88" fill="#E3F0FA" stroke="#1F7FC4" stroke-width="3"/><rect x="264" y="176" width="88" height="88" fill="#BFE3FA" stroke="#1F7FC4" stroke-width="3"/><rect x="352" y="176" width="88" height="88" fill="#E3F0FA" stroke="#1F7FC4" stroke-width="3"/><rect x="440" y="176" width="88" height="88" fill="#BFE3FA" stroke="#1F7FC4" stroke-width="3"/></svg>
+  <div class="hand" style="margin-top:30px;font-size:60px">6 cm × 3 cm = <span style="color:#E2620C">18 cm²</span></div>
+</div>
+<svg class="prop" role="img" aria-label="penggaris" viewBox="0 0 620 84" width="600" height="81" style="position:absolute;transform:rotate(-4deg);left:80px;top:1100px;z-index:8;filter:drop-shadow(0 18px 22px rgba(29,29,31,.18))"><defs>
+<linearGradient id="pp-yel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD66B"/><stop offset=".5" stop-color="#F7AE2B"/><stop offset="1" stop-color="#DE8A10"/></linearGradient>
+<linearGradient id="pp-wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9C08A"/><stop offset="1" stop-color="#F6DDB5"/></linearGradient>
+<linearGradient id="pp-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2F4F7"/><stop offset=".5" stop-color="#B9C0CA"/><stop offset="1" stop-color="#8E97A3"/></linearGradient>
+<linearGradient id="pp-pink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC2CE"/><stop offset="1" stop-color="#EE8EA2"/></linearGradient>
+<linearGradient id="pp-ruler" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE3FA" stop-opacity=".95"/><stop offset="1" stop-color="#7CC0EE" stop-opacity=".95"/></linearGradient>
+<linearGradient id="pp-blue" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3C97DA"/><stop offset="1" stop-color="#17649C"/></linearGradient>
+<linearGradient id="pp-orange" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFB547"/><stop offset="1" stop-color="#E2700C"/></linearGradient>
+<linearGradient id="pp-green" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#48C987"/><stop offset="1" stop-color="#1F8F55"/></linearGradient>
+<linearGradient id="pp-page" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFDF7"/><stop offset="1" stop-color="#EFE6D6"/></linearGradient>
+<linearGradient id="pp-dark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A4250"/><stop offset="1" stop-color="#1E232C"/></linearGradient>
+</defs><rect width="620" height="84" rx="10" fill="url(#pp-ruler)" stroke="#5AAEE8" stroke-width="3"/><rect x="20" y="0" width="3" height="30" fill="#1F5F99"/><rect x="34" y="0" width="3" height="16" fill="#1F5F99"/><rect x="48" y="0" width="3" height="16" fill="#1F5F99"/><rect x="62" y="0" width="3" height="16" fill="#1F5F99"/><rect x="76" y="0" width="3" height="16" fill="#1F5F99"/><rect x="90" y="0" width="3" height="30" fill="#1F5F99"/><rect x="104" y="0" width="3" height="16" fill="#1F5F99"/><rect x="118" y="0" width="3" height="16" fill="#1F5F99"/><rect x="132" y="0" width="3" height="16" fill="#1F5F99"/><rect x="146" y="0" width="3" height="16" fill="#1F5F99"/><rect x="160" y="0" width="3" height="30" fill="#1F5F99"/><rect x="174" y="0" width="3" height="16" fill="#1F5F99"/><rect x="188" y="0" width="3" height="16" fill="#1F5F99"/><rect x="202" y="0" width="3" height="16" fill="#1F5F99"/><rect x="216" y="0" width="3" height="16" fill="#1F5F99"/><rect x="230" y="0" width="3" height="30" fill="#1F5F99"/><rect x="244" y="0" width="3" height="16" fill="#1F5F99"/><rect x="258" y="0" width="3" height="16" fill="#1F5F99"/><rect x="272" y="0" width="3" height="16" fill="#1F5F99"/><rect x="286" y="0" width="3" height="16" fill="#1F5F99"/><rect x="300" y="0" width="3" height="30" fill="#1F5F99"/><rect x="314" y="0" width="3" height="16" fill="#1F5F99"/><rect x="328" y="0" width="3" height="16" fill="#1F5F99"/><rect x="342" y="0" width="3" height="16" fill="#1F5F99"/><rect x="356" y="0" width="3" height="16" fill="#1F5F99"/><rect x="370" y="0" width="3" height="30" fill="#1F5F99"/><rect x="384" y="0" width="3" height="16" fill="#1F5F99"/><rect x="398" y="0" width="3" height="16" fill="#1F5F99"/><rect x="412" y="0" width="3" height="16" fill="#1F5F99"/><rect x="426" y="0" width="3" height="16" fill="#1F5F99"/><rect x="440" y="0" width="3" height="30" fill="#1F5F99"/><rect x="454" y="0" width="3" height="16" fill="#1F5F99"/><rect x="468" y="0" width="3" height="16" fill="#1F5F99"/><rect x="482" y="0" width="3" height="16" fill="#1F5F99"/><rect x="496" y="0" width="3" height="16" fill="#1F5F99"/><rect x="510" y="0" width="3" height="30" fill="#1F5F99"/><rect x="524" y="0" width="3" height="16" fill="#1F5F99"/><rect x="538" y="0" width="3" height="16" fill="#1F5F99"/><rect x="552" y="0" width="3" height="16" fill="#1F5F99"/><rect x="566" y="0" width="3" height="16" fill="#1F5F99"/><rect x="580" y="0" width="3" height="30" fill="#1F5F99"/><text x="21" y="52" text-anchor="middle" font-family="Inter Tight" font-weight="700" font-size="16" fill="#1F5F99">0</text><text x="91" y="52" text-anchor="middle" font-family="Inter Tight" font-weight="700" font-size="16" fill="#1F5F99">1</text><text x="161" y="52" text-anchor="middle" font-family="Inter Tight" font-weight="700" font-size="16" fill="#1F5F99">2</text><text x="231" y="52" text-anchor="middle" font-family="Inter Tight" font-weight="700" font-size="16" fill="#1F5F99">3</text><text x="301" y="52" text-anchor="middle" font-family="Inter Tight" font-weight="700" font-size="16" fill="#1F5F99">4</text><text x="371" y="52" text-anchor="middle" font-family="Inter Tight" font-weight="700" font-size="16" fill="#1F5F99">5</text><text x="441" y="52" text-anchor="middle" font-family="Inter Tight" font-weight="700" font-size="16" fill="#1F5F99">6</text><text x="511" y="52" text-anchor="middle" font-family="Inter Tight" font-weight="700" font-size="16" fill="#1F5F99">7</text><text x="581" y="52" text-anchor="middle" font-family="Inter Tight" font-weight="700" font-size="16" fill="#1F5F99">8</text></svg><svg class="prop" role="img" aria-label="kalkulator" viewBox="0 0 200 270" width="190" height="256" style="position:absolute;transform:rotate(12deg);left:820px;top:170px;z-index:6;filter:drop-shadow(0 18px 22px rgba(29,29,31,.18))"><defs>
+<linearGradient id="pp-yel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD66B"/><stop offset=".5" stop-color="#F7AE2B"/><stop offset="1" stop-color="#DE8A10"/></linearGradient>
+<linearGradient id="pp-wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9C08A"/><stop offset="1" stop-color="#F6DDB5"/></linearGradient>
+<linearGradient id="pp-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2F4F7"/><stop offset=".5" stop-color="#B9C0CA"/><stop offset="1" stop-color="#8E97A3"/></linearGradient>
+<linearGradient id="pp-pink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC2CE"/><stop offset="1" stop-color="#EE8EA2"/></linearGradient>
+<linearGradient id="pp-ruler" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE3FA" stop-opacity=".95"/><stop offset="1" stop-color="#7CC0EE" stop-opacity=".95"/></linearGradient>
+<linearGradient id="pp-blue" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3C97DA"/><stop offset="1" stop-color="#17649C"/></linearGradient>
+<linearGradient id="pp-orange" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFB547"/><stop offset="1" stop-color="#E2700C"/></linearGradient>
+<linearGradient id="pp-green" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#48C987"/><stop offset="1" stop-color="#1F8F55"/></linearGradient>
+<linearGradient id="pp-page" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFDF7"/><stop offset="1" stop-color="#EFE6D6"/></linearGradient>
+<linearGradient id="pp-dark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A4250"/><stop offset="1" stop-color="#1E232C"/></linearGradient>
+</defs><rect width="200" height="270" rx="24" fill="url(#pp-dark)"/><rect x="20" y="22" width="160" height="66" rx="10" fill="#BFD9C6"/><text x="168" y="70" text-anchor="end" font-family="Inter Tight" font-weight="800" font-size="34" fill="#2B3A30">87</text><rect x="22" y="112" width="32" height="30" rx="8" fill="#58606E"/><rect x="62" y="112" width="32" height="30" rx="8" fill="#58606E"/><rect x="102" y="112" width="32" height="30" rx="8" fill="#58606E"/><rect x="142" y="112" width="32" height="30" rx="8" fill="#F39A1E"/><rect x="22" y="150" width="32" height="30" rx="8" fill="#58606E"/><rect x="62" y="150" width="32" height="30" rx="8" fill="#58606E"/><rect x="102" y="150" width="32" height="30" rx="8" fill="#58606E"/><rect x="142" y="150" width="32" height="30" rx="8" fill="#F39A1E"/><rect x="22" y="188" width="32" height="30" rx="8" fill="#58606E"/><rect x="62" y="188" width="32" height="30" rx="8" fill="#58606E"/><rect x="102" y="188" width="32" height="30" rx="8" fill="#58606E"/><rect x="142" y="188" width="32" height="30" rx="8" fill="#F39A1E"/><rect x="22" y="226" width="32" height="30" rx="8" fill="#58606E"/><rect x="62" y="226" width="32" height="30" rx="8" fill="#58606E"/><rect x="102" y="226" width="32" height="30" rx="8" fill="#58606E"/><rect x="142" y="226" width="32" height="30" rx="8" fill="#F39A1E"/></svg><svg class="prop" role="img" aria-label="pensil" viewBox="0 0 576 60" width="400" height="42" style="position:absolute;transform:rotate(-34deg);left:640px;top:940px;z-index:8;filter:drop-shadow(0 18px 22px rgba(29,29,31,.18))"><defs>
+<linearGradient id="pp-yel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD66B"/><stop offset=".5" stop-color="#F7AE2B"/><stop offset="1" stop-color="#DE8A10"/></linearGradient>
+<linearGradient id="pp-wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9C08A"/><stop offset="1" stop-color="#F6DDB5"/></linearGradient>
+<linearGradient id="pp-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2F4F7"/><stop offset=".5" stop-color="#B9C0CA"/><stop offset="1" stop-color="#8E97A3"/></linearGradient>
+<linearGradient id="pp-pink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC2CE"/><stop offset="1" stop-color="#EE8EA2"/></linearGradient>
+<linearGradient id="pp-ruler" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE3FA" stop-opacity=".95"/><stop offset="1" stop-color="#7CC0EE" stop-opacity=".95"/></linearGradient>
+<linearGradient id="pp-blue" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3C97DA"/><stop offset="1" stop-color="#17649C"/></linearGradient>
+<linearGradient id="pp-orange" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFB547"/><stop offset="1" stop-color="#E2700C"/></linearGradient>
+<linearGradient id="pp-green" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#48C987"/><stop offset="1" stop-color="#1F8F55"/></linearGradient>
+<linearGradient id="pp-page" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFDF7"/><stop offset="1" stop-color="#EFE6D6"/></linearGradient>
+<linearGradient id="pp-dark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A4250"/><stop offset="1" stop-color="#1E232C"/></linearGradient>
+</defs><path d="M0 30 L92 4 L92 56 Z" fill="url(#pp-wood)"/><path d="M0 30 L30 21.5 L30 38.5 Z" fill="#2B2F38"/><rect x="92" y="4" width="388" height="17.3" fill="#FFD66B"/><rect x="92" y="21.3" width="388" height="17.4" fill="#F7AE2B"/><rect x="92" y="38.7" width="388" height="17.3" fill="#DE8A10"/><rect x="480" y="2" width="44" height="56" fill="url(#pp-metal)"/><rect x="486" y="2" width="3" height="56" fill="#8E97A3"/><rect x="496" y="2" width="3" height="56" fill="#8E97A3"/><rect x="506" y="2" width="3" height="56" fill="#8E97A3"/><rect x="516" y="2" width="3" height="56" fill="#8E97A3"/><rect x="524" y="4" width="50" height="52" rx="12" fill="url(#pp-pink)"/></svg><svg class="prop" role="img" aria-label="penggaris segitiga" viewBox="0 0 300 300" width="200" height="200" style="position:absolute;transform:rotate(-10deg);left:830px;top:560px;z-index:6;filter:drop-shadow(0 18px 22px rgba(29,29,31,.18))"><defs>
+<linearGradient id="pp-yel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD66B"/><stop offset=".5" stop-color="#F7AE2B"/><stop offset="1" stop-color="#DE8A10"/></linearGradient>
+<linearGradient id="pp-wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9C08A"/><stop offset="1" stop-color="#F6DDB5"/></linearGradient>
+<linearGradient id="pp-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2F4F7"/><stop offset=".5" stop-color="#B9C0CA"/><stop offset="1" stop-color="#8E97A3"/></linearGradient>
+<linearGradient id="pp-pink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC2CE"/><stop offset="1" stop-color="#EE8EA2"/></linearGradient>
+<linearGradient id="pp-ruler" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE3FA" stop-opacity=".95"/><stop offset="1" stop-color="#7CC0EE" stop-opacity=".95"/></linearGradient>
+<linearGradient id="pp-blue" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3C97DA"/><stop offset="1" stop-color="#17649C"/></linearGradient>
+<linearGradient id="pp-orange" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFB547"/><stop offset="1" stop-color="#E2700C"/></linearGradient>
+<linearGradient id="pp-green" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#48C987"/><stop offset="1" stop-color="#1F8F55"/></linearGradient>
+<linearGradient id="pp-page" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFDF7"/><stop offset="1" stop-color="#EFE6D6"/></linearGradient>
+<linearGradient id="pp-dark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A4250"/><stop offset="1" stop-color="#1E232C"/></linearGradient>
+</defs><path d="M10 290 L10 10 L290 290 Z" fill="url(#pp-ruler)" stroke="#5AAEE8" stroke-width="4"/><path d="M60 240 L60 130 L170 240 Z" fill="#fff" opacity=".55"/><rect x="10" y="30" width="26" height="3" fill="#1F5F99"/><rect x="10" y="55" width="16" height="3" fill="#1F5F99"/><rect x="10" y="80" width="26" height="3" fill="#1F5F99"/><rect x="10" y="105" width="16" height="3" fill="#1F5F99"/><rect x="10" y="130" width="26" height="3" fill="#1F5F99"/><rect x="10" y="155" width="16" height="3" fill="#1F5F99"/><rect x="10" y="180" width="26" height="3" fill="#1F5F99"/><rect x="10" y="205" width="16" height="3" fill="#1F5F99"/><rect x="10" y="230" width="26" height="3" fill="#1F5F99"/><rect x="10" y="255" width="16" height="3" fill="#1F5F99"/><rect x="10" y="280" width="26" height="3" fill="#1F5F99"/></svg><svg class="prop" role="img" aria-label="penghapus" viewBox="0 0 170 80" width="150" height="71" style="position:absolute;transform:rotate(20deg);left:860px;top:1160px;z-index:6;filter:drop-shadow(0 18px 22px rgba(29,29,31,.18))"><defs>
+<linearGradient id="pp-yel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD66B"/><stop offset=".5" stop-color="#F7AE2B"/><stop offset="1" stop-color="#DE8A10"/></linearGradient>
+<linearGradient id="pp-wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9C08A"/><stop offset="1" stop-color="#F6DDB5"/></linearGradient>
+<linearGradient id="pp-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2F4F7"/><stop offset=".5" stop-color="#B9C0CA"/><stop offset="1" stop-color="#8E97A3"/></linearGradient>
+<linearGradient id="pp-pink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC2CE"/><stop offset="1" stop-color="#EE8EA2"/></linearGradient>
+<linearGradient id="pp-ruler" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE3FA" stop-opacity=".95"/><stop offset="1" stop-color="#7CC0EE" stop-opacity=".95"/></linearGradient>
+<linearGradient id="pp-blue" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3C97DA"/><stop offset="1" stop-color="#17649C"/></linearGradient>
+<linearGradient id="pp-orange" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFB547"/><stop offset="1" stop-color="#E2700C"/></linearGradient>
+<linearGradient id="pp-green" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#48C987"/><stop offset="1" stop-color="#1F8F55"/></linearGradient>
+<linearGradient id="pp-page" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFDF7"/><stop offset="1" stop-color="#EFE6D6"/></linearGradient>
+<linearGradient id="pp-dark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A4250"/><stop offset="1" stop-color="#1E232C"/></linearGradient>
+</defs><rect y="4" width="170" height="72" rx="16" fill="url(#pp-pink)"/><rect x="62" y="0" width="108" height="80" rx="10" fill="url(#pp-blue)"/><rect x="78" y="34" width="76" height="8" rx="4" fill="#fff" opacity=".7"/></svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1080,"height":1350}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
