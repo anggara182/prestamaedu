@@ -232,18 +232,30 @@ details p{margin:0;padding:0 0 22px;color:var(--mute);max-width:44em}
 summary{transition:color .2s}
 summary:hover{color:var(--bl)}
 .center{text-align:center}
-/* final */
+/* final: a staircase toward the flag, "Langkah Pasti Menuju Prestasi" */
 .final{padding-bottom:0}
-.final .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:24px;align-items:end}
-.final .copy{padding-bottom:clamp(64px,8vw,104px)}
+.final .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:end}
+.final .copy{padding-bottom:var(--s-section)}
 .final p{margin:22px 0 0;max-width:30em;font-size:18px;color:rgba(255,255,255,.94)}
-.final .num{margin-top:16px;font-size:15px}
-.cast{display:flex;justify-content:center;align-items:flex-end}
-.cast img{height:calc(var(--s,1)*clamp(280px,32vw,420px));width:auto;transform-origin:50% 100%}
-.cast img:first-child{animation:hop 2.8s ease-in-out infinite}
-.cast img:last-child{margin-left:-24px;animation:sway 5s ease-in-out infinite}
-@keyframes hop{0%,60%,100%{transform:translateY(0)}75%{transform:translateY(-12px)}}
-@media(max-width:760px){.final .wrap{grid-template-columns:1fr}.final .copy{padding-bottom:8px}}
+.admins{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.adm{display:flex;align-items:center;gap:12px;padding:12px 22px 12px 12px;border-radius:var(--r-pill);background:#fff;color:var(--ink);text-decoration:none;font:500 14px/1.2 Inter;box-shadow:0 12px 28px rgba(120,60,0,.22);transition:transform var(--d-fast),box-shadow var(--d-fast)}
+.adm:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(120,60,0,.28)}
+.adm svg{width:40px;height:40px;padding:9px;border-radius:50%;background:#25D366;fill:#fff;flex:none}
+.adm b{display:block;font:700 17px/1.2 "Inter Tight";color:var(--bl2)}
+.adm+.adm{background:rgba(255,255,255,.16);color:#fff;box-shadow:none;border:1px solid rgba(255,255,255,.55)}
+.adm+.adm b{color:#fff}
+.stairs{list-style:none;margin:0;padding:0;height:clamp(300px,34vw,440px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:end}
+.stairs li{position:relative;height:var(--h);border-radius:18px 18px 0 0;padding:16px 14px;background:rgba(255,255,255,calc(.14 + var(--i)*.08));color:#fff;font:600 clamp(14px,1.3vw,16px)/1.2 Inter;transform-origin:50% 100%}
+.stairs li span{display:block;font:400 italic clamp(30px,3.2vw,44px)/1 var(--serif);margin-bottom:6px;opacity:.9}
+.stairs li:last-child{background:#fff;color:var(--bl2)}
+.stairs li:last-child span{color:var(--or)}
+.stairs .flag{position:absolute;left:18px;bottom:100%;width:34px;height:auto;transform-origin:15% 100%}
+.js .stairs li{transform:scaleY(0);transition:transform .9s var(--ease);transition-delay:calc(var(--i)*.14s)}
+.js .stairs.in li{transform:none}
+.js .stairs .flag{scale:0;transition:scale .5s var(--ease-pop) 1s}
+.js .stairs.in .flag{scale:1}
+@media(max-width:760px){.final .wrap{grid-template-columns:1fr}.final .copy{padding-bottom:12px}.stairs{height:260px;margin-top:40px}.stairs li{padding:12px 10px}}
+@media(prefers-reduced-motion:reduce){.js .stairs li{transform:none}.js .stairs .flag{scale:1}}
 footer{background:#0d2340;color:#c7d3e2;padding:48px max(5vw,18px) 36px;font-size:15px}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:32px}
 footer .wm b{color:#fff}
@@ -477,18 +489,21 @@ dialog#pick[open] .pk{animation:rise .35s cubic-bezier(.2,.8,.2,1.1)}
 </section>
 
 <section class="band orange dark final">
-  <div class="blob" style="width:520px;height:520px;background:#fff1c9;top:-200px;right:10%;opacity:.45"></div>
   <div class="wrap">
     <div class="copy rv">
       <h2>Mulai langkah pertama <span class="kd">si kecil</span> hari ini.</h2>
       <p>Ceritakan kebutuhan belajar anak, tim kami siap berdiskusi dengan Ayah dan Bunda.</p>
-      <div class="cta"><a class="btn white" data-wa href="https://wa.me/6285729269143"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Konsultasi via WhatsApp</a></div>
-      <p class="num">WhatsApp 0857-2926-9143 atau 0857-0226-7143</p>
+      <div class="admins">
+        <a class="adm" data-wa-n="6285729269143" href="https://wa.me/6285729269143"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg><span>Admin 1<b>0857-2926-9143</b></span></a>
+        <a class="adm" data-wa-n="6285702267143" href="https://wa.me/6285702267143"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg><span>Admin 2<b>0857-0226-7143</b></span></a>
+      </div>
     </div>
-    <div class="cast" aria-hidden="true">
-      <img src="assets/foto/cta-anak.webp" alt="" style="--s:.95">
-      <img src="assets/foto/cta-tentor.webp" alt="">
-    </div>
+    <ol class="stairs" id="stairs" aria-label="Langkah belajar bersama Prestama">
+      <li style="--h:34%;--i:0"><span>01</span>Kenali</li>
+      <li style="--h:54%;--i:1"><span>02</span>Rancang</li>
+      <li style="--h:74%;--i:2"><span>03</span>Dampingi</li>
+      <li style="--h:94%;--i:3"><svg class="flag" viewBox="0 0 40 52" aria-hidden="true"><path d="M6 50V4" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M7 5h26l-6 9 6 9H7z" fill="#1E78CC"/></svg><span>04</span>Prestasi</li>
+    </ol>
   </div>
 </section>
 </main>
@@ -543,7 +558,7 @@ dialog#pick[open] .pk{animation:rise .35s cubic-bezier(.2,.8,.2,1.1)}
   const nav = document.getElementById('nav');
   const onScroll = () => nav.classList.toggle('sc', scrollY > 40);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
-  const items = document.querySelectorAll('.rv, .bt, #chat, #steps');
+  const items = document.querySelectorAll('.rv, .bt, #chat, #steps, #stairs');
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }, { threshold: .12, rootMargin: '0px 0px -40px 0px' });
     items.forEach(el => io.observe(el));
