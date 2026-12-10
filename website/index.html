@@ -101,6 +101,8 @@ footer .brand img{height:40px}
 .pr{position:absolute;left:var(--x);top:var(--y);width:var(--w,auto);translate:-50% -50%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .pr>img,.pr.fx{display:block;width:100%;rotate:var(--r,0deg);animation:bob var(--t,7s) ease-in-out infinite;filter:drop-shadow(0 16px 22px rgba(4,30,70,.28))}
 .pr.fx{width:auto;padding:10px 16px;border-radius:16px;font:italic 400 clamp(17px,1.7vw,24px)/1.1 var(--serif);color:#fff;white-space:nowrap;filter:none}
+.pr{transition:transform .5s var(--ease),opacity .4s ease,scale .4s ease}
+.pr.off{opacity:0;scale:.85}
 .pr:nth-child(odd)>img,.pr.fx:nth-child(odd){animation-direction:reverse}
 @media(max-width:900px),(pointer:coarse){.pr>img{filter:none}.pr.fx{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,.16)}.pr.fx::before{display:none}.pr{transition:none}.hero .copy::before{inset:-8% -10%}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
@@ -552,6 +554,39 @@ dialog#pick[open] .pk{animation:rise .35s cubic-bezier(.2,.8,.2,1.1)}
     const r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
     for (const p of prs) { const d = +p.dataset.d; p.style.transform = `translate(${-x * d}px, ${-y * d}px)`; }
   });
+  // keep floating props clear of the hero text: nudge sideways, hide if there is no room
+  const copy = hero.querySelector('.copy');
+  const fit = () => {
+    const H = hero.getBoundingClientRect(), pad = 18;
+    const parts = [...copy.querySelectorAll('.eyebrow, h1, .sub, .cta > *, .chips li')].map(e => e.getBoundingClientRect());
+    const hit = a => parts.find(q => a.left < q.right + pad && a.right > q.left - pad && a.top < q.bottom + pad && a.bottom > q.top - pad);
+    for (const p of prs) {
+      p.style.marginLeft = ''; p.classList.remove('off');
+      if (getComputedStyle(p).display === 'none') continue;
+      let a = p.getBoundingClientRect(), q = hit(a), dx = 0, n = 0;
+      while (q && n++ < 4) {
+        const left = (a.left + a.right) / 2 < (q.left + q.right) / 2;
+        dx += left ? (q.left - pad) - a.right : (q.right + pad) - a.left;
+        a = { left: a.left + (left ? (q.left - pad) - a.right : (q.right + pad) - a.left), right: 0, top: a.top, bottom: a.bottom, width: a.width };
+        a.right = a.left + a.width;
+        q = hit(a);
+      }
+      if (q || a.left < H.left - a.width * .25 || a.right > H.right + a.width * .25) p.classList.add('off');
+      else if (dx) { p.style.marginLeft = dx + 'px'; p.dataset.moved = 1; }
+    }
+    // a nudged prop that lands on another prop steps aside too
+    const vis = [...prs].filter(p => !p.classList.contains('off') && getComputedStyle(p).display !== 'none');
+    for (const p of vis.filter(p => p.dataset.moved)) {
+      const a = p.getBoundingClientRect();
+      const clash = vis.some(o => o !== p && !o.classList.contains('off') && (() => { const r = o.getBoundingClientRect();
+        const ix = Math.min(a.right, r.right) - Math.max(a.left, r.left), iy = Math.min(a.bottom, r.bottom) - Math.max(a.top, r.top);
+        return ix > 0 && iy > 0 && ix * iy > .12 * Math.min(a.width * a.height, r.width * r.height); })());
+      if (clash) p.classList.add('off');
+      delete p.dataset.moved;
+    }
+  };
+  let ft; const refit = () => { clearTimeout(ft); ft = setTimeout(fit, 120); };
+  addEventListener('resize', refit); addEventListener('load', fit); document.fonts && document.fonts.ready.then(fit); fit();
   for (const d of document.querySelectorAll('.faq details')) {
     const sum = d.querySelector('summary'), ans = d.querySelector('.ans');
     sum.addEventListener('click', e => {
