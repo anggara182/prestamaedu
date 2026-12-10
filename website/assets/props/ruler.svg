@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 64"><defs><linearGradient id="r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE7BF"/><stop offset="1" stop-color="#F7CF86"/></linearGradient></defs>
+<rect x="2" y="4" width="316" height="56" rx="10" fill="url(#r)"/><rect x="2" y="4" width="316" height="8" rx="4" fill="#fff" opacity=".55"/>
+<g stroke="#9a5a00" stroke-width="2.5" stroke-linecap="round">
+<path d="M20 12v22M50 12v14M80 12v22M110 12v14M140 12v22M170 12v14M200 12v22M230 12v14M260 12v22M290 12v14"/>
+<path d="M35 12v8M65 12v8M95 12v8M125 12v8M155 12v8M185 12v8M215 12v8M245 12v8M275 12v8M305 12v8"/></g>
+<g font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#9a5a00" text-anchor="middle"><text x="20" y="50">0</text><text x="80" y="50">2</text><text x="140" y="50">4</text><text x="200" y="50">6</text><text x="260" y="50">8</text></g>
+</svg>

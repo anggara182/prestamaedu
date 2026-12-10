@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9FD3FF" stop-opacity=".85"/><stop offset="1" stop-color="#4FA3E8" stop-opacity=".6"/></linearGradient></defs>
+<path fill-rule="evenodd" d="M10 10 L10 190 L190 190Z M40 82 L40 160 L118 160Z" fill="url(#g)" stroke="#fff" stroke-opacity=".8" stroke-width="3" stroke-linejoin="round"/>
+<g stroke="#fff" stroke-opacity=".9" stroke-width="2.5" stroke-linecap="round"><path d="M10 40h10M10 70h10M10 100h10M10 130h10M10 160h10M40 190v-10M70 190v-10M100 190v-10M130 190v-10M160 190v-10"/></g>
+</svg>
