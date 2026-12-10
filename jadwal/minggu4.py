@@ -3,7 +3,7 @@ Gaya v2 (feedv3.page): set ter-blur, kata kunci gradasi, tanpa kapsul/miring. Ti
 Warna grid (tanpa Reels), nyambung dari Minggu 3 (... C O C B): C O C B C O C B C O C B C O C B C O."""
 from feedv3 import page, fig
 
-WA = "📲 Konsultasi & pendaftaran: WhatsApp 0857-2926-9143 (link di bio)"
+WA = "📲 Konsultasi & pendaftaran: WhatsApp 0857-0226-7143 (link di bio)"
 AREA = "📍 Les privat ke rumah: Kota Jogja dan sekitarnya\n💻 Di luar Jogja? Bisa les privat online dari mana saja"
 FOLLOW = "follow @prestamaedu.id biar nggak ketinggalan"
 POSTS = []
@@ -284,7 +284,7 @@ Tentor Prestama mendampingi satu murid dengan cara belajar yang sesuai gaya bela
 """ + WA + "\n" + AREA, "#PrestamaEducation #LesPrivatJogja #LesPrivatOnline #PersiapanUjian", f"""
 {head('Les privat SD &amp; SMP', 'Libur semester, <em>belajar tetap jalan.</em>', 92)}
 <div class="tile abs" style="left:96px;right:96px;top:520px;height:520px"><img src="@@scene-temani" alt="Kak Laila menemani Fajar belajar di malam hari" style="margin-top:-30px"></div>
-<div class="glass abs z" style="left:96px;right:96px;top:1080px;padding:24px 30px;display:flex;justify-content:space-between;align-items:center"><span style="font:500 24px/1.3 Inter">Ke rumah: Kota Jogja dan sekitarnya<br><span style="opacity:.85">Di luar Jogja? Bisa online</span></span><b style="font:800 32px/1 'Inter Tight'">WA 0857-2926-9143</b></div>""", pg="", foot=False, bg='kamar')
+<div class="glass abs z" style="left:96px;right:96px;top:1080px;padding:24px 30px;display:flex;justify-content:space-between;align-items:center"><span style="font:500 24px/1.3 Inter">Ke rumah: Kota Jogja dan sekitarnya<br><span style="opacity:.85">Di luar Jogja? Bisa online</span></span><b style="font:800 32px/1 'Inter Tight'">WA 0857-0226-7143</b></div>""", pg="", foot=False, bg='kamar')
 
 # ================================================================ 13 · C · carousel: malam sebelum ujian
 def knoll():

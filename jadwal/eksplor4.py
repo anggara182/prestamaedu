@@ -43,7 +43,7 @@ add(0, 2, 'tentor', 'A Editorial tentor', 'C', ED + f"""
 <div class="tile abs" style="left:96px;right:96px;top:250px;height:560px;border-radius:4px"><img src="@@scene-temani" alt="Kak Laila menemani Fajar belajar malam" style="margin-top:-30px"></div>
 <h1 class="abs z ed-h" style="left:90px;top:850px;width:900px;font-size:96px">Teman belajar, <i>menjelang ujian.</i></h1>
 <div class="ed-rule" style="top:1110px"></div>
-<div class="abs z ed-k" style="left:96px;top:1134px">Ke rumah · Jogja</div><div class="abs z ed-k" style="left:400px;top:1134px">Online · dari mana saja</div><div class="abs z ed-k" style="right:96px;top:1134px;color:#E2620C">WA 0857-2926-9143</div>""", bg=None, foot=False)
+<div class="abs z ed-k" style="left:96px;top:1134px">Ke rumah · Jogja</div><div class="abs z ed-k" style="left:400px;top:1134px">Online · dari mana saja</div><div class="abs z ed-k" style="right:96px;top:1134px;color:#E2620C">WA 0857-0226-7143</div>""", bg=None, foot=False)
 
 # ============================================================ B · POSTER (blok warna, tipe raksasa, tokoh besar terpotong)
 PO = """<style>.po{font-family:'Inter Tight';font-weight:900;letter-spacing:-.03em;line-height:.86;text-transform:uppercase}</style>"""
@@ -64,7 +64,7 @@ add(1, 2, 'tentor', 'B Poster tentor', 'C', PO + f"""
 <div class="abs po" style="left:-30px;top:140px;font-size:330px;color:#F39A1E;opacity:.18;white-space:nowrap">Ujian</div>
 <div class="abs z po" style="left:72px;top:380px;font-size:190px;color:#1D1D1F">Diteman<span style="color:#1F7FC4">i.</span></div>
 <div class="abs z" style="left:80px;top:580px;width:560px;font:600 32px/1.35 Inter;color:#4A4A4F">Jelang ujian, tentor Prestama datang ke rumah. Di luar Jogja? Online.</div>
-<div class="abs z" style="left:80px;top:760px;padding:22px 30px;background:#1D1D1F;color:#fff;font:800 32px/1 'Inter Tight'">WA 0857-2926-9143</div>
+<div class="abs z" style="left:80px;top:760px;padding:22px 30px;background:#1D1D1F;color:#fff;font:800 32px/1 'Inter Tight'">WA 0857-0226-7143</div>
 {fig('w3-laila-lambai', 480, 760, alt='Kak Laila melambai')}""", bg=None)
 
 # ============================================================ C · BUKU CATATAN (kertas berpetak, tulisan tangan, selotip, coretan)
@@ -93,7 +93,7 @@ add(2, 2, 'tentor', 'C Catatan tentor', 'C', NB + f"""<div class="nb-paper"></di
 <h1 class="abs z nb-h" style="left:96px;top:180px;width:900px;font-size:120px">Jelang ujian,<br><span style="color:#1F7FC4">ada yang nemenin</span></h1>
 <div class="abs z" style="left:120px;top:520px;width:600px;padding:18px 18px 70px;background:#fff;box-shadow:0 26px 40px -26px rgba(29,29,31,.45);transform:rotate(2deg)"><img src="@@scene-temani" alt="Kak Laila menemani Fajar belajar malam" style="width:100%;display:block"><div class="nb-h" style="position:absolute;left:30px;bottom:14px;font-size:40px">belajar bareng Kak Laila ✏️</div></div>
 <div class="nb-tape" style="left:330px;top:500px;transform:rotate(-4deg)"></div>
-<div class="nb-note" style="left:640px;top:900px;width:340px;background:#CFE8FA;transform:rotate(-2deg)">Ke rumah: Jogja<br>Online: di mana aja<br><span style="font-size:34px">WA 0857-2926-9143</span></div>""", bg=None, foot=False)
+<div class="nb-note" style="left:640px;top:900px;width:340px;background:#CFE8FA;transform:rotate(-2deg)">Ke rumah: Jogja<br>Online: di mana aja<br><span style="font-size:34px">WA 0857-0226-7143</span></div>""", bg=None, foot=False)
 
 # ============================================================ D · WIDGET (gaya iOS: kartu widget, angka & cincin progres)
 WG = """<style>
@@ -127,7 +127,7 @@ add(3, 2, 'tentor', 'D Widget tentor', 'O', WG + f"""
   <div class="wg"><div class="wg-k"><span class="wg-dot" style="background:#F39A1E"></span>Ke rumah</div><b style="display:block;font:800 38px/1.1 'Inter Tight';margin-top:16px">Kota Jogja &amp; sekitarnya</b></div>
   <div class="wg"><div class="wg-k"><span class="wg-dot" style="background:#1F7FC4"></span>Online</div><b style="display:block;font:800 38px/1.1 'Inter Tight';margin-top:16px">Dari luar Jogja</b></div>
 </div>
-<div class="abs z" style="left:72px;right:72px;top:1150px;padding:26px 34px;border-radius:999px;background:#25B35A;color:#fff;font:800 34px/1 'Inter Tight';text-align:center">WhatsApp 0857-2926-9143</div>""", bg='kamar', foot=False)
+<div class="abs z" style="left:72px;right:72px;top:1150px;padding:26px 34px;border-radius:999px;background:#25B35A;color:#fff;font:800 34px/1 'Inter Tight';text-align:center">WhatsApp 0857-0226-7143</div>""", bg='kamar', foot=False)
 
 # ============================================================ E · KOMIK (panel bercerita, gelembung dialog, narasi)
 KM = """<style>
@@ -157,7 +157,7 @@ add(4, 2, 'tentor', 'E Komik tentor', 'O', KM + f"""
 {panel(72, 280, 936, 560, '#14204A', '1', '<img src="@@scene-temani" alt="Kak Laila menemani Fajar belajar malam" style="width:100%;margin-top:-30px">')}
 <div class="km-b" style="left:110px;top:330px;width:330px">“Bagian ini yang bikin bingung, Kak.”</div>
 <div class="km-b" style="left:620px;top:740px;width:340px;background:#E3F0FA">“Yuk, kita urai pelan-pelan.”</div>
-{panel(72, 876, 936, 330, '#fff', '2', '<div style="position:absolute;left:50px;top:80px;font:800 40px/1.25 Inter Tight,sans-serif;color:#1D1D1F">Tentor datang ke rumah di Jogja,<br>atau online dari luar Jogja.</div><div style="position:absolute;left:50px;bottom:40px;font:800 34px/1 Inter Tight,sans-serif;color:#E2620C">WA 0857-2926-9143</div>')}""", bg=None, foot=False)
+{panel(72, 876, 936, 330, '#fff', '2', '<div style="position:absolute;left:50px;top:80px;font:800 40px/1.25 Inter Tight,sans-serif;color:#1D1D1F">Tentor datang ke rumah di Jogja,<br>atau online dari luar Jogja.</div><div style="position:absolute;left:50px;bottom:40px;font:800 34px/1 Inter Tight,sans-serif;color:#E2620C">WA 0857-0226-7143</div>')}""", bg=None, foot=False)
 
 # ============================================================ OBJEK SEKOLAH (adrian 26 Nov: "tambahin objek anak sekolah ... biar ga avatar doang")
 from props import P
@@ -214,5 +214,5 @@ addF(2, 'tentor', 'F Flatlay tentor', f"""
 <div class="sheet" style="left:420px;top:720px;width:560px;height:440px;padding:46px 48px;transform:rotate(2deg);z-index:6;border-radius:6px">
   <h1 class="T" style="font-size:64px;font-weight:800">Les privat <em>SD &amp; SMP</em></h1>
   <div style="margin-top:24px;font:600 28px/1.6 Inter">Ke rumah: Kota Jogja &amp; sekitarnya<br>Online: dari luar Jogja</div>
-  <div style="margin-top:20px;font:800 34px/1 'Inter Tight';color:#E2620C">WA 0857-2926-9143</div></div>
+  <div style="margin-top:20px;font:800 34px/1 'Inter Tight';color:#E2620C">WA 0857-0226-7143</div></div>
 {P('tas', 740, 130, 260, rot=10)}{P('tempatpensil', 40, 820, 340, rot=-10)}{P('bukutulis', 90, 1060, 200, rot=8)}{P('weker', 820, 1170, 150, jam=(16, 0), rot=-10)}{P('pensil', 300, 1180, 320, rot=-6, z=8)}""")

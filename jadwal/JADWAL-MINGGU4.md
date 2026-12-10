@@ -143,7 +143,7 @@ Jelang ujian, si kecil nggak harus belajar sendirian 🤝
 
 Tentor Prestama mendampingi satu murid dengan cara belajar yang sesuai gaya belajarnya: mengulang materi, latihan soal, dan membangun rasa percaya diri. Untuk SD dan SMP.
 
-📲 Konsultasi & pendaftaran: WhatsApp 0857-2926-9143 (link di bio)
+📲 Konsultasi & pendaftaran: WhatsApp 0857-0226-7143 (link di bio)
 📍 Les privat ke rumah: Kota Jogja dan sekitarnya
 💻 Di luar Jogja? Bisa les privat online dari mana saja
 

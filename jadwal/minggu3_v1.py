@@ -1,6 +1,6 @@
 """Minggu 3 (29 Nov 15.00 – 6 Des 2026), tema: membaca & memahami soal. Disetujui adrian 22 Nov (rencana umum)."""
 from feedgen import board
-WA = "📲 Konsultasi & pendaftaran: WhatsApp 0857-2926-9143 (link di bio)"
+WA = "📲 Konsultasi & pendaftaran: WhatsApp 0857-0226-7143 (link di bio)"
 AREA = "📍 Les privat ke rumah: Kota Jogja dan sekitarnya\n💻 Di luar Jogja? Bisa les privat online dari mana saja"
 COLORS = "OBCB"  # urutan warna grid: tiap post beda dengan sebelumnya dan dengan 3 post sebelumnya
 POSTS = []  # dict(when, slug, kind, boards=[(nama, html)] | reel info, caption)
@@ -128,7 +128,7 @@ single("2026-12-03T18:30", "Les privat SMP", """Les privat SMP bersama Prestama 
 Satu tentor fokus pada satu murid, dengan cara belajar yang disesuaikan gaya belajarnya.
 
 """ + WA + "\n" + AREA, "#PrestamaEducation #LesPrivatSMP #LesPrivatJogja #LesPrivatOnline",
-       pg="Les privat SMP", head="Les privat SMP, *satu tentor* satu murid.", sub="Datang ke rumah di Jogja, atau online dari luar Jogja.", fig="w3-salma-buku", bg="kelas", box="Konsultasi WhatsApp 0857-2926-9143")
+       pg="Les privat SMP", head="Les privat SMP, *satu tentor* satu murid.", sub="Datang ke rumah di Jogja, atau online dari luar Jogja.", fig="w3-salma-buku", bg="kelas", box="Konsultasi WhatsApp 0857-0226-7143")
 single("2026-12-04T12:00", "Menceritakan ulang", """Ajak anak menceritakan ulang bacaannya.
 
 Kalau ia bisa menceritakan dengan kata-katanya sendiri, berarti ia benar-benar paham. Kalau belum, baca lagi bagian yang terlewat bersama-sama.
@@ -175,7 +175,7 @@ single("2026-12-06T12:00", "Les ke rumah atau online", """Les privat ke rumah, a
 Satu tentor fokus pada satu anak, dengan metode yang disesuaikan gaya belajarnya.
 
 """ + WA + "\n" + AREA + "\n\nLangkah Pasti Menuju Prestasi ✨", "#PrestamaEducation #LesPrivatJogja #LesPrivatOnline #LesPrivatSD",
-       pg="Les privat SD & SMP", head="Les privat ke rumah, *atau online.*", sub="Kota Jogja dan sekitarnya. Di luar Jogja? Bisa online.", fig="w3-laila-lambai", bg="teras", box="Konsultasi WhatsApp 0857-2926-9143")
+       pg="Les privat SD & SMP", head="Les privat ke rumah, *atau online.*", sub="Kota Jogja dan sekitarnya. Di luar Jogja? Bisa online.", fig="w3-laila-lambai", bg="teras", box="Konsultasi WhatsApp 0857-0226-7143")
 single("2026-12-06T15:00", "Rekap tips membaca", """Rekap minggu ini: 3 cara bikin anak betah membaca.
 
 1. Mulai dari bacaan yang ia suka.

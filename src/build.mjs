@@ -3,7 +3,7 @@
 import { writeFileSync } from 'node:fs';
 
 const TAGLINE = 'Langkah Pasti Menuju Prestasi';
-const WA = '0857-2926-9143';
+const WA = '0857-0226-7143';
 
 /* ---------- primitives ---------- */
 // Aspect ratios (w/h) of each framing's viewBox, see char/render-chars.tsx.

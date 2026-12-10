@@ -13,7 +13,7 @@ Karena langkah yang tepat adalah langkah yang pasti.
 
 Langkah Pasti Menuju Prestasi ✨
 
-📲 Konsultasi & pendaftaran: WhatsApp 0857-2926-9143 (link di bio)
+📲 Konsultasi & pendaftaran: WhatsApp 0857-0226-7143 (link di bio)
 
 #PrestamaEducation #LesPrivatSD #LesPrivatSMP #LangkahPastiMenujuPrestasi #LesPrivatJogja
 
@@ -60,7 +60,7 @@ Les privat yang menyesuaikan anak, bukan sebaliknya.
 04 Online dari mana saja. Di luar Jogja? Tetap les privat, lewat layar.
 
 Ingin tahu lebih lanjut? Tim kami siap berdiskusi dengan Ayah dan Bunda.
-📲 Konsultasi & pendaftaran: WhatsApp 0857-2926-9143 (link di bio)
+📲 Konsultasi & pendaftaran: WhatsApp 0857-0226-7143 (link di bio)
 
 #PrestamaEducation #LesPrivatSD #LesPrivatSMP #LesPrivatJogja #LesPrivatOnline
 
@@ -88,7 +88,7 @@ Sebelum mengajar, kami mengenal terlebih dulu.
 
 Setiap murid Prestama Education menjalani empat langkah: mengenali, merancang, mendampingi, dan mengevaluasi. Semua bersama satu tentor yang sama, di rumah atau lewat les online, sehingga setiap sesi punya arah yang jelas.
 
-📲 Konsultasi & pendaftaran: WhatsApp 0857-2926-9143 (link di bio)
+📲 Konsultasi & pendaftaran: WhatsApp 0857-0226-7143 (link di bio)
 
 #PrestamaEducation #LesPrivat #GayaBelajarAnak #LesPrivatJogja
 
@@ -142,7 +142,7 @@ Tidak perlu antar-jemput ke tempat les.
 Tentor Prestama Education datang langsung ke rumah, sehingga anak belajar di tempat yang paling nyaman baginya. Lebih fleksibel lagi, tersedia juga les privat online dengan pendampingan tentor yang sama.
 
 Konsultasi dan pendaftaran:
-📲 WhatsApp 0857-2926-9143
+📲 WhatsApp 0857-0226-7143
 📍 Les privat ke rumah: Kota Jogja dan sekitarnya
 💻 Di luar Jogja? Bisa les privat online dari mana saja
 
@@ -174,7 +174,7 @@ Kadang yang terlihat seperti malas sebenarnya tanda anak sedang kesulitan. Kenal
 
 Simpan post ini dan bagikan ke sesama orang tua 📌
 
-Butuh teman diskusi? Konsultasi via WhatsApp 0857-2926-9143.
+Butuh teman diskusi? Konsultasi via WhatsApp 0857-0226-7143.
 
 #PrestamaEducation #ParentingBelajar #TipsOrangTua #LesPrivatJogja
 
@@ -244,7 +244,7 @@ Belajar di rumah, tentornya yang datang.
 Tanpa antar-jemput, satu tentor fokus pada satu anak, dengan metode yang disesuaikan gaya belajarnya. Tersedia juga les privat online.
 
 Konsultasi & pendaftaran:
-📲 WhatsApp 0857-2926-9143
+📲 WhatsApp 0857-0226-7143
 📍 Les privat ke rumah: Kota Jogja dan sekitarnya
 💻 Di luar Jogja? Bisa les privat online dari mana saja
 
@@ -351,7 +351,7 @@ Di luar Jogja? Tetap bisa les privat.
 Les privat online bareng Prestama: satu tentor fokus pada satu anak, metode disesuaikan gaya belajarnya, cukup pakai laptop atau HP dan internet.
 
 Konsultasi & pendaftaran:
-📲 WhatsApp 0857-2926-9143
+📲 WhatsApp 0857-0226-7143
 📍 Les privat ke rumah: Kota Jogja dan sekitarnya
 💻 Di luar Jogja? Bisa les privat online dari mana saja
 

@@ -71,7 +71,7 @@ class Component extends DCLogic {{
     open(f'{C}/{name}.dc.html', 'w').write(html)
 FT_D = '<div class="ft" style="color:#fff">Langkah Pasti Menuju Prestasi</div>'
 FT_L = '<div class="ft" style="color:#1D1D1F">Langkah Pasti Menuju Prestasi</div>'
-WA = '0857-2926-9143'
+WA = '0857-0226-7143'
 
 # ---------- 01 · tangga ----------
 page('V2-Main', 'V2 01 Langkah Pasti', '''

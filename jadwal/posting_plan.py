@@ -1,6 +1,6 @@
 """Rencana posting IG @prestamaedu.id (disetujui adrian 21 Nov 2026): 3x sehari 12.00/15.00/18.30 WIB, mulai aktivasi 21 Nov 15.00.
 Dipakai untuk membuat JADWAL-POSTING.md dan untuk menjadwalkan di Repliz (src/repliz_prestama.py)."""
-WA = "📲 Konsultasi & pendaftaran: WhatsApp 0857-2926-9143 (link di bio)"
+WA = "📲 Konsultasi & pendaftaran: WhatsApp 0857-0226-7143 (link di bio)"
 AREA = "📍 Les privat ke rumah: Kota Jogja dan sekitarnya\n💻 Di luar Jogja? Bisa les privat online dari mana saja"
 FOLLOW = "Follow @prestamaedu.id biar nggak ketinggalan materi lainnya."
 P = []
@@ -72,7 +72,7 @@ post("2026-11-24T15:00", "09 · Datang ke rumah, atau online", "image", ["V2-P09
 Tentor Prestama Education datang langsung ke rumah, sehingga anak belajar di tempat yang paling nyaman baginya. Lebih fleksibel lagi, tersedia juga les privat online dengan pendampingan tentor yang sama.
 
 Konsultasi dan pendaftaran:
-📲 WhatsApp 0857-2926-9143
+📲 WhatsApp 0857-0226-7143
 """ + AREA + "\n\nLangkah Pasti Menuju Prestasi ✨", "#PrestamaEducation #LesPrivatJogja #LesPrivatOnline #LesPrivatSD")
 post("2026-11-24T18:30", "W1 · Motivasi 20 menit", "image", ["W1V2-SEN"], """20 menit sehari, lebih nempel dari 3 jam semalam.
 
@@ -85,7 +85,7 @@ Kadang yang terlihat seperti malas sebenarnya tanda anak sedang kesulitan. Kenal
 
 Simpan post ini dan bagikan ke sesama orang tua 📌
 
-Butuh teman diskusi? Konsultasi via WhatsApp 0857-2926-9143.""", "#PrestamaEducation #ParentingBelajar #TipsOrangTua #LesPrivatJogja")
+Butuh teman diskusi? Konsultasi via WhatsApp 0857-0226-7143.""", "#PrestamaEducation #ParentingBelajar #TipsOrangTua #LesPrivatJogja")
 post("2026-11-25T15:00", "W1 · Tantangan #2", "image", ["W1V2-RAB"], """Temukan gagasan utamanya 🧠
 
 Tantangan Bahasa Indonesia untuk persiapan TKA SD.
@@ -115,7 +115,7 @@ post("2026-11-26T18:30", "W1 · Tentornya yang datang", "image", ["W1V2-MIN"], "
 Tanpa antar-jemput, satu tentor fokus pada satu anak, dengan metode yang disesuaikan gaya belajarnya. Tersedia juga les privat online.
 
 Konsultasi & pendaftaran:
-📲 WhatsApp 0857-2926-9143
+📲 WhatsApp 0857-0226-7143
 """ + AREA + "\n\nLangkah Pasti Menuju Prestasi ✨", "#PrestamaEducation #LesPrivatJogja #LesPrivatKeRumah #LesPrivatOnline")
 post("2026-11-27T12:00", "🎬 Tips Ngajar #1", "reel", ["video:tips-ngajar-01", "cover:cover-tn01"], """Anak sering mentok di soal cerita? Coba temani dengan 3 langkah ini 👇
 
@@ -163,7 +163,7 @@ post("2026-11-29T12:00", "W2 · Les online", "image", ["W2-MIN"], """Di luar Jog
 Les privat online bareng Prestama: satu tentor fokus pada satu anak, metode disesuaikan gaya belajarnya, cukup pakai laptop atau HP dan internet.
 
 Konsultasi & pendaftaran:
-📲 WhatsApp 0857-2926-9143
+📲 WhatsApp 0857-0226-7143
 """ + AREA + "\n\nLangkah Pasti Menuju Prestasi ✨", "#PrestamaEducation #LesPrivatOnline #LesPrivatJogja #LesPrivatSD")
 
 if __name__ == "__main__":

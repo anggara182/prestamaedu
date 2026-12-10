@@ -55,7 +55,7 @@ Untuk SD, tanggal ASAS di kalender tercantum untuk kelas VI. Jadwal tiap sekolah
 
 Semangat menemani si kecil belajar minggu ini 💪 Simpan post ini sebagai pengingat 📌
 
-📲 Butuh teman belajar jelang ujian? Konsultasi WhatsApp 0857-2926-9143 (link di bio)
+📲 Butuh teman belajar jelang ujian? Konsultasi WhatsApp 0857-0226-7143 (link di bio)
 📍 Les privat ke rumah: Kota Jogja dan sekitarnya · 💻 Di luar Jogja? Bisa online
 
 Sumber: Lampiran Kalender Pendidikan TA 2026/2027 SD & SMP, Dinas Pendidikan, Pemuda, dan Olahraga Kota Yogyakarta.

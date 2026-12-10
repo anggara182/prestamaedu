@@ -145,7 +145,7 @@ Les privat SMP bersama Prestama Education 📘
 
 Satu tentor fokus pada satu murid, dengan cara belajar yang disesuaikan gaya belajarnya. Cocok untuk mengejar materi sekolah maupun persiapan TKA SMP.
 
-📲 Konsultasi & pendaftaran: WhatsApp 0857-2926-9143 (link di bio)
+📲 Konsultasi & pendaftaran: WhatsApp 0857-0226-7143 (link di bio)
 📍 Les privat ke rumah: Kota Jogja dan sekitarnya
 💻 Di luar Jogja? Bisa les privat online dari mana saja
 
@@ -224,7 +224,7 @@ Tentornya yang datang ke rumah, atau belajar online dari mana saja 🏡💻
 
 Satu tentor fokus pada satu anak, dengan metode yang disesuaikan gaya belajarnya. Untuk SD dan SMP.
 
-📲 Konsultasi & pendaftaran: WhatsApp 0857-2926-9143 (link di bio)
+📲 Konsultasi & pendaftaran: WhatsApp 0857-0226-7143 (link di bio)
 📍 Les privat ke rumah: Kota Jogja dan sekitarnya
 💻 Di luar Jogja? Bisa les privat online dari mana saja
 

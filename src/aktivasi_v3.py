@@ -106,7 +106,7 @@ def bg(k, tint): return f'<div class="bgi"><img src="{img(k)}" alt=""></div><div
 def fg(k, alt, left, h, extra=''): return f'<img class="fg" src="{img(k)}" alt="{alt}" style="left:{left}px;height:{h}px;{extra}">'
 FT_D = '<div class="ft" style="color:#fff">Langkah Pasti Menuju Prestasi</div>'
 FT_L = '<div class="ft" style="color:#1D1D1F">Langkah Pasti Menuju Prestasi</div>'
-WA = '0857-2926-9143'
+WA = '0857-0226-7143'
 ORANGE_T = 'radial-gradient(70% 50% at 10% 0%,rgba(255,200,120,.75),rgba(255,200,120,0) 70%),linear-gradient(180deg,rgba(244,150,28,.94) 0%,rgba(243,146,24,.80) 42%,rgba(236,112,10,.55) 100%)'
 BLUE_T = 'radial-gradient(70% 50% at 90% 0%,rgba(110,190,245,.55),rgba(110,190,245,0) 70%),linear-gradient(180deg,rgba(24,108,180,.95) 0%,rgba(22,100,170,.82) 45%,rgba(12,60,115,.70) 100%)'
 CHECK = '<svg width="44" height="44" viewBox="0 0 44 44" style="flex:0 0 44px"><circle cx="22" cy="22" r="22" fill="url(#g{i})"/><path d="M13 22.5l6 6 12-13" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="g{i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient></defs></svg>'

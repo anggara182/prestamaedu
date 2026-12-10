@@ -76,7 +76,7 @@ Aturan teknis:
 ## Konten feed
 
 - 9 post aktivasi di kanvas Design (page "Post Aktivasi"), sumber di `canvas/` dan `src/build.mjs`.
-- Caption di `CAPTIONS.md`. WhatsApp konsultasi & pendaftaran: **0857-2926-9143** (link: wa.me/6285729269143). Area layanan: **Kota Jogja dan sekitarnya** untuk les ke rumah; di luar Jogja lewat les online. Hashtag kota `#LesPrivatJogja`. Data lain yang belum ada tetap placeholder `[...]`, jangan dikarang.
+- Caption di `CAPTIONS.md`. WhatsApp konsultasi & pendaftaran: **0857-0226-7143** (link: wa.me/6285702267143). Area layanan: **Kota Jogja dan sekitarnya** untuk les ke rumah; di luar Jogja lewat les online. Hashtag kota `#LesPrivatJogja`. Data lain yang belum ada tetap placeholder `[...]`, jangan dikarang.
 - Klaim/tanggal (mis. jadwal TKA) harus bersumber; tandai bila belum resmi.
 
 ## Repliz (penjadwalan)
@@ -154,7 +154,7 @@ Aturan teknis:
 ## Sosmed kit (page "Sosmed Kit", 21 Nov)
 
 - Foto profil terpilih: **03 · logo cream** (`output/sosmed/03-logo-cream.png`, 1080×1080). Opsi lain + generator: `src/sosmed_kit.py`. Hanya logo redesign (lampu oranye, buku biru).
-- Bio: 5 opsi di `output/sosmed/bio.json` (semua ≤150 karakter); link bio `wa.me/6285729269143`. Nama: "Prestama Education · Les Privat SD & SMP".
+- Bio: 5 opsi di `output/sosmed/bio.json` (semua ≤150 karakter); link bio `wa.me/6285702267143`. Nama: "Prestama Education · Les Privat SD & SMP".
 
 ## Variasi desain feed (wajib, adrian 23 Nov: "desainnya jadi sama semua generic")
 

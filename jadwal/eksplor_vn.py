@@ -60,7 +60,7 @@ add(2, 'tentor', 'G Vietnam tentor', 'C', f"""
 {burst(720, 470, 250, '#FF9F1C', 'Privat<br>1 : 1', rot=10, fs=38)}
 <div class="vn-pill" style="left:90px;top:1060px;z-index:15">🏠 Ke rumah · Jogja</div>
 <div class="vn-pill" style="left:540px;top:1060px;z-index:15;background:#E3F0FA">💻 Online</div>
-<div class="vn-pill" style="left:90px;top:1175px;z-index:15;background:#25B35A;color:#fff">WA 0857-2926-9143</div>
+<div class="vn-pill" style="left:90px;top:1175px;z-index:15;background:#25B35A;color:#fff">WA 0857-0226-7143</div>
 <div class="stk">{P('tas', 820, 820, 210, rot=12, z=10)}{P('bukutulis', 40, 900, 130, rot=-12, z=10)}{P('bintang', 940, 1150, 90, rot=10, z=10)}</div>
 {SPARK(80, 500, 46, '#fff')}{SPARK(990, 420, 50, '#FF9F1C')}""")
 

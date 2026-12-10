@@ -4,7 +4,7 @@ Urutan warna grid (tanpa Reels): O B C B C O C B C O C B C O C B C O C B  -> tia
 (nyambung dari Minggu 2: ... C C C B)."""
 from feedv3 import page, fig, fw
 
-WA = "📲 Konsultasi & pendaftaran: WhatsApp 0857-2926-9143 (link di bio)"
+WA = "📲 Konsultasi & pendaftaran: WhatsApp 0857-0226-7143 (link di bio)"
 AREA = "📍 Les privat ke rumah: Kota Jogja dan sekitarnya\n💻 Di luar Jogja? Bisa les privat online dari mana saja"
 FOLLOW = "follow @prestamaedu.id biar nggak ketinggalan"
 POSTS = []
@@ -21,7 +21,7 @@ def reel(when, slug, video, cover, caption, tags):
     POSTS.append(dict(when=when, slug=slug, kind='reel', video=video, cover=cover, caption=caption.strip() + '\n\n' + tags))
 
 WAICON = '<i><svg width="22" height="22" viewBox="0 0 24 24"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.2 1.4Z"/></svg></i>'
-def wa(): return f'<span class="wa">{WAICON}0857-2926-9143</span>'
+def wa(): return f'<span class="wa">{WAICON}0857-0226-7143</span>'
 
 # ======================================================================================= 01 · O
 single("2026-11-29T15:00", "Tanya bagian yang bikin bingung", "O", """
