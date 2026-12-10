@@ -22,6 +22,8 @@ import { SLIDES as P04 } from "./slides-p04";
 import { SLIDES as W1 } from "./slides-w1";
 import { SLIDES as W3 } from "./slides-w3";
 import W3_IDS from "./slides-w3-ids.json";
+import { SLIDES as W4 } from "./slides-w4";
+import W4_IDS from "./slides-w4-ids.json";
 const W1_IDS = ["SEL-1", "SEL-2", "SEL-3", "SEL-4", "SEL-5", "SEL-6", "SEL-7", "JUM-1", "JUM-2", "SAB-1", "SAB-2", "SAB-3"];
 
 export const Root: React.FC = () => (
@@ -38,5 +40,6 @@ export const Root: React.FC = () => (
     {P04.map((sl, i) => <Composition key={`p04-${i}`} id={`Carousel04-${i + 1}`} component={MotionSlide} defaultProps={{ ...sl, ambient: true }} durationInFrames={168} fps={24} width={1080} height={1350} />)}
     {W1.map((sl, i) => <Composition key={`w1-${i}`} id={`CarouselW1-${W1_IDS[i]}`} component={MotionSlide} defaultProps={{ ...sl, ambient: true }} durationInFrames={168} fps={24} width={1080} height={1350} />)}
     {W3.map((sl, i) => <Composition key={`w3-${i}`} id={`Carousel-${W3_IDS[i]}`} component={MotionSlide} defaultProps={{ ...sl, ambient: true }} durationInFrames={168} fps={24} width={1080} height={1350} />)}
+    {W4.map((sl, i) => <Composition key={`w4-${i}`} id={`Carousel-${W4_IDS[i]}`} component={MotionSlide} defaultProps={{ ...sl, ambient: true }} durationInFrames={168} fps={24} width={1080} height={1350} />)}
   </>
 );

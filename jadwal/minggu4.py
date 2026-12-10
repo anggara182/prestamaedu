@@ -52,7 +52,7 @@ Belum bisa semua materi? Itu wajar 🤍
 
 Nggak perlu panik. Pilih satu bab dulu malam ini, pahami pelan-pelan. Besok lanjut bab berikutnya.
 
-Semangat menyambut minggu ujian ✨""", "#PrestamaEducation #SemangatBelajar #PersiapanUjian", f"""
+Semangat belajar ✨""", "#PrestamaEducation #SemangatBelajar #PersiapanUjian", f"""
 <div class="abs z" style="left:90px;top:210px"><div class="eb">Semangat belajar</div></div>
 <div class="abs z T" style="left:84px;top:280px;width:900px;font-size:150px;font-weight:800;line-height:.98">Belum bisa semua?<br><em>Wajar.</em></div>
 <p class="lead abs z" style="left:96px;top:770px;width:420px;font-size:32px">Mulai dari satu bab hari ini. Besok lanjut lagi.</p>
@@ -92,7 +92,7 @@ Satu bab terasa banyak? Pecah jadi 4 langkah 📖
 3. Kerjakan 5 soal latihan
 4. Jelaskan ulang dengan kata-kata sendiri
 
-Geser untuk contohnya, lalu simpan buat persiapan ujian 📌""", "#PrestamaEducation #TipsBelajar #PersiapanUjian #LesPrivatSD", [
+Geser untuk contohnya, lalu simpan buat belajar di rumah 📌""", "#PrestamaEducation #TipsBelajar #PersiapanUjian #LesPrivatSD", [
     f"""{head('4 langkah · geser →', 'Satu bab? <em>Pecah jadi 4 langkah.</em>', 96)}
 <div class="card abs z" style="left:96px;width:560px;top:640px;padding:34px 38px">
   <div style="{LABEL};margin-bottom:12px">Bab 3</div><b style="font:800 52px/1.05 'Inter Tight'">Pecahan</b>
@@ -133,14 +133,14 @@ ptile = lambda n, ic, t: (f'<div class="glassl" style="padding:30px 30px 32px;ba
                           f'<div style="width:96px;height:96px;border-radius:24px;background:#F6F1E8;display:grid;place-items:center">{ic}</div><b class="T gtb" style="font-size:64px">{n}</b></div>'
                           f'<b style="display:block;margin-top:22px;font:800 40px/1.1 \'Inter Tight\'">{t}</b></div>')
 single("2026-12-08T18:30", "Kuis mapel deg-degan", "C", """
-Mapel apa yang paling bikin si kecil deg-degan jelang ujian? 😬
+Mapel apa yang paling bikin si kecil deg-degan? 😬
 
 1. Matematika
 2. IPA
 3. Bahasa Indonesia
 4. Bahasa Inggris
 
-Jawab angkanya di komentar 👇 Nanti kita bagikan tips untuk mapel yang paling banyak dipilih.""", "#PrestamaEducation #KuisOrangTua #PersiapanUjian #LesPrivatJogja", f"""
+Jawab angkanya di komentar 👇 Setiap anak punya mapel yang terasa lebih menantang, dan itu wajar.""", "#PrestamaEducation #KuisOrangTua #PersiapanUjian #LesPrivatJogja", f"""
 {head('Kuis orang tua', 'Mapel yang paling bikin <em>deg-degan?</em>', 92)}
 <div class="abs z" style="left:96px;right:96px;top:540px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px">
 {ptile(1, I_MAT, 'Matematika')}{ptile(2, I_IPA, 'IPA')}{ptile(3, I_BIN, 'Bahasa Indonesia')}{ptile(4, I_BIG, 'Bahasa Inggris')}</div>
@@ -277,12 +277,12 @@ Simpan trik ini buat latihan soal di rumah 📌""", "#PrestamaEducation #TipsUji
 
 # ================================================================ 12 · B · layanan jelang ujian
 single("2026-12-11T15:00", "Jelang ujian ditemani tentor", "B", """
-Jelang ujian, si kecil nggak harus belajar sendirian 🤝
+Libur semester sebentar lagi. Belajar tetap bisa jalan, santai tapi rutin 🤝
 
-Tentor Prestama mendampingi satu murid dengan cara belajar yang sesuai gaya belajarnya: mengulang materi, latihan soal, dan membangun rasa percaya diri. Untuk SD dan SMP.
+Tentor Prestama mendampingi satu murid dengan cara belajar yang sesuai gaya belajarnya: mengulang materi semester ini, menyiapkan TKA, dan membangun rasa percaya diri. Untuk SD dan SMP.
 
 """ + WA + "\n" + AREA, "#PrestamaEducation #LesPrivatJogja #LesPrivatOnline #PersiapanUjian", f"""
-{head('Les privat SD &amp; SMP', 'Jelang ujian, <em>ada yang menemani.</em>', 92)}
+{head('Les privat SD &amp; SMP', 'Libur semester, <em>belajar tetap jalan.</em>', 92)}
 <div class="tile abs" style="left:96px;right:96px;top:520px;height:520px"><img src="@@scene-temani" alt="Kak Laila menemani Fajar belajar di malam hari" style="margin-top:-30px"></div>
 <div class="glass abs z" style="left:96px;right:96px;top:1080px;padding:24px 30px;display:flex;justify-content:space-between;align-items:center"><span style="font:500 24px/1.3 Inter">Ke rumah: Kota Jogja dan sekitarnya<br><span style="opacity:.85">Di luar Jogja? Bisa online</span></span><b style="font:800 32px/1 'Inter Tight'">WA 0857-2926-9143</b></div>""", pg="", foot=False, bg='kamar')
 
@@ -343,32 +343,32 @@ Si kecil punya singkatan andalan untuk menghafal? Bagikan di komentar 👇""", "
 
 # ================================================================ 15 · C · kalimat penyemangat
 single("2026-12-12T15:00", "Kalimat penyemangat", "C", """
-Satu kalimat sebelum ujian bisa bikin si kecil lebih tenang 💛
+Minggu ini si kecil terima rapor. Satu kalimat dari Bunda/Ayah bisa sangat berarti 💛
 
-• "Kerjakan pelan-pelan, kamu bisa."
+• "Kamu sudah berusaha, itu yang penting."
 • "Apa pun hasilnya, usahamu berarti."
-• "Habis ujian, kita jalan-jalan, yuk!"
+• "Yuk, kita lihat bagian yang bisa kita tingkatkan bareng."
 
 Kalimat penyemangat andalan di rumah apa? Tulis di komentar 👇""", "#PrestamaEducation #TipsOrangTua #SemangatBelajar #PersiapanUjian", f"""
-{head('Untuk orang tua', 'Satu kalimat <em>sebelum ujian.</em>', 96)}
-<div class="bub bl" style="left:96px;top:520px;width:560px;font-size:36px">“Kerjakan pelan-pelan, kamu bisa.”</div>
+{head('Untuk orang tua', 'Satu kalimat <em>saat terima rapor.</em>', 96)}
+<div class="bub bl" style="left:96px;top:520px;width:560px;font-size:36px">“Kamu sudah berusaha, itu yang penting.”</div>
 <div class="bub br" style="left:300px;top:690px;width:600px;font-size:36px;background:#1F7FC4;color:#fff">“Apa pun hasilnya, usahamu berarti.”</div>
-<div class="bub bl" style="left:96px;top:860px;width:560px;font-size:36px">“Habis ujian, kita jalan-jalan, yuk!”</div>
+<div class="bub bl" style="left:96px;top:860px;width:560px;font-size:36px">“Yuk, lihat bagian yang bisa kita tingkatkan bareng.”</div>
 <div class="bub br" style="left:300px;top:1030px;width:420px;font-size:34px;background:transparent;border:3px dashed #C9BFAE;box-shadow:none;color:#6E6E73">Kalimatmu? 👇</div>
 {fig('w3-zahra-lambai', 720, 470, z=11)}""", pg="", foot=False, bg='ruangtamu')
 
 # ================================================================ 16 · B · rekap 2×2
-RK = [('🗓️', 'Bagi materi per hari', 'Satu mapel, 30 menit'), ('🃏', 'Kartu soal', 'Kocok, tebak, ulang'), ('🧠', 'Peta pikiran', 'Satu bab, satu halaman'), ('✏️', 'Coret yang jelas salah', 'Lalu pilih yang tersisa')]
+RK = [('🌈', 'Jembatan keledai', 'Hafalan pakai singkatan'), ('🃏', 'Kartu soal', 'Kocok, tebak, ulang'), ('🧠', 'Peta pikiran', 'Satu bab, satu halaman'), ('✏️', 'Coret yang jelas salah', 'Lalu pilih yang tersisa')]
 NUMS = ['01', '02', '03', '04']
 single("2026-12-13T12:00", "Rekap minggu ini", "B", """
 Rekap tips minggu ini ✅
 
-1. Bagi materi per hari
+1. Jembatan keledai: hafalan pakai singkatan
 2. Bikin kartu soal
 3. Peta pikiran: satu bab, satu halaman
 4. Coret jawaban yang jelas salah
 
-Mana yang paling membantu si kecil? Ceritakan di komentar 👇""", "#PrestamaEducation #PersiapanUjian #TipsBelajar #LesPrivatJogja", f"""
+Mana yang paling membantu si kecil? Ceritakan di komentar 👇""", "#PrestamaEducation #TipsBelajar #TipsOrangTua #LesPrivatJogja", f"""
 {head('Rekap minggu ini', 'Empat tips, <em>satu minggu.</em>', 100)}
 <div class="abs z" style="left:72px;right:72px;top:520px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px">
 {''.join(f'<div class="glass" style="padding:34px 32px 38px;min-height:290px;display:flex;flex-direction:column;justify-content:space-between"><b class="T gtw" style="font-size:72px;font-weight:900">{NUMS[i]}</b><div><b style="display:block;font:800 36px/1.12 Inter Tight,sans-serif">{t}</b><div style="font:500 24px/1.3 Inter;opacity:.85;margin-top:10px">{s}</div></div></div>' for i, (_, t, s) in enumerate(RK))}
@@ -397,7 +397,7 @@ Persegi panjang: panjang × lebar
 Segitiga: ½ × alas × tinggi
 Lingkaran: π × r × r
 
-Geser untuk contoh tiap bangun. Simpan buat latihan sebelum ujian 📌""", "#PrestamaEducation #MatematikaSD #PersiapanUjian #LesPrivatSD", [
+Geser untuk contoh tiap bangun. Simpan buat latihan di rumah 📌""", "#PrestamaEducation #MatematikaSD #PersiapanUjian #LesPrivatSD", [
     f"""{head('Geser untuk contohnya →', '4 rumus luas, <em>sekali lihat.</em>', 100)}
 <div class="abs z" style="left:96px;right:96px;top:540px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px">
 {''.join(f'<div class="glassl" style="padding:28px 30px;background:rgba(255,255,255,.85)"><div style="font:600 24px/1 Inter;color:#6E6E73">{a}</div><b class="T gtb" style="display:block;margin-top:14px;font-size:44px;font-weight:900">{b}</b></div>' for a, b in [('Persegi', 's × s'), ('Persegi panjang', 'p × l'), ('Segitiga', '½ × a × t'), ('Lingkaran', 'π × r × r')])}
