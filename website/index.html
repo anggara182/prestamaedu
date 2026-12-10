@@ -58,9 +58,9 @@ h3{font-size:21px;line-height:1.2;letter-spacing:-.01em}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font:600 16px/1 Inter,sans-serif;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s;position:relative}
 .btn:hover{transform:translateY(-2px)}
 .btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 6px var(--bl)}
-.btn.wa{background:var(--or);color:#fff;box-shadow:0 10px 24px rgba(243,154,30,.35),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn.wa{background:var(--or);color:#fff;box-shadow:0 6px 16px rgba(180,100,0,.22)}
 .btn.wa:hover{background:var(--or2)}
-.btn.wa.alt{background:var(--bl);box-shadow:0 10px 24px rgba(31,127,196,.3),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn.wa.alt{background:var(--bl);box-shadow:0 6px 16px rgba(20,80,140,.22)}
 .btn.wa.alt:hover{background:var(--bl2)}
 .btn.gl{color:#fff;background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
 .btn.white{background:#fff;color:var(--bl2);box-shadow:0 12px 28px rgba(120,60,0,.25)}
@@ -89,11 +89,11 @@ footer .brand img{height:40px}
 .stage{position:relative}
 .hero .stage{align-self:end;margin-bottom:calc(-1*clamp(72px,8vw,112px))}
 .crew{position:relative;display:flex;justify-content:center;align-items:flex-end;--k:clamp(.34px,.042vw,.6px)}
-.crew img{--s:1;height:calc(var(--s)*clamp(280px,34vw,480px));width:auto;transform-origin:50% 100%;filter:drop-shadow(0 18px 30px rgba(4,30,70,.25))}
+.crew img{--s:1;position:relative;height:calc(var(--s)*clamp(280px,36vw,500px));width:auto;transform-origin:50% 100%;filter:drop-shadow(0 18px 30px rgba(4,30,70,.25))}
 .crew .c1{--s:.8;z-index:2;margin-right:-6%;animation:sway 5.5s ease-in-out infinite}
 .crew .c2{z-index:1;animation:breathe 4.5s ease-in-out infinite}
 .crew .c3{--s:.92;z-index:2;margin-left:-7%;animation:hop 3.2s ease-in-out infinite}
-.crew::before{content:"";position:absolute;left:10%;right:10%;bottom:0;height:60%;background:radial-gradient(closest-side,rgba(255,255,255,.35),transparent);filter:blur(10px);z-index:0}
+.crew::before{content:"";position:absolute;left:50%;bottom:-18%;width:min(560px,96%);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.22),rgba(255,255,255,.08) 70%,transparent);z-index:0}
 .fl{position:absolute;padding:12px 16px;border-radius:20px;font:600 14.5px/1.25 Inter;color:var(--ink);display:flex;align-items:center;gap:10px;animation:float 6s ease-in-out infinite;z-index:2}
 .fl i{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.92);flex:none;font-style:normal}
 .fl i svg{width:20px;height:20px}
@@ -107,7 +107,7 @@ footer .brand img{height:40px}
 @media(max-width:480px){.fl{padding:9px 12px;font-size:13px}.fl i{width:28px;height:28px}.fl small{display:none}}
 /* learning styles (orange) */
 .styles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:52px}
-.st{padding:0 26px 28px;color:var(--ink);background:#fff;border-radius:28px;overflow:hidden;transition:transform .3s,box-shadow .3s;box-shadow:0 16px 36px rgba(120,60,0,.18)}
+.st{padding:0 26px 28px;color:var(--ink);background:#fff;border-radius:28px;overflow:hidden;transition:transform .3s,box-shadow .3s;box-shadow:0 10px 28px rgba(120,60,0,.14)}
 .st:hover{transform:translateY(-6px)}
 .st .ch{height:240px;margin:0 -26px 22px;padding-top:20px;display:flex;justify-content:center;align-items:flex-end;background:#fdf0dc}
 .st:nth-child(2) .ch{background:#e3eff9}
@@ -121,7 +121,7 @@ footer .brand img{height:40px}
 .pl{background:#fff;border:1px solid var(--line);border-radius:28px;overflow:hidden;transition:transform .3s,box-shadow .3s}
 .pl:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(60,40,10,.10)}
 .pl .pic{aspect-ratio:4/3;background:#f4eee4;position:relative;overflow:hidden}
-.pl .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 80%;transition:transform .6s ease}
+.pl .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 72%;transition:transform .6s ease}
 .pl:hover .pic img{transform:scale(1.05)}
 .pl .pic.chr{background:linear-gradient(180deg,#e3eff9,#f6efe3)}
 .pl .pic.chr img{object-fit:cover;object-position:50% 2%;top:10%;height:90%}
@@ -157,8 +157,8 @@ footer .brand img{height:40px}
 /* steps */
 .steps{list-style:none;margin:52px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .steps li{padding:26px;border-radius:28px;background:#fff;border:1px solid var(--line);position:relative}
-.steps .dot{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:var(--blg);color:#fff;font:700 19px/1 "Inter Tight";box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 18px rgba(18,89,166,.25)}
-.steps li:nth-child(even) .dot{background:var(--org);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 18px rgba(243,154,30,.3)}
+.steps .dot{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:#e3eff9;color:var(--bl2);font:700 18px/1 "Inter Tight"}
+.steps li:nth-child(even) .dot{background:#fdf0dc;color:#9a5a00}
 .steps h3{margin-top:20px}
 .steps p{margin:8px 0 0;color:var(--mute);font-size:15.5px}
 @media(max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -168,7 +168,7 @@ footer .brand img{height:40px}
 .join{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
 .join ol{margin:30px 0 0;padding:0;list-style:none;display:grid;gap:18px}
 .join ol li{display:grid;grid-template-columns:38px minmax(0,1fr);gap:14px}
-.join ol b{width:38px;height:38px;border-radius:13px;background:var(--org);color:#fff;display:grid;place-items:center;font:700 16px/1 "Inter Tight"}
+.join ol b{width:38px;height:38px;border-radius:13px;background:#fdf0dc;color:#9a5a00;display:grid;place-items:center;font:700 16px/1 "Inter Tight"}
 .join ol p{margin:4px 0 0;color:var(--mute);font-size:16px}
 .join ol strong{font-weight:600}
 .phone{position:relative;padding:22px 34% 22px 22px;display:grid;gap:12px;background:#e9e1d3;border-radius:32px;min-height:420px;align-content:start;overflow:hidden}
@@ -265,7 +265,6 @@ dialog#pick[open] .pk{animation:rise .35s cubic-bezier(.2,.8,.2,1.1)}
 <main id="top">
 <section class="band blue dark hero">
   <div class="blob" style="width:520px;height:520px;background:#5fb2ff;top:-160px;right:-120px"></div>
-  <div class="blob" style="width:420px;height:420px;background:#F39A1E;bottom:-220px;left:-140px;opacity:.35;animation-delay:-6s"></div>
   <div class="wrap">
     <div class="copy rv">
       <p class="eyebrow">Les privat SD &amp; SMP</p>
@@ -285,8 +284,6 @@ dialog#pick[open] .pk{animation:rise .35s cubic-bezier(.2,.8,.2,1.1)}
         <img class="c2" src="assets/char/w3-laila-lambai.svg" alt="Kak Laila, tentor berkerudung, melambai">
         <img class="c3" src="assets/char/w3-fajar-tunjuk.svg" alt="Fajar, murid SMP, mengacungkan jari">
       </div>
-      <div class="fl glass light f1"><i><svg viewBox="0 0 24 24" fill="none" stroke="#1F7FC4" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></i><span>Satu tentor<small>untuk satu murid</small></span></div>
-      <div class="fl glass light f2"><i><svg viewBox="0 0 24 24" fill="none" stroke="#e0860a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></i><span>Datang ke rumah<small>Jogja dan sekitarnya</small></span></div>
     </div>
   </div>
 </section>
@@ -294,8 +291,7 @@ dialog#pick[open] .pk{animation:rise .35s cubic-bezier(.2,.8,.2,1.1)}
 <section class="band orange dark" id="metode">
   <div class="blob" style="width:480px;height:480px;background:#fff3c4;top:-180px;left:20%;opacity:.4"></div>
   <div class="wrap">
-    <p class="eyebrow rv">Filosofi kami</p>
-    <h2 class="rv">Setiap anak punya <span class="kd">cara belajarnya</span> sendiri.</h2>
+        <h2 class="rv">Setiap anak punya <span class="kd">cara belajarnya</span> sendiri.</h2>
     <p class="lead rv">Ada anak yang langsung paham saat melihat gambar, ada yang perlu mendengar penjelasan dulu, dan ada yang baru benar-benar mengerti setelah mencoba sendiri. Bukan soal siapa yang lebih pintar, melainkan cara belajarnya yang berbeda.</p>
     <div class="styles">
       <div class="st rv"><div class="ch"><img src="assets/char/fg-tari-mindmap.svg" alt="Tari memegang peta pikiran"></div><h3>Visual</h3><p>Mudah paham lewat gambar, warna, diagram, dan peta pikiran. Tentor memakai ilustrasi dan catatan berwarna.</p></div>
@@ -312,7 +308,7 @@ dialog#pick[open] .pk{animation:rise .35s cubic-bezier(.2,.8,.2,1.1)}
     <p class="lead rv">Empat hal yang membuat belajar bersama Prestama terasa lebih ringan, dan anak lebih percaya diri.</p>
     <div class="pills">
       <div class="pl rv"><div class="pic"><img src="assets/char/scene-sudut.svg" alt="Murid belajar di sudut belajarnya"></div><div class="tx"><h3>Privat &amp; personal</h3><p>Satu tentor fokus pada satu murid, dengan metode yang sesuai gaya belajarnya.</p></div></div>
-      <div class="pl rv d1"><div class="pic chr"><img src="assets/char/w3-laila-tunjuk.svg" alt="Kakak tentor menjelaskan"></div><div class="tx"><h3>Tentor berpengalaman</h3><p>Terbiasa mendampingi beragam karakter murid: yang aktif, pemalu, cepat bosan, atau butuh waktu lebih.</p></div></div>
+      <div class="pl rv d1"><div class="pic"><img src="assets/char/scene-lesDiRumah.svg" alt="Kakak tentor mendampingi murid belajar di meja"></div><div class="tx"><h3>Tentor berpengalaman</h3><p>Terbiasa mendampingi beragam karakter murid: yang aktif, pemalu, cepat bosan, atau butuh waktu lebih.</p></div></div>
       <div class="pl rv d2"><div class="pic"><img src="assets/char/scene-tentorDatang.svg" alt="Tentor datang disambut murid di depan rumah"></div><div class="tx"><h3>Datang ke rumah</h3><p>Untuk Kota Jogja dan sekitarnya. Anak belajar di tempat yang paling nyaman baginya.</p></div></div>
       <div class="pl rv d3"><div class="pic"><img src="assets/char/scene-lesOnline.svg" alt="Murid les online lewat laptop"></div><div class="tx"><h3>Online dari mana saja</h3><p>Di luar Jogja? Tetap les privat dengan tentor yang sama, lewat layar.</p></div></div>
     </div>
@@ -321,7 +317,6 @@ dialog#pick[open] .pk{animation:rise .35s cubic-bezier(.2,.8,.2,1.1)}
 
 <section class="band blue dark" id="program">
   <div class="blob" style="width:560px;height:560px;background:#62b6ff;bottom:-260px;right:-120px"></div>
-  <div class="blob" style="width:360px;height:360px;background:#F39A1E;top:-120px;left:-80px;opacity:.3;animation-delay:-9s"></div>
   <div class="wrap">
     <h2 class="rv">Program <span class="kc">les privat</span></h2>
     <p class="lead rv">Untuk murid SD dan SMP. Mata pelajaran yang dibutuhkan anak bisa dikonsultasikan dulu dengan tim kami. Jadwal dan materi disusun bersama orang tua.</p>
