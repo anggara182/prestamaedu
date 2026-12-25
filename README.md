@@ -1,7 +1,7 @@
 # Prestama Education · Brief & Pedoman Konten
 
 Panduan konten Instagram Prestama Education (les privat SD & SMP, Jogja + online).
-WA 0857-2926-9143 · tagline "Langkah Pasti Menuju Prestasi".
+WA 0857-0226-7143 · tagline "Langkah Pasti Menuju Prestasi".
 
 Isi repo ini dokumen saja (brief, knowledge, guideline). Kode render dan aset produksi belum dipindah ke sini.
 

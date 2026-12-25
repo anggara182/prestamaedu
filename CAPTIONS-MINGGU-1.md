@@ -25,7 +25,7 @@ Kadang yang terlihat seperti malas sebenarnya tanda anak sedang kesulitan. Kenal
 
 Simpan post ini dan bagikan ke sesama orang tua 📌
 
-Butuh teman diskusi? Konsultasi via WhatsApp 0857-2926-9143.
+Butuh teman diskusi? Konsultasi via WhatsApp 0857-0226-7143.
 
 `#ParentingBelajar #TipsOrangTua`
 
@@ -89,7 +89,7 @@ Simpan sebagai panduan belajar 📌
 Tanpa antar-jemput, satu tentor fokus pada satu anak, dengan metode yang disesuaikan gaya belajarnya. Tersedia juga les privat online.
 
 Konsultasi & pendaftaran:
-📲 WhatsApp 0857-2926-9143
+📲 WhatsApp 0857-0226-7143
 📍 Les privat ke rumah: Kota Jogja dan sekitarnya
 💻 Di luar Jogja? Bisa les privat online dari mana saja
 
