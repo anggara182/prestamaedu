@@ -177,7 +177,7 @@ def build(name, pos=(0, 0, 0), scale=1., rotz=0., hands=None, poles=None, grip=(
             body = smax(smax(body, hem - p[..., 2], .10), p[..., 2] - (sz + .75), .2)
             d = smin(hood, body, .38)
             ax = np.abs(p[..., 0]); hl = np.interp(ax, [0, .6 * SH, SH, SH + .45], [sz - L, sz - L * .93, sz - L * .72, sz - L * .42]).astype(np.float32)
-            d = smin(d, smax(smax(f_shirt(p) - .085, hl - p[..., 2], .10), ax - (SH + .26), .12), .16)
+            d = smin(d, smax(smax(f_shirt(p) - .085, hl - p[..., 2], .10), np.maximum(ax - (SH + .26), np.abs(p[..., 1]) - 1.02), .12), .16)
             return smax(d, -hole * hs, .12)
         add(f_hij, (-2.1, -1.9, sz - 2.6), (2.1, 1.9, hc[2] + 2.), mat('kerudung', hj, 'cloth', .82), res, 'kerudung')
         if c['style'] == 'bergo':  # pet bergo

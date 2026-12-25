@@ -68,6 +68,36 @@ if name.startswith('stiker'):  # tokoh latar transparan untuk bingkai foto organ
     if name == 'stiker-aisyah': build('aisyah', (0, 0, 0), 1., -6, hands=[(-2.45, -.5, 8.75), (.35, -1.1, 5.6)], poles=[(-1, 0, -.7), (1, .3, -.4)], grip=('buka', 'santai'), palm=((0, -1, 0), (0, 1, 0)), head=(0, -6, -8), gaze=(-.2, .1), legs=False, res=res)
     if name == 'stiker-tari': build('tari', (0, 0, 0), 1., -4, hands=[(-2.6, -.4, 8.95), (2.6, -.4, 8.95)], poles=[(-1, 0, -.6), (1, 0, -.6)], grip=('buka', 'buka'), palm=((0, -1, 0), (0, -1, 0)), head=(-4, 4, -6), legs=False, res=res)
     camera((0, -26, 7.9), (-.1, 0, 7.55), 124)
+if name in ('minpres', 'evaluasi'):  # tokoh latar transparan untuk template konsultasi dan evaluasi
+    W, H = 820, 900; stage('#FFFFFF', 13, amb=.6, key=.9, wall=False); bpy.context.scene.render.film_transparent = True; wh = mat('kertas', '#FFFDF8', rough=.7); from mathutils import Vector
+    if name == 'minpres':  # Kak Dinda sebagai minpres: HP di tangan, balon chat di samping
+        build('dinda', (.35, 0, 0), 1., -8, hands=[(-1.22, -1.95, 6.55), (1.5, -.5, 4.3)], poles=[(-1, .1, -.8), (.6, 1, -.3)], grip=('santai', 'santai'), palm=((.25, 1, 0), None), head=(4, -6, -10), gaze=(-.35, -.1), legs=False, res=res)
+        R = Euler([math.radians(a) for a in (-6, 8, 10)]).to_matrix(); hp = V(-1.02, -1.72, 7.22); cube(tuple(hp), (.43, .06, .84), mat('hp', '#22305E', rough=.25), .10, (-6, 8, 10)); cube(tuple(hp + V(*(R @ Vector((-.20, -.07, .58))))), (.13, .03, .13), mat('kamera', '#5A6DB0', rough=.2), .04, (-6, 8, 10))
+        c = V(-2.35, -1.4, 9.35); add = lambda f, m, r=.02: mesh(f, c - 1.5, c + 1.5, m, r, 'balon')
+        add(lambda p: smin(box(p, c, (1.02, .20, .66), .19), cap(p, c + V(.45, 0, -.45), c + V(.80, 0, -1.02), .20, .04), .10), wh)
+        for i, k in enumerate(('#F39A1E', '#1F7FC4', '#2EA872')): ball(tuple(c + V((i - 1) * .52, -.21, .0)), .155, mat('titik' + k, k, rough=.4), (1, .5, 1))
+    else:  # Kak Laila dengan papan catatan belajar
+        build('laila', (.55, 0, 0), 1., -8, hands=[(-1.25, -1.45, 5.35), (.42, -2.42, 5.72)], poles=[(-1, .1, -.5), (1, 0, -.8)], grip=('genggam', 'genggam'), palm=((.8, .3, 0), (-.3, .8, -.4)), head=(5, -5, -10), gaze=(-.3, -.1), legs=False, res=res)
+        r = (-10, -7, 12); E = Euler([math.radians(a) for a in r]).to_matrix(); c = V(-.95, -1.95, 6.05); at = lambda x, z, y=-.1: tuple(c + V(*(E @ Vector((x, y, z)))))
+        cube(tuple(c), (.98, .05, 1.25), mat('papan', '#F39A1E', rough=.5), .06, r); cube(at(0, -.08, -.07), (.86, .02, 1.05), wh, .02, r); cube(at(0, 1.12, -.10), (.30, .06, .13), mat('klip', '#22305E', rough=.3), .05, r)
+        for i in range(3):
+            z = .58 - i * .60; g = mat('centang', '#2EA872', rough=.5); cyl(at(-.62, z, -.12), at(-.52, z - .12, -.12), .045, g); cyl(at(-.52, z - .12, -.12), at(-.32, z + .14, -.12), .045, g)
+            for j, l in enumerate((.62, .40)): cyl(at(-.10, z + .09 - j * .19, -.11), at(-.10 + l, z + .09 - j * .19, -.11), .030, mat('garis', '#9DB7CC'))
+        pencil(at(.40, -.62, -.16), (.42, -.30, .75), 1.35)
+    camera((0, -26, 7.9), (-.1, 0, 7.75), 124)
+if name == 'medali':  # bingkai foto siswa berprestasi: lubang bulat r = 3 unit, kamera ortografis, 120 px = 1 unit, pusat lubang di (600, 1200)
+    W, H = 1200, 1680; stage('#FFFFFF', 13, amb=.75, key=.72, wall=False); bpy.context.scene.render.film_transparent = True; C = V(0, 0, 4.0); rr = lambda p: np.sqrt((p[..., 0] - C[0]) ** 2 + (p[..., 2] - C[2]) ** 2)
+    ed = lambda d, y, h, k: smax(d, np.abs(y) - h, k); lo, hi = C + V(-4.6, -.9, -4.6), C + V(4.6, .9, 4.6); gold = mat('emas', '#F7B733', rough=.28)
+    def badan(p): r = rr(p); a = np.arctan2(p[..., 0], p[..., 2] - C[2]); return ed(smax(r - 3.92 - .07 * np.cos(a * 30), 3.06 - r, .10), p[..., 1], .26, .14)
+    mesh(badan, lo, hi, gold, .035); mesh(lambda p: np.sqrt((rr(p) - 3.10) ** 2 + (p[..., 1] + .20) ** 2) - .13, lo, hi, mat('emas-muda', '#FFD675', rough=.25), .03)
+    mesh(lambda p: ed(np.abs(rr(p) - 3.44) - .17, p[..., 1] + .22, .10, .05), lo, hi, mat('pita-biru', '#0F4E86', rough=.45), .03)
+    for i in range(24): a = 2 * math.pi * (i + .5) / 24; ball((3.44 * math.sin(a), -.33, C[2] + 3.44 * math.cos(a)), .065, mat('emas-muda', '#FFD675', rough=.25))
+    mesh(lambda p: np.sqrt((np.sqrt(p[..., 0] ** 2 + (p[..., 2] - 8.22) ** 2) - .42) ** 2 + p[..., 1] ** 2) - .12, (-.8, -.4, 7.4), (.8, .4, 9.), gold, .025)
+    for s in (-1, 1):  # pita leher bergaris, menyempit ke cincin
+        d = nrm(V(s * .17, 0, 1)); o = V(s * .12, .10 * s, 8.45); ang = math.degrees(math.atan2(d[0], d[2]))
+        for off, w, y, k in ((0, .56, 0, '#0F4E86'), (-.27, .09, -.05, '#FFFFFF'), (.27, .09, -.05, '#FFFFFF'), (0, .10, -.05, '#F39A1E')):
+            n = V(d[2], 0, -d[0]); q = o + d * 3.2 + n * off + V(0, y, 0); cube(tuple(q), (w, .05, 3.2), mat('pita' + k, k, 'cloth', .75), .02, (0, ang, 0))
+    camera((0, -30, 7.0), (0, 0, 7.0)); k = bpy.context.scene.camera.data; k.type = 'ORTHO'; k.ortho_scale = 10.0
 s = bpy.context.scene; s.render.resolution_x, s.render.resolution_y = W, H; s.render.threads_mode = 'FIXED'; s.render.threads = int(os.environ.get('T', 4)); s.render.image_settings.color_mode = 'RGBA' if s.render.film_transparent else 'RGB'
 json.dump({k: project(v) for k, v in pts.items()}, open(f'{OUT}/{name}.json', 'w'))
 if 'blend' in sys.argv: bpy.ops.wm.save_as_mainfile(filepath=f'{OUT}/{name}.blend', compress=True)

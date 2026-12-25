@@ -50,12 +50,16 @@ F = {}
 for th in 'CBO':
     nm = TOKOH[th][1]; F[f'feed-{nm}'] = bingkai(th, 0); F[f'story-{nm}'] = bingkai(th, 1)
 P['06-contoh-frame-feed'] = bingkai('C', 0, cap='Tulis judul singkat di sini.', isi=True); P['07-contoh-frame-story'] = bingkai('B', 1, cap='Tulis judul singkat di sini.', isi=True)
-jobs = []
-for n, h in list(P.items()) + list(F.items()):
-    f = f'{D}/_{n}.html'; open(f, 'w').write(h); fr = n in F; jobs.append([f, f'{D}/frame/{n}.png' if fr else f'{D}/hasil/{n}.jpg', 1920 if ('story' in n or 'cover' in n) else 1350, fr])
-JS = '''const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const J=%s;
-await Promise.all([0,1,2].map(async k=>{const p=await b.newPage();for(let i=k;i<J.length;i+=3){const [f,o,H,t]=J[i];await p.setViewportSize({width:1080,height:H});await p.goto('file://'+f);await p.evaluate(()=>document.fonts.ready);
-await p.screenshot(t?{path:o,omitBackground:true}:{path:o,type:'jpeg',quality:94});}}));await b.close()})()''' % json.dumps(jobs)
-subprocess.run(['node', '-e', JS], check=True)
-for j in jobs: os.remove(j[0])
-print(len(jobs), 'file')
+def render(jobs, skala=1):
+    """jobs: [html, berkas keluaran, tinggi, transparan]"""
+    J = []
+    for k, (h, o, H, t) in enumerate(jobs): f = f'{D}/_{k}.html'; open(f, 'w').write(h); J.append([f, o, H, t])
+    JS = '''const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const J=%s;
+await Promise.all([0,1,2].map(async k=>{const p=await b.newPage({deviceScaleFactor:%d});for(let i=k;i<J.length;i+=3){const [f,o,H,t]=J[i];await p.setViewportSize({width:1080,height:H});await p.goto('file://'+f);await p.evaluate(()=>document.fonts.ready);
+await p.screenshot(t?{path:o,omitBackground:true}:{path:o,type:'jpeg',quality:94});}}));await b.close()})()''' % (json.dumps(J), skala)
+    try: subprocess.run(['node', '-e', JS], check=True)
+    finally: [os.remove(j[0]) for j in J]
+    print(len(J), 'file')
+if __name__ == '__main__':
+    tinggi = lambda n: 1920 if 'story' in n or 'cover' in n else 1350
+    render([(h, f'{D}/hasil/{n}.jpg', tinggi(n), False) for n, h in P.items()] + [(h, f'{D}/frame/{n}.png', tinggi(n), True) for n, h in F.items()])
