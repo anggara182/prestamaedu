@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Prestama Foto</title>
-<meta name="claude:search" content="Alat foto untuk konten Instagram Prestama Education. Ambil atau pilih foto, pilih jenis konten (dokumentasi belajar, testimoni, prestasi, evaluasi) dan mode Story atau Feed, atur posisi foto, pilih warna frame, tutup nama atau nomor, tulis teks dan caption, lalu simpan atau posting gambarnya. Tampilan biru dan oranye dengan pratinjau besar, mirip editor story atau pembuat frame foto.">
+<meta name="claude:search" content="Alat foto untuk konten Instagram Prestama Education. Ambil atau pilih foto, pilih jenis konten (dokumentasi belajar, testimoni, konsultasi, prestasi, evaluasi) dan mode Story atau Feed, atur posisi foto, pilih warna frame, tutup nama atau nomor, tulis teks dan caption, lalu simpan atau posting gambarnya. Tampilan biru dan oranye dengan pratinjau besar, mirip editor story atau pembuat frame foto.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 @font-face{font-family:"Inter Tight";font-weight:500;src:url(fonts/InterTight-500.woff2) format("woff2")}
@@ -28,10 +28,11 @@ header img{width:40px;height:auto}
 .shot{position:relative;line-height:0}
 canvas{display:block;max-width:100%;max-height:56dvh;width:auto;height:auto;border-radius:6px;touch-action:pan-y}
 .has canvas{touch-action:none;cursor:grab}
-.empty{position:absolute;overflow:hidden;font-size:15px;display:grid;align-content:center;justify-items:center;gap:10px;line-height:1.35;padding:12px;text-align:center;color:#12294a}
+.empty{position:absolute;overflow:hidden;font-size:15px;display:grid;align-content:center;justify-items:center;gap:10px;line-height:1.35;padding:6px;text-align:center;color:#12294a}
+.empty p{background:#ffffffd9;border-radius:8px;padding:3px 8px}
 .has .empty{display:none}
-.empty .pick{color:#fff;background:var(--blue);min-width:170px}
-.empty .alt{background:#fff;color:#12294a}
+.empty .pick{color:#fff;background:var(--blue);width:100%;max-width:190px;padding:0 4px}
+.empty .alt{background:#fff;color:#12294a;box-shadow:0 0 0 1.5px #1a6fb0}
 .tools{padding:16px;display:grid;gap:18px;max-width:560px;width:100%;margin-inline:auto}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1 1 130px}
 .seg{display:flex;background:var(--field);border-radius:12px;padding:4px}
@@ -39,6 +40,7 @@ canvas{display:block;max-width:100%;max-height:56dvh;width:auto;height:auto;bord
 .seg label:has(:checked){background:var(--blue);color:#fff}
 .kinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .kinds label{display:grid;place-items:center;text-align:center;min-height:56px;padding:8px 10px;border-radius:12px;background:var(--field);font-weight:700;line-height:1.2;cursor:pointer}
+.kinds label:last-child:nth-child(odd){grid-column:1/-1}
 .kinds label:has(:checked){background:var(--blue);color:#fff}
 button[aria-pressed=true]{background:#f39a1e;color:#1d1d1f}
 .dots{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -110,7 +112,7 @@ dialog .top{display:flex;justify-content:space-between;align-items:center;gap:12
   </div>
   <div id="capout" class="fields"><p class="copybox" id="captext"></p><button type="button" id="copy">Salin caption</button></div>
   <div class="fields" id="send">
-    <p class="note">Pastikan orang tua sudah mengizinkan foto, nama, atau chat ini dipakai.</p>
+    <p id="consent"></p>
     <form id="pinform" class="fields" hidden>
       <label class="lab" for="pin" style="margin:0">PIN untuk posting</label>
       <input type="password" id="pin" autocomplete="current-password" required>
@@ -120,7 +122,7 @@ dialog .top{display:flex;justify-content:space-between;align-items:center;gap:12
     <p class="note" id="postmsg" role="status">Memeriksa sambungan posting.</p>
   </div>
 </div></dialog>
-<script src="frames.js"></script>
+<script src="kinds.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

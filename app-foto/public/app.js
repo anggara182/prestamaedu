@@ -1,5 +1,5 @@
 {
-const F = window.FRAMES, $ = id => document.getElementById(id);
+const { KINDS, MODES, COLORS, HASHTAGS } = window, $ = id => document.getElementById(id);
 const KEY = 'prestama-foto';
 const s = { kind: 'belajar', mode: 'story', color: 'blue', text: {}, caps: {} };
 try {
@@ -9,13 +9,18 @@ try {
   // Simpanan versi pertama, sebelum ada jenis konten.
   if (old.t1 || old.t2) s.text.belajar ??= { judul: old.t1 || '', keterangan: old.t2 || '' };
   if (old.cap) s.caps.belajar ??= old.cap;
+  if (s.text.prestasi?.capaian) s.text.prestasi.pencapaian ??= s.text.prestasi.capaian;
 } catch {}
-for (const [k, list] of [['kind', F.kinds], ['mode', F.modes], ['color', F.colors]])
+for (const [k, list] of [['kind', KINDS], ['mode', MODES], ['color', COLORS]])
   if (!Object.hasOwn(list, s[k])) s[k] = Object.keys(list)[0];
 const remember = () => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {} };
-const texts = () => s.text[s.kind] ||= {};
+const texts = () => s.text[s.kind] ||= { ...KINDS[s.kind].start };
 const caption = () => (s.caps[s.kind] || '').trim();
-const layout = () => ({ ...F.modes[s.mode], ...F.templates[s.kind]?.[s.mode] });
+let book = null;                        // isi templates/template.json
+const layout = () => {
+  const [width, height] = book.ukuran[s.mode], { foto, teks } = book.template[s.kind][s.mode];
+  return { width, height, texts: teks, photo: { x: foto.x, y: foto.y, width: foto.lebar, height: foto.tinggi } };
+};
 
 const view = $('view'), ctx = view.getContext('2d');
 let photo = null;                       // foto yang sudah dikecilkan
@@ -24,8 +29,8 @@ const pos = { zoom: 1, x: .5, y: .5 };  // x dan y: titik foto yang ada di tenga
 const frames = {};
 
 // Lewat fetch dan blob supaya kanvas tetap bisa diekspor di dalam bingkai claude.ai.
-function loadFrame(m) {
-  const path = m.file ? m.file(s.color) : F.file(s.mode, s.color);
+function loadFrame() {
+  const path = `templates/template-${s.kind}-${s.mode}-${s.color}.webp`;
   return frames[path] ||= fetch(path)
     .then(r => { if (!r.ok) throw Error(r.status); return r.blob(); })
     .then(blobToImage)
@@ -57,32 +62,25 @@ function clip(lines, max, width) {
   });
 }
 function drawText(m) {
-  const used = F.kinds[s.kind].slots.map(slot => ({ ...slot, text: (texts()[slot.id] || '').trim() })).filter(t => t.text);
-  if (!used.length) return;
-  const { x, top, width, height } = m.box;
-  let rows, total;
-  for (let k = 1; ; k -= .04) {
-    let fits = true;
-    total = 0;
-    rows = used.map((t, i) => {
-      const size = t.size * m.textScale * k, font = `${t.weight} ${size}px "Inter Tight", sans-serif`;
-      ctx.font = font;
-      const all = wrap(t.quote ? `“${t.text.replace(/^["“”]+|["“”]+$/g, '')}”` : t.text, width);
-      if (all.length > t.lines || all.some(l => ctx.measureText(l).width > width)) fits = false;
-      const row = { font, lines: clip(all, t.lines, width), step: size * 1.14, gap: i ? 12 * k : 0 };
-      total += row.gap + row.lines.length * row.step;
-      return row;
-    });
-    if (fits && total <= height || k < .64) break;
-  }
-  ctx.fillStyle = F.colors[s.color].ink;
-  ctx.textAlign = 'left';
-  ctx.textBaseline = 'top';
-  let y = top;
-  for (const r of rows) {
-    ctx.font = r.font;
-    y += r.gap;
-    for (const line of r.lines) { ctx.fillText(line, x, y); y += r.step; }
+  for (const t of m.texts) {
+    const text = (texts()[t.id] || '').trim();
+    if (!text) continue;
+    let size = t.ukuran, lines;
+    for (; ; size--) {
+      ctx.font = `${t.tebal} ${size}px "Inter Tight", sans-serif`;
+      lines = wrap(text, t.lebar);
+      if (size <= t.ukuranMin || lines.length <= t.barisMaks && lines.every(l => ctx.measureText(l).width <= t.lebar)) break;
+    }
+    ctx.fillStyle = t.warna[s.color];
+    ctx.textAlign = t.rata === 'tengah' ? 'center' : t.rata === 'kanan' ? 'right' : 'left';
+    ctx.textBaseline = 'alphabetic';
+    const shrink = size / t.ukuran;
+    let y = t.baseline, step = t.tinggiBaris;
+    if (t.id !== 'catatan') {             // catatan mengikuti garis buku, jadi jarak barisnya tetap
+      step *= shrink;
+      y = t.barisMaks === 1 ? t.baseline - (t.ukuran - size) * .35 : t.y + (t.baseline - t.y) * shrink;
+    }
+    for (const line of clip(lines, t.barisMaks, t.lebar)) { ctx.fillText(line, t.x, y); y += step; }
   }
 }
 // zoom 1 = foto menutup penuh areanya. Di bawah itu, foto terlihat utuh, berguna untuk screenshot chat.
@@ -105,12 +103,14 @@ function origin(m) {
 
 let turn = 0;
 async function draw() {
+  if (!book) return false;
   const mine = ++turn, m = layout();
   let frame;
-  try { frame = await loadFrame(m); }
+  try { frame = await loadFrame(); }
   catch { if (mine === turn) fail('Frame gagal dimuat. Cek koneksi, lalu muat ulang halaman.'); return false; }
   if (mine !== turn) return false;
   if (view.width !== m.width || view.height !== m.height) { view.width = m.width; view.height = m.height; }
+  placeButtons(m);
   ctx.fillStyle = '#BBD9EE';
   ctx.fillRect(0, 0, m.width, m.height);
   if (photo) {
@@ -154,29 +154,33 @@ for (const id of ['cam', 'gal', 'gal2']) $(id).addEventListener('change', e => u
 
 const esc = t => t.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
 function fields() {
-  const kind = F.kinds[s.kind];
-  $('fields').innerHTML = kind.slots.map(t => {
-    const attrs = `id="f-${t.id}" data-slot="${t.id}" maxlength="${t.max}" placeholder="${esc(t.hint || 'Boleh dikosongkan')}" autocomplete="off"`;
-    return `<div><label class="lab" for="f-${t.id}">${esc(t.label)}</label>${t.lines > 2 ? `<textarea ${attrs}></textarea>` : `<input type="text" ${attrs}>`}</div>`;
+  const kind = KINDS[s.kind], list = layout().texts;
+  $('fields').innerHTML = list.map(t => {
+    const attrs = `id="f-${t.id}" data-slot="${t.id}" maxlength="${kind.max[t.id] || 80}" placeholder="${esc(kind.hint?.[t.id] || 'Boleh dikosongkan')}" autocomplete="off"`;
+    return `<div><label class="lab" for="f-${t.id}">${esc(t.label)}</label>${t.barisMaks > 2 ? `<textarea ${attrs}></textarea>` : `<input type="text" ${attrs}>`}</div>`;
   }).join('');
-  for (const t of kind.slots) $('f-' + t.id).value = texts()[t.id] || '';
+  for (const t of list) $('f-' + t.id).value = texts()[t.id] || '';
   $('hint').textContent = kind.photoHint;
   $('cap').value = s.caps[s.kind] || '';
   $('cap').placeholder = kind.captionHint;
 }
-function sync() {
-  const m = layout(), p = m.photo, e = $('empty').style;
-  $('capwrap').hidden = !m.hasCaption;
+// Tombol foto berada di area foto. Kalau areanya terlalu kecil, tombolnya memakai seluruh pratinjau.
+function placeButtons(m) {
+  const px = view.clientWidth / m.width, small = m.photo.width * px < 165 || m.photo.height * px < 155, p = small ? { x: 0, y: 0, width: m.width, height: m.height } : m.photo;
+  const e = $('empty').style;
   e.left = p.x / m.width * 100 + '%'; e.width = p.width / m.width * 100 + '%';
   e.top = p.y / m.height * 100 + '%'; e.height = p.height / m.height * 100 + '%';
+}
+function sync() {
+  $('capwrap').hidden = !MODES[s.mode].hasCaption;
   remember();
   draw();
 }
 const radios = (name, items, body) => Object.entries(items).map(([k, v]) =>
   `<label><input type="radio" name="${name}" id="${name}-${k}" value="${k}"${s[name] === k ? ' checked' : ''}>${body(v)}</label>`).join('');
-$('kinds').innerHTML = radios('kind', F.kinds, v => `<span>${v.label}</span>`);
-$('modes').innerHTML = radios('mode', F.modes, v => v.label);
-$('colors').innerHTML = radios('color', F.colors, v => `<i style="background:${v.swatch}"></i>${v.label}`);
+$('kinds').innerHTML = radios('kind', KINDS, v => `<span>${v.label}</span>`);
+$('modes').innerHTML = radios('mode', MODES, v => v.label);
+$('colors').innerHTML = radios('color', COLORS, v => `<i style="background:${v.swatch}"></i>${v.label}`);
 $('kinds').addEventListener('change', e => { s.kind = e.target.value; fields(); sync(); });
 $('modes').addEventListener('change', e => { s.mode = e.target.value; sync(); });
 $('colors').addEventListener('change', e => { s.color = e.target.value; sync(); });
@@ -184,7 +188,7 @@ $('fields').addEventListener('input', e => { texts()[e.target.dataset.slot] = e.
 $('cap').addEventListener('input', e => { s.caps[s.kind] = e.target.value; remember(); });
 $('tags').addEventListener('click', () => {
   const now = $('cap').value, have = now.toLowerCase().split(/\s+/);
-  const missing = `${F.hashtags} ${F.kinds[s.kind].tag}`.split(' ').filter(h => !have.includes(h.toLowerCase()));
+  const missing = `${HASHTAGS} ${KINDS[s.kind].tag}`.split(' ').filter(h => !have.includes(h.toLowerCase()));
   if (!missing.length) return;
   s.caps[s.kind] = $('cap').value = (now.trimEnd() + (now.trim() ? '\n\n' : '') + missing.join(' ')).slice(0, 2200);
   remember();
@@ -259,8 +263,9 @@ $('done').addEventListener('click', async () => {
   $('out').src = result.url;
   $('msg').textContent = '';
   resetPost();
+  $('consent').textContent = KINDS[s.kind].consent;
   $('captext').textContent = caption();
-  $('capout').hidden = !layout().hasCaption || !caption();
+  $('capout').hidden = !MODES[s.mode].hasCaption || !caption();
   $('dlg').showModal();
   $('dlg').scrollTop = 0;
 });
@@ -320,7 +325,7 @@ function showPost() {
   $('pinform').hidden = signedIn;
   $('post').hidden = !signedIn;
   $('post').disabled = !signedIn;
-  say(signedIn ? `Tayang sebagai ${F.modes[s.mode].label} dalam sekitar satu menit.` : 'PIN cukup dimasukkan sekali di HP ini.');
+  say(signedIn ? `Tayang sebagai ${MODES[s.mode].label} dalam sekitar satu menit.` : 'PIN cukup dimasukkan sekali di HP ini.');
 }
 $('pinform').addEventListener('submit', async e => {
   e.preventDefault();
@@ -329,7 +334,7 @@ $('pinform').addEventListener('submit', async e => {
 });
 $('post').addEventListener('click', async () => {
   const mine = ++job, tell = text => { if (mine === job) say(text); };
-  const mode = s.mode, words = layout().hasCaption ? caption() : '', blob = result.blob;
+  const mode = s.mode, words = MODES[s.mode].hasCaption ? caption() : '', blob = result.blob;
   $('post').disabled = $('close').disabled = true;
   let sending = false;
   try {
@@ -367,7 +372,14 @@ async function follow(id, mine, tell) {
   tell('Sudah dikirim, tetapi belum terlihat tayang. Cek di Repliz atau Instagram.');
 }
 
-fields();
-sync();
-Promise.all([500, 700].map(w => document.fonts.load(`${w} 32px "Inter Tight"`))).then(draw, () => {});
+fetch('templates/template.json')
+  .then(r => { if (!r.ok) throw Error(r.status); return r.json(); })
+  .then(data => {
+    book = data;
+    fields();
+    sync();
+    // Kanvas tidak menunggu font, jadi gambar ulang begitu font siap.
+    return Promise.all([500, 700].map(w => document.fonts.load(`${w} 32px "Inter Tight"`))).then(draw, () => {});
+  })
+  .catch(() => fail('Template gagal dimuat. Cek koneksi, lalu muat ulang halaman.'));
 }
