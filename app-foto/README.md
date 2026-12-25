@@ -2,7 +2,7 @@
 
 Web untuk HP: ambil foto, pilih Story atau Feed, frame terpasang, lalu posting ke Instagram @prestamaedu.id lewat Repliz.
 
-- `public/`: halaman web. Ganti desain frame dengan menimpa PNG di `public/frames/`, lalu sesuaikan posisi teks di `public/frames.js`.
+- `public/`: halaman web. Ganti desain frame dengan menimpa berkas di `public/frames/`, lalu sesuaikan area foto dan teks di `public/frames.js`. Jenis konten, isian teks, dan template khusus juga diatur di sana.
 - `src/worker.js`: server kecil di Cloudflare Workers. Id akun Prestama dikunci di sini karena workspace Repliz juga berisi akun lain.
 
 ## Pasang di Cloudflare

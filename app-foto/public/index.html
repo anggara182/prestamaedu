@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Prestama Foto</title>
-<meta name="claude:search" content="Alat foto untuk konten Instagram Prestama Education. Ambil atau pilih foto, pilih mode Story atau Feed, atur posisi foto, pilih warna frame, tulis teks dan caption, lalu simpan atau posting gambarnya. Tampilan biru dan oranye dengan pratinjau besar, mirip editor story atau pembuat frame foto.">
+<meta name="claude:search" content="Alat foto untuk konten Instagram Prestama Education. Ambil atau pilih foto, pilih jenis konten (dokumentasi belajar, testimoni, prestasi, evaluasi) dan mode Story atau Feed, atur posisi foto, pilih warna frame, tutup nama atau nomor, tulis teks dan caption, lalu simpan atau posting gambarnya. Tampilan biru dan oranye dengan pratinjau besar, mirip editor story atau pembuat frame foto.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 @font-face{font-family:"Inter Tight";font-weight:500;src:url(fonts/InterTight-500.woff2) format("woff2")}
@@ -19,8 +19,8 @@ button,input,textarea{font:inherit;color:inherit}
 button,.pick{min-height:48px;border:0;border-radius:12px;padding:0 18px;font-weight:700;background:var(--field);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-align:center}
 .main{background:var(--blue);color:#fff}
 button:disabled{cursor:not-allowed;color:var(--soft);background:var(--field)}
-:focus-visible,.pick:focus-within,.seg label:focus-within,.dots label:focus-within{outline:3px solid #f39a1e;outline-offset:2px}
-input[type=file],.seg input,.dots input{position:absolute;opacity:0;width:1px;height:1px}
+:focus-visible,.pick:focus-within,.seg label:focus-within,.kinds label:focus-within,.dots label:focus-within{outline:3px solid #f39a1e;outline-offset:2px}
+input[type=file],.seg input,.kinds input,.dots input{position:absolute;opacity:0;width:1px;height:1px}
 header{display:flex;align-items:center;gap:10px;padding:10px 16px}
 header img{width:40px;height:auto}
 .app{display:grid;grid-template-columns:minmax(0,1fr)}
@@ -28,7 +28,7 @@ header img{width:40px;height:auto}
 .shot{position:relative;line-height:0}
 canvas{display:block;max-width:100%;max-height:56dvh;width:auto;height:auto;border-radius:6px;touch-action:pan-y}
 .has canvas{touch-action:none;cursor:grab}
-.empty{position:absolute;inset:0 0 28%;display:grid;align-content:center;justify-items:center;gap:10px;line-height:1.35;padding:12px;text-align:center;color:#12294a}
+.empty{position:absolute;overflow:hidden;font-size:15px;display:grid;align-content:center;justify-items:center;gap:10px;line-height:1.35;padding:12px;text-align:center;color:#12294a}
 .has .empty{display:none}
 .empty .pick{color:#fff;background:var(--blue);min-width:170px}
 .empty .alt{background:#fff;color:#12294a}
@@ -37,6 +37,10 @@ canvas{display:block;max-width:100%;max-height:56dvh;width:auto;height:auto;bord
 .seg{display:flex;background:var(--field);border-radius:12px;padding:4px}
 .seg label{flex:1;min-height:44px;display:grid;place-items:center;border-radius:9px;font-weight:700;cursor:pointer}
 .seg label:has(:checked){background:var(--blue);color:#fff}
+.kinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.kinds label{display:grid;place-items:center;text-align:center;min-height:56px;padding:8px 10px;border-radius:12px;background:var(--field);font-weight:700;line-height:1.2;cursor:pointer}
+.kinds label:has(:checked){background:var(--blue);color:#fff}
+button[aria-pressed=true]{background:#f39a1e;color:#1d1d1f}
 .dots{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 legend,.lab{font-weight:700;padding:0;margin-bottom:6px;display:block}
 .dots label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 8px;border-radius:22px;cursor:pointer;border:2px solid transparent}
@@ -66,7 +70,8 @@ dialog .top{display:flex;justify-content:space-between;align-items:center;gap:12
   <section class="stage" aria-label="Pratinjau">
     <div class="shot" id="shot">
       <canvas id="view" width="1080" height="1920" aria-label="Pratinjau gambar dengan frame"></canvas>
-      <div class="empty">
+      <div class="empty" id="empty">
+        <p id="hint"></p>
         <label class="pick">Ambil foto<input type="file" id="cam" accept="image/*" capture="environment"></label>
         <label class="pick alt">Pilih dari galeri<input type="file" id="gal" accept="image/*"></label>
       </div>
@@ -74,17 +79,16 @@ dialog .top{display:flex;justify-content:space-between;align-items:center;gap:12
   </section>
   <section class="tools" aria-label="Pengaturan">
     <p class="err" id="err" role="alert" hidden></p>
-    <fieldset class="seg" id="modes" aria-label="Mode"></fieldset>
     <div id="adjust" hidden>
       <label class="lab" for="zoom">Ukuran foto</label>
       <input type="range" id="zoom" min="1" max="3" step="0.01" value="1">
-      <p class="note">Geser fotonya di pratinjau untuk mengatur posisi.</p>
+      <p class="note" id="guide" role="status">Geser fotonya di pratinjau untuk mengatur posisi.</p>
+      <div class="row" style="margin-top:8px"><button type="button" id="cover" aria-pressed="false">Tutup nama atau nomor</button><button type="button" id="uncover" hidden>Hapus kotak terakhir</button></div>
     </div>
+    <fieldset><legend>Jenis konten</legend><div class="kinds" id="kinds"></div></fieldset>
+    <fieldset class="seg" id="modes" aria-label="Mode"></fieldset>
     <fieldset><legend>Warna frame</legend><div class="dots" id="colors"></div></fieldset>
-    <div class="fields">
-      <div><label class="lab" for="t1">Tulisan di frame</label><input type="text" id="t1" maxlength="60" placeholder="Boleh dikosongkan" autocomplete="off"></div>
-      <div id="t2wrap"><label class="lab" for="t2">Baris kedua</label><input type="text" id="t2" maxlength="50" placeholder="Boleh dikosongkan" autocomplete="off"></div>
-    </div>
+    <div class="fields" id="fields"></div>
     <div id="capwrap">
       <label class="lab" for="cap">Caption</label>
       <textarea id="cap" maxlength="2200" placeholder="Ceritakan fotonya"></textarea>
@@ -106,6 +110,7 @@ dialog .top{display:flex;justify-content:space-between;align-items:center;gap:12
   </div>
   <div id="capout" class="fields"><p class="copybox" id="captext"></p><button type="button" id="copy">Salin caption</button></div>
   <div class="fields" id="send">
+    <p class="note">Pastikan orang tua sudah mengizinkan foto, nama, atau chat ini dipakai.</p>
     <form id="pinform" class="fields" hidden>
       <label class="lab" for="pin" style="margin:0">PIN untuk posting</label>
       <input type="password" id="pin" autocomplete="current-password" required>

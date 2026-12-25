@@ -1,23 +1,31 @@
 {
 const F = window.FRAMES, $ = id => document.getElementById(id);
 const KEY = 'prestama-foto';
-const s = { mode: 'story', color: 'blue', t1: '', t2: '', cap: '' };
+const s = { kind: 'belajar', mode: 'story', color: 'blue', text: {}, caps: {} };
 try {
   const old = JSON.parse(localStorage.getItem(KEY)) || {};
-  for (const k in s) if (typeof old[k] === 'string') s[k] = old[k];
+  for (const k of ['kind', 'mode', 'color']) if (typeof old[k] === 'string') s[k] = old[k];
+  for (const k of ['text', 'caps']) if (old[k] && typeof old[k] === 'object') s[k] = old[k];
+  // Simpanan versi pertama, sebelum ada jenis konten.
+  if (old.t1 || old.t2) s.text.belajar ??= { judul: old.t1 || '', keterangan: old.t2 || '' };
+  if (old.cap) s.caps.belajar ??= old.cap;
 } catch {}
-if (!F.modes[s.mode]) s.mode = 'story';
-if (!F.colors[s.color]) s.color = 'blue';
+for (const [k, list] of [['kind', F.kinds], ['mode', F.modes], ['color', F.colors]])
+  if (!Object.hasOwn(list, s[k])) s[k] = Object.keys(list)[0];
 const remember = () => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {} };
+const texts = () => s.text[s.kind] ||= {};
+const caption = () => (s.caps[s.kind] || '').trim();
+const layout = () => ({ ...F.modes[s.mode], ...F.templates[s.kind]?.[s.mode] });
 
 const view = $('view'), ctx = view.getContext('2d');
 let photo = null;                       // foto yang sudah dikecilkan
+let covers = [], covering = false;      // kotak penutup nama atau nomor, dalam piksel foto
 const pos = { zoom: 1, x: .5, y: .5 };  // x dan y: titik foto yang ada di tengah area
 const frames = {};
 
 // Lewat fetch dan blob supaya kanvas tetap bisa diekspor di dalam bingkai claude.ai.
-function loadFrame(mode, color) {
-  const path = F.file(mode, color);
+function loadFrame(m) {
+  const path = m.file ? m.file(s.color) : F.file(s.mode, s.color);
   return frames[path] ||= fetch(path)
     .then(r => { if (!r.ok) throw Error(r.status); return r.blob(); })
     .then(blobToImage)
@@ -32,55 +40,74 @@ function blobToImage(blob) {
   });
 }
 
-function fitLines(text, t, weight) {
-  for (let size = t.size; ; size -= 2) {
-    ctx.font = `${weight} ${size}px "Inter Tight", sans-serif`;
-    const lines = [];
-    for (const word of text.trim().split(/\s+/)) {
-      const last = lines.length - 1, joined = last < 0 ? word : lines[last] + ' ' + word;
-      if (last >= 0 && ctx.measureText(joined).width <= t.width) lines[last] = joined;
-      else lines.push(word);
-    }
-    const fits = lines.length <= t.lines && lines.every(l => ctx.measureText(l).width <= t.width);
-    if (fits || size <= t.minSize) return { size, lines: fits ? lines : clip(lines, t) };
+function wrap(text, width) {
+  const lines = [];
+  for (const word of text.split(/\s+/)) {
+    const last = lines.length - 1, joined = last < 0 ? word : lines[last] + ' ' + word;
+    if (last >= 0 && ctx.measureText(joined).width <= width) lines[last] = joined;
+    else lines.push(word);
   }
+  return lines;
 }
-function clip(lines, t) {
-  const out = lines.slice(0, t.lines), rest = lines.length > t.lines;
-  return out.map((l, i) => {
-    const cut = rest && i === out.length - 1;
-    if (!cut && ctx.measureText(l).width <= t.width) return l;
-    while (l && ctx.measureText(l + '…').width > t.width) l = l.slice(0, -1);
+function clip(lines, max, width) {
+  return lines.slice(0, max).map((l, i) => {
+    if (!(lines.length > max && i === max - 1) && ctx.measureText(l).width <= width) return l;
+    while (l && ctx.measureText(l + '…').width > width) l = l.slice(0, -1);
     return l.trimEnd() + '…';
   });
 }
 function drawText(m) {
-  const t = m.text;
+  const used = F.kinds[s.kind].slots.map(slot => ({ ...slot, text: (texts()[slot.id] || '').trim() })).filter(t => t.text);
+  if (!used.length) return;
+  const { x, top, width, height } = m.box;
+  let rows, total;
+  for (let k = 1; ; k -= .04) {
+    let fits = true;
+    total = 0;
+    rows = used.map((t, i) => {
+      const size = t.size * m.textScale * k, font = `${t.weight} ${size}px "Inter Tight", sans-serif`;
+      ctx.font = font;
+      const all = wrap(t.quote ? `“${t.text.replace(/^["“”]+|["“”]+$/g, '')}”` : t.text, width);
+      if (all.length > t.lines || all.some(l => ctx.measureText(l).width > width)) fits = false;
+      const row = { font, lines: clip(all, t.lines, width), step: size * 1.14, gap: i ? 12 * k : 0 };
+      total += row.gap + row.lines.length * row.step;
+      return row;
+    });
+    if (fits && total <= height || k < .64) break;
+  }
   ctx.fillStyle = F.colors[s.color].ink;
-  ctx.textAlign = t.align;
+  ctx.textAlign = 'left';
   ctx.textBaseline = 'top';
-  let y = t.top;
-  const parts = [[s.t1, 700]];
-  if (t.second) parts.push([s.t2, 500]);
-  const used = parts.filter(p => p[0].trim());
-  if (t.second && used.length === 1) y += t.size * t.lineHeight / 2;
-  for (const [text, weight] of used) {
-    const { size, lines } = fitLines(text, t, weight);
-    for (const line of lines) { ctx.fillText(line, t.x, y); y += size * t.lineHeight; }
+  let y = top;
+  for (const r of rows) {
+    ctx.font = r.font;
+    y += r.gap;
+    for (const line of r.lines) { ctx.fillText(line, x, y); y += r.step; }
   }
 }
-const scaleOf = m => Math.max(m.width / photo.width, m.photoHeight / photo.height) * pos.zoom;
+// zoom 1 = foto menutup penuh areanya. Di bawah itu, foto terlihat utuh, berguna untuk screenshot chat.
+const coverScale = m => Math.max(m.photo.width / photo.width, m.photo.height / photo.height);
+const minZoom = m => Math.min(m.photo.width / photo.width, m.photo.height / photo.height) / coverScale(m);
+const scaleOf = m => coverScale(m) * pos.zoom;
 function keepInside(m) {
-  const k = scaleOf(m), hx = m.width / 2 / (photo.width * k), hy = m.photoHeight / 2 / (photo.height * k);
+  $('zoom').min = minZoom(m);
+  pos.zoom = Math.min(3, Math.max(minZoom(m), pos.zoom));
+  $('zoom').value = pos.zoom;
+  const k = scaleOf(m), hx = Math.min(.5, m.photo.width / 2 / (photo.width * k)), hy = Math.min(.5, m.photo.height / 2 / (photo.height * k));
   pos.x = Math.min(1 - hx, Math.max(hx, pos.x));
   pos.y = Math.min(1 - hy, Math.max(hy, pos.y));
+}
+// Pojok kiri atas foto pada gambar jadi.
+function origin(m) {
+  const k = scaleOf(m), p = m.photo;
+  return { k, x: p.x + p.width / 2 - pos.x * photo.width * k, y: p.y + p.height / 2 - pos.y * photo.height * k };
 }
 
 let turn = 0;
 async function draw() {
-  const mine = ++turn, m = F.modes[s.mode];
+  const mine = ++turn, m = layout();
   let frame;
-  try { frame = await loadFrame(s.mode, s.color); }
+  try { frame = await loadFrame(m); }
   catch { if (mine === turn) fail('Frame gagal dimuat. Cek koneksi, lalu muat ulang halaman.'); return false; }
   if (mine !== turn) return false;
   if (view.width !== m.width || view.height !== m.height) { view.width = m.width; view.height = m.height; }
@@ -88,10 +115,12 @@ async function draw() {
   ctx.fillRect(0, 0, m.width, m.height);
   if (photo) {
     keepInside(m);
-    const k = scaleOf(m), w = photo.width * k, h = photo.height * k;
+    const o = origin(m), p = m.photo;
     ctx.save();
-    ctx.beginPath(); ctx.rect(0, 0, m.width, m.photoHeight); ctx.clip();
-    ctx.drawImage(photo, m.width / 2 - pos.x * w, m.photoHeight / 2 - pos.y * h, w, h);
+    ctx.beginPath(); ctx.rect(p.x, p.y, p.width, p.height); ctx.clip();
+    ctx.drawImage(photo, o.x, o.y, photo.width * o.k, photo.height * o.k);
+    ctx.fillStyle = '#8FB4D0';
+    for (const c of covers) ctx.fillRect(o.x + Math.min(c.x, c.x2) * o.k, o.y + Math.min(c.y, c.y2) * o.k, Math.abs(c.x2 - c.x) * o.k, Math.abs(c.y2 - c.y) * o.k);
     ctx.restore();
   }
   ctx.drawImage(frame, 0, 0, m.width, m.height);
@@ -114,7 +143,8 @@ async function usePhoto(input) {
     photo = c;
   } catch { fail('Foto ini tidak bisa dibuka. Coba foto berformat JPG atau PNG.'); return; }
   Object.assign(pos, { zoom: 1, x: .5, y: .5 });
-  $('zoom').value = 1;
+  covers = [];
+  setCovering(false);
   $('shot').classList.add('has');
   $('adjust').hidden = $('again').hidden = false;
   $('done').disabled = false;
@@ -122,56 +152,100 @@ async function usePhoto(input) {
 }
 for (const id of ['cam', 'gal', 'gal2']) $(id).addEventListener('change', e => usePhoto(e.target));
 
+const esc = t => t.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+function fields() {
+  const kind = F.kinds[s.kind];
+  $('fields').innerHTML = kind.slots.map(t => {
+    const attrs = `id="f-${t.id}" data-slot="${t.id}" maxlength="${t.max}" placeholder="${esc(t.hint || 'Boleh dikosongkan')}" autocomplete="off"`;
+    return `<div><label class="lab" for="f-${t.id}">${esc(t.label)}</label>${t.lines > 2 ? `<textarea ${attrs}></textarea>` : `<input type="text" ${attrs}>`}</div>`;
+  }).join('');
+  for (const t of kind.slots) $('f-' + t.id).value = texts()[t.id] || '';
+  $('hint').textContent = kind.photoHint;
+  $('cap').value = s.caps[s.kind] || '';
+  $('cap').placeholder = kind.captionHint;
+}
 function sync() {
-  const m = F.modes[s.mode];
-  $('t2wrap').hidden = !m.text.second;
+  const m = layout(), p = m.photo, e = $('empty').style;
   $('capwrap').hidden = !m.hasCaption;
+  e.left = p.x / m.width * 100 + '%'; e.width = p.width / m.width * 100 + '%';
+  e.top = p.y / m.height * 100 + '%'; e.height = p.height / m.height * 100 + '%';
   remember();
   draw();
 }
 const radios = (name, items, body) => Object.entries(items).map(([k, v]) =>
   `<label><input type="radio" name="${name}" id="${name}-${k}" value="${k}"${s[name] === k ? ' checked' : ''}>${body(v)}</label>`).join('');
+$('kinds').innerHTML = radios('kind', F.kinds, v => `<span>${v.label}</span>`);
 $('modes').innerHTML = radios('mode', F.modes, v => v.label);
 $('colors').innerHTML = radios('color', F.colors, v => `<i style="background:${v.swatch}"></i>${v.label}`);
+$('kinds').addEventListener('change', e => { s.kind = e.target.value; fields(); sync(); });
 $('modes').addEventListener('change', e => { s.mode = e.target.value; sync(); });
 $('colors').addEventListener('change', e => { s.color = e.target.value; sync(); });
-for (const k of ['t1', 't2', 'cap']) {
-  $(k).value = s[k];
-  $(k).addEventListener('input', e => { s[k] = e.target.value; remember(); if (k !== 'cap') draw(); });
-}
+$('fields').addEventListener('input', e => { texts()[e.target.dataset.slot] = e.target.value; remember(); draw(); });
+$('cap').addEventListener('input', e => { s.caps[s.kind] = e.target.value; remember(); });
 $('tags').addEventListener('click', () => {
-  const missing = F.hashtags.split(' ').filter(h => !s.cap.split(/\s+/).includes(h));
+  const now = $('cap').value, have = now.toLowerCase().split(/\s+/);
+  const missing = `${F.hashtags} ${F.kinds[s.kind].tag}`.split(' ').filter(h => !have.includes(h.toLowerCase()));
   if (!missing.length) return;
-  s.cap = (s.cap.trimEnd() + (s.cap.trim() ? '\n\n' : '') + missing.join(' ')).slice(0, 2200);
-  $('cap').value = s.cap;
+  s.caps[s.kind] = $('cap').value = (now.trimEnd() + (now.trim() ? '\n\n' : '') + missing.join(' ')).slice(0, 2200);
   remember();
 });
+
+// Menutup nama, nomor, atau wajah dengan kotak penuh, supaya tidak bisa dibaca balik seperti blur.
+function setCovering(on) {
+  covering = on;
+  $('cover').setAttribute('aria-pressed', on);
+  $('cover').textContent = on ? 'Selesai menutup' : 'Tutup nama atau nomor';
+  $('uncover').hidden = !covers.length;
+  $('guide').textContent = on ? 'Tarik kotak di atas bagian yang mau ditutup.' : 'Geser fotonya di pratinjau untuk mengatur posisi.';
+}
+$('cover').addEventListener('click', () => {
+  setCovering(!covering);
+  if (covering) $('shot').scrollIntoView({ block: 'nearest' });
+});
+$('uncover').addEventListener('click', () => { covers.pop(); setCovering(covering); draw(); });
+function photoPoint(e) {
+  const m = layout(), o = origin(m), r = view.getBoundingClientRect(), px = m.width / r.width;
+  return { x: ((e.clientX - r.left) * px - o.x) / o.k, y: ((e.clientY - r.top) * px - o.y) / o.k };
+}
 
 // Geser dengan satu jari, perbesar dengan dua jari atau penggeser.
 const touches = new Map();
 const spread = () => { const [a, b] = [...touches.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
-function setZoom(z) { pos.zoom = Math.min(3, Math.max(1, z)); $('zoom').value = pos.zoom; draw(); }
+function setZoom(z) { pos.zoom = z; draw(); }
 view.addEventListener('pointerdown', e => {
   if (!photo) return;
   view.setPointerCapture(e.pointerId);
   touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (covering && touches.size === 1) { const p = photoPoint(e); covers.push({ x: p.x, y: p.y, x2: p.x, y2: p.y }); }
 });
 view.addEventListener('pointermove', e => {
   const p = touches.get(e.pointerId);
   if (!p) return;
+  if (covering) {
+    if (touches.size > 1) return;
+    const q = photoPoint(e), c = covers.at(-1);
+    if (c) { c.x2 = q.x; c.y2 = q.y; draw(); }
+    return;
+  }
   if (touches.size === 2) {
     const before = spread();
     touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (before) setZoom(pos.zoom * spread() / before);
     return;
   }
-  const m = F.modes[s.mode], k = scaleOf(m), px = m.width / view.getBoundingClientRect().width;
+  const m = layout(), k = scaleOf(m), px = m.width / view.getBoundingClientRect().width;
   pos.x -= (e.clientX - p.x) * px / (photo.width * k);
   pos.y -= (e.clientY - p.y) * px / (photo.height * k);
   touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
   draw();
 });
-for (const n of ['pointerup', 'pointercancel']) view.addEventListener(n, e => touches.delete(e.pointerId));
+for (const n of ['pointerup', 'pointercancel']) view.addEventListener(n, e => {
+  if (!touches.delete(e.pointerId) || !covering) return;
+  const c = covers.at(-1), tiny = c && Math.min(Math.abs(c.x2 - c.x), Math.abs(c.y2 - c.y)) * scaleOf(layout()) < 12;
+  if (tiny) covers.pop();               // ketukan, bukan tarikan
+  setCovering(true);
+  draw();
+});
 $('zoom').addEventListener('input', e => setZoom(+e.target.value));
 
 let result = null, downloads = null;
@@ -185,8 +259,8 @@ $('done').addEventListener('click', async () => {
   $('out').src = result.url;
   $('msg').textContent = '';
   resetPost();
-  $('captext').textContent = s.cap.trim();
-  $('capout').hidden = !F.modes[s.mode].hasCaption || !s.cap.trim();
+  $('captext').textContent = caption();
+  $('capout').hidden = !layout().hasCaption || !caption();
   $('dlg').showModal();
   $('dlg').scrollTop = 0;
 });
@@ -194,7 +268,7 @@ $('close').addEventListener('click', () => $('dlg').close());
 
 function fileName() {
   const d = new Date(), p = n => String(n).padStart(2, '0');
-  return `prestama-${s.mode}-${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}.jpg`;
+  return `prestama-${s.kind}-${s.mode}-${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}.jpg`;
 }
 const canSave = () => { $('save').hidden = false; $('hold').hidden = true; };
 if (window.claude?.use) window.claude.use('downloads').then(d => { downloads = d; if (d) canSave(); }, () => {});
@@ -209,7 +283,7 @@ $('save').addEventListener('click', async () => {
   a.href = result.url; a.download = fileName(); a.click();
 });
 $('copy').addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText(s.cap.trim()); $('copy').textContent = 'Caption tersalin'; }
+  try { await navigator.clipboard.writeText(caption()); $('copy').textContent = 'Caption tersalin'; }
   catch { getSelection().selectAllChildren($('captext')); $('copy').textContent = 'Salin teks yang ditandai'; }
   setTimeout(() => { $('copy').textContent = 'Salin caption'; }, 2500);
 });
@@ -255,7 +329,7 @@ $('pinform').addEventListener('submit', async e => {
 });
 $('post').addEventListener('click', async () => {
   const mine = ++job, tell = text => { if (mine === job) say(text); };
-  const mode = s.mode, caption = F.modes[mode].hasCaption ? s.cap.trim() : '', blob = result.blob;
+  const mode = s.mode, words = layout().hasCaption ? caption() : '', blob = result.blob;
   $('post').disabled = $('close').disabled = true;
   let sending = false;
   try {
@@ -265,7 +339,7 @@ $('post').addEventListener('click', async () => {
     uploaded = url;
     tell('Mengirim ke Repliz.');
     sending = true;
-    const { id } = await sendJson('api/post', { mode, url, caption });
+    const { id } = await sendJson('api/post', { mode, url, caption: words });
     $('close').disabled = false;
     tell('Terkirim. Menunggu tayang di Instagram.');
     if (id) await follow(id, mine, tell);
@@ -293,6 +367,7 @@ async function follow(id, mine, tell) {
   tell('Sudah dikirim, tetapi belum terlihat tayang. Cek di Repliz atau Instagram.');
 }
 
+fields();
 sync();
 Promise.all([500, 700].map(w => document.fonts.load(`${w} 32px "Inter Tight"`))).then(draw, () => {});
 }
