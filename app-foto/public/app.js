@@ -184,6 +184,7 @@ $('done').addEventListener('click', async () => {
   result = { blob, url: URL.createObjectURL(blob) };
   $('out').src = result.url;
   $('msg').textContent = '';
+  resetPost();
   $('captext').textContent = s.cap.trim();
   $('capout').hidden = !F.modes[s.mode].hasCaption || !s.cap.trim();
   $('dlg').showModal();
@@ -212,6 +213,85 @@ $('copy').addEventListener('click', async () => {
   catch { getSelection().selectAllChildren($('captext')); $('copy').textContent = 'Salin teks yang ditandai'; }
   setTimeout(() => { $('copy').textContent = 'Salin caption'; }, 2500);
 });
+
+// Posting lewat server kecil di src/worker.js. Tanpa server itu, halaman ini tetap bisa menyimpan gambar.
+let signedIn = false, uploaded = null, job = 0;
+const say = text => { $('postmsg').textContent = text; };
+async function call(path, options) {
+  const r = await fetch(path, options), data = await r.json().catch(() => null);
+  if (!data) throw Object.assign(Error('Server tidak menjawab.'), { uncertain: true });
+  if (!r.ok) throw Object.assign(Error(data.error), { status: r.status, uncertain: data.uncertain });
+  return data;
+}
+const sendJson = (path, body) => call(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+
+async function resetPost() {
+  const mine = ++job;
+  uploaded = null;
+  $('post').disabled = true;
+  $('post').hidden = false;
+  $('pinform').hidden = true;
+  say('Memeriksa sambungan posting.');
+  let me = null;
+  try { me = await call('api/me'); } catch {}
+  if (mine !== job) return;
+  if (!me?.ready) {
+    say('Posting langsung belum tersambung. Untuk sekarang, simpan gambarnya lalu unggah lewat Instagram.');
+    return;
+  }
+  signedIn = me.signedIn;
+  showPost();
+}
+function showPost() {
+  $('pinform').hidden = signedIn;
+  $('post').hidden = !signedIn;
+  $('post').disabled = !signedIn;
+  say(signedIn ? `Tayang sebagai ${F.modes[s.mode].label} dalam sekitar satu menit.` : 'PIN cukup dimasukkan sekali di HP ini.');
+}
+$('pinform').addEventListener('submit', async e => {
+  e.preventDefault();
+  try { await sendJson('api/login', { pin: $('pin').value }); signedIn = true; $('pin').value = ''; showPost(); }
+  catch (err) { say(err.status ? err.message : 'Tidak bisa terhubung. Cek koneksi, lalu coba lagi.'); }
+});
+$('post').addEventListener('click', async () => {
+  const mine = ++job, tell = text => { if (mine === job) say(text); };
+  const mode = s.mode, caption = F.modes[mode].hasCaption ? s.cap.trim() : '', blob = result.blob;
+  $('post').disabled = $('close').disabled = true;
+  let sending = false;
+  try {
+    tell('Mengunggah gambar.');
+    const url = uploaded || (await call('api/upload', { method: 'POST', headers: { 'Content-Type': 'image/jpeg' }, body: blob })).url;
+    if (mine !== job) return;
+    uploaded = url;
+    tell('Mengirim ke Repliz.');
+    sending = true;
+    const { id } = await sendJson('api/post', { mode, url, caption });
+    $('close').disabled = false;
+    tell('Terkirim. Menunggu tayang di Instagram.');
+    if (id) await follow(id, mine, tell);
+  } catch (err) {
+    if (mine !== job) return;
+    if (err.status === 401) { signedIn = false; showPost(); say(err.message); return; }
+    // Setelah permintaan posting dikirim, jawaban yang hilang belum tentu berarti gagal.
+    if (sending && (!err.status || err.uncertain)) {
+      say('Belum pasti terkirim. Cek Instagram atau Repliz dulu sebelum mencoba lagi, supaya tidak dobel.');
+      return;
+    }
+    say(`${err.status ? err.message : 'Koneksi terputus.'} Belum ada yang diposting.`);
+    $('post').disabled = false;
+  } finally { $('close').disabled = false; }
+});
+$('dlg').addEventListener('cancel', e => { if ($('close').disabled) e.preventDefault(); });
+async function follow(id, mine, tell) {
+  for (let i = 0; i < 18 && mine === job; i++) {
+    await new Promise(r => setTimeout(r, 10000));
+    let state;
+    try { state = (await call(`api/status?id=${id}`)).status; } catch { continue; }
+    if (state === 'success') return tell('Sudah tayang di @prestamaedu.id.');
+    if (/err|fail/i.test(state)) return tell('Instagram menolak post ini. Lihat alasannya di Repliz.');
+  }
+  tell('Sudah dikirim, tetapi belum terlihat tayang. Cek di Repliz atau Instagram.');
+}
 
 sync();
 Promise.all([500, 700].map(w => document.fonts.load(`${w} 32px "Inter Tight"`))).then(draw, () => {});

@@ -1,0 +1,6 @@
+{
+  "name": "prestama-foto",
+  "private": true,
+  "scripts": { "dev": "wrangler dev", "deploy": "wrangler deploy", "test": "node --test" },
+  "devDependencies": { "wrangler": "4.173.1" }
+}

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Prestama Foto</title>
-<meta name="claude:search" content="Alat foto untuk konten Instagram Prestama Education. Ambil atau pilih foto, pilih mode Story atau Feed, atur posisi foto, pilih warna frame, tulis teks dan caption, lalu simpan gambarnya. Tampilan biru dan oranye dengan pratinjau besar, mirip editor story atau pembuat frame foto.">
+<meta name="claude:search" content="Alat foto untuk konten Instagram Prestama Education. Ambil atau pilih foto, pilih mode Story atau Feed, atur posisi foto, pilih warna frame, tulis teks dan caption, lalu simpan atau posting gambarnya. Tampilan biru dan oranye dengan pratinjau besar, mirip editor story atau pembuat frame foto.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 @font-face{font-family:"Inter Tight";font-weight:500;src:url(fonts/InterTight-500.woff2) format("woff2")}
@@ -42,7 +42,7 @@ legend,.lab{font-weight:700;padding:0;margin-bottom:6px;display:block}
 .dots label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 8px;border-radius:22px;cursor:pointer;border:2px solid transparent}
 .dots label:has(:checked){border-color:var(--ink)}
 .dots i{width:28px;height:28px;border-radius:50%;border:1px solid var(--edge)}
-input[type=text],textarea{width:100%;min-height:48px;padding:11px 14px;border:1px solid var(--edge);border-radius:12px;background:var(--bg)}
+input[type=text],input[type=password],textarea{width:100%;min-height:48px;padding:11px 14px;border:1px solid var(--edge);border-radius:12px;background:var(--bg)}
 textarea{min-height:110px;resize:vertical;display:block}
 input[type=range]{width:100%;height:44px;accent-color:var(--blue);margin:0}
 .note{color:var(--soft);font-size:15px}
@@ -100,14 +100,19 @@ dialog .top{display:flex;justify-content:space-between;align-items:center;gap:12
   <div class="top"><h2 id="dt">Siap diposting</h2><button type="button" id="close">Ubah lagi</button></div>
   <img id="out" alt="Hasil akhir dengan frame">
   <div class="fields">
-    <button type="button" class="main" id="save" hidden>Simpan gambar</button>
+    <button type="button" id="save" hidden>Simpan gambar</button>
     <p class="note" id="hold">Kalau tombol simpan tidak muncul, tekan lama gambarnya lalu pilih simpan.</p>
     <p id="msg" role="status" class="note"></p>
   </div>
   <div id="capout" class="fields"><p class="copybox" id="captext"></p><button type="button" id="copy">Salin caption</button></div>
-  <div class="fields">
-    <button type="button" disabled>Posting ke @prestamaedu.id</button>
-    <p class="note">Posting langsung belum tersambung. Untuk sekarang, simpan gambarnya lalu unggah lewat Instagram.</p>
+  <div class="fields" id="send">
+    <form id="pinform" class="fields" hidden>
+      <label class="lab" for="pin" style="margin:0">PIN untuk posting</label>
+      <input type="password" id="pin" autocomplete="current-password" required>
+      <button class="main">Masuk</button>
+    </form>
+    <button type="button" class="main" id="post" disabled>Posting ke @prestamaedu.id</button>
+    <p class="note" id="postmsg" role="status">Memeriksa sambungan posting.</p>
   </div>
 </div></dialog>
 <script src="frames.js"></script>
