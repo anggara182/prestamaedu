@@ -94,7 +94,7 @@ Sekarang coba 9 × 5, tulis jawabanmu di komentar. Follow biar nggak ketinggalan
 Les privat online bareng Prestama: satu tentor fokus pada satu anak, metode disesuaikan gaya belajarnya, cukup pakai laptop atau HP dan internet.
 
 Konsultasi & pendaftaran:
-📲 WhatsApp 0857-2926-9143
+📲 WhatsApp 0857-0226-7143
 📍 Les privat ke rumah: Kota Jogja dan sekitarnya
 💻 Di luar Jogja? Bisa les privat online dari mana saja
 

@@ -132,7 +132,7 @@ Tidak perlu antar-jemput ke tempat les.
 Tentor Prestama Education datang langsung ke rumah, sehingga anak belajar di tempat yang paling nyaman baginya. Lebih fleksibel lagi, tersedia juga les privat online dengan pendampingan tentor yang sama.
 
 Konsultasi dan pendaftaran:
-📲 WhatsApp 0857-2926-9143
+📲 WhatsApp 0857-0226-7143
 📍 Les privat ke rumah: Kota Jogja dan sekitarnya
 💻 Di luar Jogja? Bisa les privat online dari mana saja
 

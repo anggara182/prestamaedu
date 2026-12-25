@@ -74,7 +74,7 @@ Aturan teknis:
 ## Konten feed
 
 - 9 post aktivasi di kanvas Design (page "Post Aktivasi"), sumber di `canvas/` dan `src/build.mjs`.
-- Caption di `CAPTIONS.md`. WhatsApp konsultasi & pendaftaran: **0857-2926-9143** (link: wa.me/6285729269143). Area layanan: **Kota Jogja dan sekitarnya** untuk les ke rumah; di luar Jogja lewat les online. Hashtag kota `#LesPrivatJogja`. Data lain yang belum ada tetap placeholder `[...]`, jangan dikarang.
+- Caption di `CAPTIONS.md`. WhatsApp konsultasi & pendaftaran: **0857-0226-7143** (link: wa.me/6285702267143). Area layanan: **Kota Jogja dan sekitarnya** untuk les ke rumah; di luar Jogja lewat les online. Hashtag kota `#LesPrivatJogja`. Data lain yang belum ada tetap placeholder `[...]`, jangan dikarang.
 - Klaim/tanggal (mis. jadwal TKA) harus bersumber; tandai bila belum resmi.
 
 ## Repliz (penjadwalan)
