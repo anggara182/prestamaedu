@@ -1,0 +1,10 @@
+{
+  "name": "prestamaphotomaker",
+  "main": "app-foto/src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./app-foto/public", "run_worker_first": ["/api/*"] },
+  "ratelimits": [
+    { "name": "LOGIN_LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }
+  ],
+  "observability": { "enabled": true }
+}
