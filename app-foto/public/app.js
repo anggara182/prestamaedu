@@ -1,5 +1,5 @@
 {
-const { KINDS, MODES, COLORS, HASHTAGS } = window, $ = id => document.getElementById(id);
+const { KINDS, MODES, COLORS, STAMP, HASHTAGS } = window, $ = id => document.getElementById(id);
 const KEY = 'prestama-foto';
 const s = { kind: 'belajar', mode: 'story', color: 'blue', text: {}, caps: {} };
 try {
@@ -15,6 +15,12 @@ for (const [k, list] of [['kind', KINDS], ['mode', MODES], ['color', COLORS]])
   if (!Object.hasOwn(list, s[k])) s[k] = Object.keys(list)[0];
 const remember = () => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {} };
 const texts = () => s.text[s.kind] ||= { ...KINDS[s.kind].start };
+const today = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
+let date = today(), dateEdited = false; // tanggal tidak disimpan, supaya besok tidak memakai tanggal kemarin
+const longDate = v => {
+  const [y, m, d] = v.split('-').map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+};
 const caption = () => (s.caps[s.kind] || '').trim();
 let book = null;                        // isi templates/template.json
 const layout = () => {
@@ -61,9 +67,19 @@ function clip(lines, max, width) {
     return l.trimEnd() + '…';
   });
 }
+// Nama dan tanggal, rata kanan sejajar logo. Kalau hanya satu yang diisi, letaknya di tengah tinggi logo.
+function stamp() {
+  const top = STAMP.top[s.mode], base = { x: STAMP.x, lebar: STAMP.width, tinggiBaris: 40, barisMaks: 1, rata: 'kanan', warna: STAMP.ink };
+  const name = KINDS[s.kind].named ? '' : (texts().stempel || '').trim(), day = date ? longDate(date) : '';
+  const both = name && day;
+  return [
+    { ...base, id: 'stempel', text: name, ukuran: 34, ukuranMin: 22, tebal: 700, baseline: top + (both ? 24 : 40) },
+    { ...base, id: 'tanggal', text: day, ukuran: 28, ukuranMin: 22, tebal: 500, baseline: top + (both ? 58 : 38) }
+  ];
+}
 function drawText(m) {
-  for (const t of m.texts) {
-    const text = (texts()[t.id] || '').trim();
+  for (const t of [...m.texts, ...stamp()]) {
+    const text = (t.text ?? texts()[t.id] ?? '').trim();
     if (!text) continue;
     let size = t.ukuran, lines;
     for (; ; size--) {
@@ -145,6 +161,7 @@ async function usePhoto(input) {
   Object.assign(pos, { zoom: 1, x: .5, y: .5 });
   covers = [];
   setCovering(false);
+  if (!dateEdited) $('date').value = date = today();
   $('shot').classList.add('has');
   $('adjust').hidden = $('again').hidden = false;
   $('done').disabled = false;
@@ -160,6 +177,9 @@ function fields() {
     return `<div><label class="lab" for="f-${t.id}">${esc(t.label)}</label>${t.barisMaks > 2 ? `<textarea ${attrs}></textarea>` : `<input type="text" ${attrs}>`}</div>`;
   }).join('');
   for (const t of list) $('f-' + t.id).value = texts()[t.id] || '';
+  $('namewrap').hidden = Boolean(kind.named);
+  $('name').value = texts().stempel || '';
+  $('date').value = date;
   $('hint').textContent = kind.photoHint;
   $('cap').value = s.caps[s.kind] || '';
   $('cap').placeholder = kind.captionHint;
@@ -185,6 +205,8 @@ $('kinds').addEventListener('change', e => { s.kind = e.target.value; fields(); 
 $('modes').addEventListener('change', e => { s.mode = e.target.value; sync(); });
 $('colors').addEventListener('change', e => { s.color = e.target.value; sync(); });
 $('fields').addEventListener('input', e => { texts()[e.target.dataset.slot] = e.target.value; remember(); draw(); });
+$('name').addEventListener('input', e => { texts().stempel = e.target.value; remember(); draw(); });
+$('date').addEventListener('input', e => { date = e.target.value; dateEdited = true; draw(); });
 $('cap').addEventListener('input', e => { s.caps[s.kind] = e.target.value; remember(); });
 $('tags').addEventListener('click', () => {
   const now = $('cap').value, have = now.toLowerCase().split(/\s+/);

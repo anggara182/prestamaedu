@@ -11,6 +11,7 @@ window.KINDS = {
     hint: { keterangan: 'Misalnya: Matematika kelas 5, di rumah' }
   },
   testimoni: {
+    named: true,
     label: 'Testimoni',
     photoHint: 'Foto wali murid atau murid',
     captionHint: 'Ceritakan konteks testimoninya',
@@ -30,6 +31,7 @@ window.KINDS = {
     hint: { keterangan: 'Topik yang dikonsultasikan' }
   },
   prestasi: {
+    named: true,
     label: 'Prestasi siswa',
     photoHint: 'Foto siswa',
     captionHint: 'Ceritakan prosesnya dan beri selamat',
@@ -56,5 +58,10 @@ window.COLORS = {
   blue: { label: 'Biru', swatch: '#1F7FC4' },
   orange: { label: 'Oranye', swatch: '#F39A1E' },
   cream: { label: 'Krem', swatch: '#FBF8F3' }
+};
+// Nama dan tanggal di kanan atas, sejajar logo. `named: true` = nama sudah punya tempat sendiri di templatenya.
+window.STAMP = {
+  x: 1016, width: 350, top: { feed: 59, story: 265 },   // tepi atas logo
+  ink: { blue: '#FFFFFF', orange: '#0B2E52', cream: '#1D1D1F' }
 };
 window.HASHTAGS = '#PrestamaEducation #LesPrivatJogja #LesPrivatSD #LesPrivatSMP';
