@@ -288,6 +288,7 @@ $('done').addEventListener('click', async () => {
   $('consent').textContent = KINDS[s.kind].consent;
   $('captext').textContent = caption();
   $('capout').hidden = !MODES[s.mode].hasCaption || !caption();
+  $('share').hidden = Boolean(window.claude) || !navigator.canShare?.({ files: [shareFile()] });
   $('dlg').showModal();
   $('dlg').scrollTop = 0;
 });
@@ -308,6 +309,12 @@ $('save').addEventListener('click', async () => {
   }
   const a = document.createElement('a');
   a.href = result.url; a.download = fileName(); a.click();
+});
+// Menu Bagikan bawaan HP. Tidak tersedia di dalam claude.ai.
+const shareFile = () => new File([result.blob], fileName(), { type: 'image/jpeg' });
+$('share').addEventListener('click', async () => {
+  try { await navigator.share({ files: [shareFile()] }); }
+  catch (e) { if (e.name !== 'AbortError') $('msg').textContent = 'Menu Bagikan tidak bisa dibuka. Simpan gambarnya saja.'; }
 });
 $('copy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(caption()); $('copy').textContent = 'Caption tersalin'; }

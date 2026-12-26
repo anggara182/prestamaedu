@@ -5,6 +5,12 @@
 <title>Prestama Foto</title>
 <meta name="claude:search" content="Alat foto untuk konten Instagram Prestama Education. Ambil atau pilih foto, pilih jenis konten (dokumentasi belajar, testimoni, konsultasi, prestasi, evaluasi) dan mode Story atau Feed, atur posisi foto, pilih warna frame, tutup nama atau nomor, isi nama, tanggal, teks, dan caption, lalu simpan atau posting gambarnya. Tampilan biru dan oranye dengan pratinjau besar, mirip editor story atau pembuat frame foto.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Prestama Foto">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1c30" media="(prefers-color-scheme: dark)">
 <style>
 @font-face{font-family:"Inter Tight";font-weight:500;src:url(fonts/InterTight-500.woff2) format("woff2")}
 @font-face{font-family:"Inter Tight";font-weight:700;src:url(fonts/InterTight-700.woff2) format("woff2")}
@@ -111,6 +117,7 @@ dialog .top{display:flex;justify-content:space-between;align-items:center;gap:12
   <img id="out" alt="Hasil akhir dengan frame">
   <div class="fields">
     <button type="button" id="save" hidden>Simpan gambar</button>
+    <button type="button" id="share" hidden>Bagikan ke Instagram atau aplikasi lain</button>
     <p class="note" id="hold">Kalau tombol simpan tidak muncul, tekan lama gambarnya lalu pilih simpan.</p>
     <p id="msg" role="status" class="note"></p>
   </div>
