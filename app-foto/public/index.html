@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Prestama Foto</title>
+<meta name="claude:search" content="Alat foto untuk konten Instagram Prestama Education. Ambil atau pilih foto, pilih jenis konten (dokumentasi belajar, testimoni, konsultasi, prestasi, evaluasi) dan mode Story atau Feed, atur posisi foto, pilih warna frame, tutup nama atau nomor, isi nama, tanggal, teks, dan caption, lalu simpan atau posting gambarnya. Tampilan biru dan oranye dengan pratinjau besar, mirip editor story atau pembuat frame foto.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Prestama Foto">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1c30" media="(prefers-color-scheme: dark)">
+<style>
+@font-face{font-family:"Inter Tight";font-weight:500;src:url(fonts/InterTight-500.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-weight:700;src:url(fonts/InterTight-700.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1c30);--ink:light-dark(#12294a,#f3f6fa);--soft:light-dark(#53647b,#aebccd);--field:light-dark(#eef4f9,#19304b);--edge:light-dark(#7d93aa,#6f88a3);--blue:#1a6fb0;--stage:light-dark(#d5e7f5,#12294a);--bad:light-dark(#a5281b,#ffb4a8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+h1,h2,p,fieldset{margin:0;padding:0;border:0}
+h1{font-size:20px;line-height:1.1}h2{font-size:26px;line-height:1.1}
+button,input,textarea{font:inherit;color:inherit}
+button,.pick{min-height:48px;border:0;border-radius:12px;padding:0 18px;font-weight:700;background:var(--field);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.main{background:var(--blue);color:#fff}
+button:disabled{cursor:not-allowed;color:var(--soft);background:var(--field)}
+:focus-visible,.pick:focus-within,.seg label:focus-within,.kinds label:focus-within,.dots label:focus-within{outline:3px solid #f39a1e;outline-offset:2px}
+input[type=file],.seg input,.kinds input,.dots input{position:absolute;opacity:0;width:1px;height:1px}
+header{display:flex;align-items:center;gap:10px;padding:10px 16px}
+header img{width:40px;height:auto}
+.app{display:grid;grid-template-columns:minmax(0,1fr)}
+.stage{background:var(--stage);display:grid;place-items:center;padding:16px}
+.shot{position:relative;line-height:0}
+canvas{display:block;max-width:100%;max-height:56dvh;width:auto;height:auto;border-radius:6px;touch-action:pan-y}
+.has canvas{touch-action:none;cursor:grab}
+.empty{position:absolute;overflow:hidden;font-size:15px;display:grid;align-content:center;justify-items:center;gap:10px;line-height:1.35;padding:6px;text-align:center;color:#12294a}
+.empty p{background:#ffffffd9;border-radius:8px;padding:3px 8px}
+.has .empty{display:none}
+.empty .pick{color:#fff;background:var(--blue);width:100%;max-width:190px;padding:0 4px}
+.empty .alt{background:#fff;color:#12294a;box-shadow:0 0 0 1.5px #1a6fb0}
+.tools{padding:16px;display:grid;gap:18px;max-width:560px;width:100%;margin-inline:auto}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1 1 130px}
+.seg{display:flex;background:var(--field);border-radius:12px;padding:4px}
+.seg label{flex:1;min-height:44px;display:grid;place-items:center;border-radius:9px;font-weight:700;cursor:pointer}
+.seg label:has(:checked){background:var(--blue);color:#fff}
+.kinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.kinds label{display:grid;place-items:center;text-align:center;min-height:56px;padding:8px 10px;border-radius:12px;background:var(--field);font-weight:700;line-height:1.2;cursor:pointer}
+.kinds label:last-child:nth-child(odd){grid-column:1/-1}
+.kinds label:has(:checked){background:var(--blue);color:#fff}
+button[aria-pressed=true]{background:#f39a1e;color:#1d1d1f}
+.dots{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+legend,.lab{font-weight:700;padding:0;margin-bottom:6px;display:block}
+.dots label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 8px;border-radius:22px;cursor:pointer;border:2px solid transparent}
+.dots label:has(:checked){border-color:var(--ink)}
+.dots i{width:28px;height:28px;border-radius:50%;border:1px solid var(--edge)}
+input[type=text],input[type=password],input[type=date],textarea{width:100%;min-height:48px;padding:11px 14px;border:1px solid var(--edge);border-radius:12px;background:var(--bg)}
+textarea{min-height:110px;resize:vertical;display:block}
+input[type=range]{width:100%;height:44px;accent-color:var(--blue);margin:0}
+.note{color:var(--soft);font-size:15px}
+.err{color:var(--bad);font-weight:700}
+.fields{display:grid;gap:10px}
+dialog{border:0;padding:0;width:100%;max-width:100%;height:100%;max-height:100%;background:var(--bg);color:var(--ink)}
+dialog>div{max-width:560px;margin:auto;padding:16px;display:grid;gap:16px}
+dialog .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#out{display:block;margin:auto;max-width:100%;max-height:52dvh;border-radius:6px;box-shadow:0 2px 14px #0003}
+.copybox{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--field);border-radius:12px;padding:14px}
+@media(min-width:680px){
+ .app{grid-template-columns:minmax(0,1.1fr) minmax(300px,1fr);min-height:calc(100dvh - 62px)}
+ .stage{padding:28px}canvas{max-height:78dvh}.tools{padding:28px;align-content:start}
+ dialog{height:fit-content;max-width:600px;max-height:94dvh;margin:auto;border-radius:16px}
+}
+</style>
+</head>
+<body>
+<header><img src="logo.png" alt="" width="40" height="30"><h1>Prestama Foto</h1></header>
+<main class="app">
+  <section class="stage" aria-label="Pratinjau">
+    <div class="shot" id="shot">
+      <canvas id="view" width="1080" height="1920" aria-label="Pratinjau gambar dengan frame"></canvas>
+      <div class="empty" id="empty">
+        <p id="hint"></p>
+        <label class="pick">Ambil foto<input type="file" id="cam" accept="image/*" capture="environment"></label>
+        <label class="pick alt">Pilih dari galeri<input type="file" id="gal" accept="image/*"></label>
+      </div>
+    </div>
+  </section>
+  <section class="tools" aria-label="Pengaturan">
+    <p class="err" id="err" role="alert" hidden></p>
+    <div id="adjust" hidden>
+      <label class="lab" for="zoom">Ukuran foto</label>
+      <input type="range" id="zoom" min="1" max="3" step="0.01" value="1">
+      <p class="note" id="guide" role="status">Geser fotonya di pratinjau untuk mengatur posisi.</p>
+      <div class="row" style="margin-top:8px"><button type="button" id="cover" aria-pressed="false">Tutup nama atau nomor</button><button type="button" id="uncover" hidden>Hapus kotak terakhir</button></div>
+    </div>
+    <fieldset><legend>Jenis konten</legend><div class="kinds" id="kinds"></div></fieldset>
+    <fieldset class="seg" id="modes" aria-label="Mode"></fieldset>
+    <fieldset><legend>Warna frame</legend><div class="dots" id="colors"></div></fieldset>
+    <div class="row">
+      <div id="namewrap"><label class="lab" for="name">Nama</label><input type="text" id="name" maxlength="30" placeholder="Murid atau tentor" autocomplete="off"></div>
+      <div><label class="lab" for="date">Tanggal</label><input type="date" id="date"></div>
+    </div>
+    <div class="fields" id="fields"></div>
+    <div id="capwrap">
+      <label class="lab" for="cap">Caption</label>
+      <textarea id="cap" maxlength="2200" placeholder="Ceritakan fotonya"></textarea>
+      <button type="button" id="tags" style="margin-top:8px">Tambah hashtag</button>
+    </div>
+    <div class="row">
+      <label class="pick" id="again" hidden>Ganti foto<input type="file" id="gal2" accept="image/*"></label>
+      <button type="button" class="main" id="done" disabled>Lanjut</button>
+    </div>
+  </section>
+</main>
+<dialog id="dlg" aria-labelledby="dt"><div>
+  <div class="top"><h2 id="dt">Siap diposting</h2><button type="button" id="close">Ubah lagi</button></div>
+  <img id="out" alt="Hasil akhir dengan frame">
+  <div class="fields">
+    <button type="button" id="save" hidden>Simpan gambar</button>
+    <button type="button" id="share" hidden>Bagikan ke Instagram atau aplikasi lain</button>
+    <p class="note" id="hold">Kalau tombol simpan tidak muncul, tekan lama gambarnya lalu pilih simpan.</p>
+    <p id="msg" role="status" class="note"></p>
+  </div>
+  <div id="capout" class="fields"><p class="copybox" id="captext"></p><button type="button" id="copy">Salin caption</button></div>
+  <div class="fields" id="send">
+    <p id="consent"></p>
+    <form id="pinform" class="fields" hidden>
+      <label class="lab" for="pin" style="margin:0">PIN untuk posting</label>
+      <input type="password" id="pin" autocomplete="current-password" required>
+      <button class="main">Masuk</button>
+    </form>
+    <button type="button" class="main" id="post" disabled>Posting ke @prestamaedu.id</button>
+    <p class="note" id="postmsg" role="status">Memeriksa sambungan posting.</p>
+  </div>
+</div></dialog>
+<script src="kinds.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
