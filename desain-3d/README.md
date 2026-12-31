@@ -22,3 +22,9 @@ Arahan Angga: jangan pakai AI generatif, pakai karakter 2D yang sudah ada sebaga
 | evaluasi | hasil belajar, masukan orang tua, diskusi, kesan murid | foto, judul, catatan |
 
 Isinya selalu dari dokumentasi asli dan atas izin wali murid. Nama dan nomor di screenshot chat ditutup. Jangan mengarang kutipan, nama, atau nilai.
+
+## Post feed mingguan (`minggu5.py`)
+
+`rig3d/minggu5.py <nama> [draft]` merender adegan ke `aset3d/m5-*.png`; `python3 minggu5.py` menyusun 9 post (15 gambar) untuk 4–10 Januari 2027 ke `hasil-minggu5/`,
+lengkap dengan `caption-dan-jadwal.md` dan `00-grid.jpg` (tampilan profil). Slot yang kosong disisakan untuk dokumentasi asli.
+Jadwal TKA 2027 di post 04: taklimat media Pusat Asesmen Pendidikan 23 Des 2026 (detikEdu, 27 Des 2026). Cek ulang sebelum tayang 6 Januari.
