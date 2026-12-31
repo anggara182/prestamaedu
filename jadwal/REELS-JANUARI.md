@@ -1,6 +1,6 @@
 # Reels 4–10 Januari 2027 (tema: pecahan)
 
-Usulan jadwal, belum disetujui dan belum masuk Repliz. Akun: Instagram @prestamaedu.id saja. Semua Reels: "tampilkan di grid profil" dimatikan.
+Disetujui angga 31 Des 2026, sudah dijadwalkan lewat `jadwal/push_reels_jan.py`. Akun: Instagram @prestamaedu.id saja. Semua Reels: "tampilkan di grid profil" dimatikan.
 
 ## Senin 4 Jan · 12.00 WIB · Tips Ngajar #3
 Video `output/video/tips-ngajar-03.mp4` · cover `output/cover-reels/cover-tn03.jpg`
