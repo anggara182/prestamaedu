@@ -26,7 +26,7 @@ export const Gerak: React.FC<{ name: string; style?: React.CSSProperties; mulai?
   let f = `f${String(i < n ? i : per - i).padStart(2, "0")}`;
   if (siklus % 2 === 1) { if (i === per - 1 || i === 1) f = "b0"; if (i === 0) f = "b1"; }
   return (
-    <div style={{ position: "relative", width: m.w, height: m.h, ...style }}>
+    <div style={{ position: "relative", width: m.w, height: m.h, filter: name === "h-bs05" ? "brightness(1.09) saturate(1.04)" : undefined, ...style }}>
       {!sprite && <Img src={src("bg")} style={{ position: "absolute", left: 0, top: 0, width: m.w, height: m.h }} />}
       <Img src={src(f)} style={{ position: "absolute", left: m.x, top: m.y, width: m.bw, height: m.bh, ...(sprite ? {} : TEPI) }} />
     </div>
@@ -112,6 +112,6 @@ export const Reel: React.FC<{ ep: string; timing: Timing; tema: Tema; label: str
 // di atas adegan penuh, subtitle pindah ke dinding (putih)
 const SubPenuh: React.FC<{ words: Timing["words"]; rentang: [number, number][]; from: number; to: number }> = ({ words, rentang, from, to }) => {
   const t = useT(), di = rentang.some(([a, b]) => t >= a && t < b);
-  return <><style>{`.putih span{color:#fff!important;text-shadow:0 4px 26px rgba(6,40,80,.55)!important;font-size:64px!important}`}</style><div className={di ? "putih" : ""}><Subtitles words={words} from={from} to={to - 0.05} top={di ? 470 : 1495} /></div></>;
+  return <><style>{`.putih span{color:#fff!important;text-shadow:0 4px 26px rgba(6,40,80,.55)!important;font-size:64px!important}`}</style><div className={di ? "putih" : ""}><Subtitles words={words} from={from} to={to - 0.05} top={di ? 384 : 1495} /></div></>;
 };
 export { Confetti, Scene, bob, ease, pop, useT, makeTiming, C, DISPLAY };

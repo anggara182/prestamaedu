@@ -115,7 +115,9 @@ if name.startswith('s-gelas'):  # gelas dekat, latar cream
 s = bpy.context.scene; s.render.resolution_x, s.render.resolution_y = W, H; s.render.film_transparent = sprite; s.render.image_settings.color_mode = 'RGBA' if sprite else 'RGB'; s.render.use_persistent_data = True
 s.render.threads_mode = 'FIXED'; s.render.threads = int(os.environ.get('T', 4)); s.cycles.seed = 3
 ext = 'webp' if sprite else 'jpg'
-def shoot(fn): render('/tmp/w/_' + name + '.png', W, H, SPP, SCALE); im = Image.open('/tmp/w/_' + name + '.png'); im.save(f'{OUT}/{fn}.{ext}', quality=90 if sprite else 92)
+def shoot(fn):
+    if 'lanjut' in sys.argv and os.path.exists(f'{OUT}/{fn}.{ext}'): return
+    render('/tmp/w/_' + name + '.png', W, H, SPP, SCALE); im = Image.open('/tmp/w/_' + name + '.png'); im.save(f'{OUT}/{fn}.{ext}', quality=90 if sprite else 92)
 def place(u, blink=0.):
     o = []
     for c, pos, sc, rz, A, B in CH:

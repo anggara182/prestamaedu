@@ -120,9 +120,10 @@ export const BahasSoal05: React.FC = () => {
     <Buka w={W(1)} scene="h-bs05" tema="B" eb="Matematika SD · Pecahan">Dibagi, hasilnya<br /><Coret at={at("l1", "Yakin?") - 0.1}>selalu lebih kecil?</Coret></Buka>
     {t < W(1)[1] + 0.2 && <Cap at={at("l1", "Belum")} top={700}>BELUM TENTU!</Cap>}
     <Scene win={W(2)}>
-      <Tile top={370} h={440}><div style={{ position: "absolute", left: -72, top: -930 }}><Gerak name="h-bs05" mulai={W(2)[0]} /></div></Tile>
-      <Kartu p={pop(t, W(2)[0] + 0.2)} st={{ left: 72, right: 72, top: 846, padding: "42px 44px", font: `600 48px/1.32 ${DISPLAY}`, color: C.ink }}>Nisa punya pita <b style={{ color: C.blue }}>¾ meter</b>. Pita itu dipotong, masing-masing <b style={{ color: C.blue }}>⅛ meter</b>. Berapa potong yang didapat?</Kartu>
-      <Pilihan isi={OPS} top={1240} mulai={at("l2", "Berapa") - 0.2} /></Scene>
+      <Tile top={364} h={490}><div style={{ position: "absolute", left: -18, top: -(745 + 190 * ease(t, at("l2", "pita") - 0.4, at("l2", "tiga") + 0.2)), transform: "scale(.9)", transformOrigin: "0 0" }}><Gerak name="h-bs05" mulai={W(2)[0]} /></div></Tile>
+      <Uk x={540} y={818} s={40} o={pop(t, at("l2", "tiga")) * (1 - ease(t, at("l2", "dipotong,") - 0.1, at("l2", "dipotong,") + 0.2))}>pita ¾ meter</Uk><Uk x={540} y={818} s={40} o={pop(t, at("l2", "seperdelapan"))} c="#A85500">dipotong per ⅛ meter</Uk>
+      <Kartu p={pop(t, W(2)[0] + 0.2)} st={{ left: 72, right: 72, top: 884, padding: "38px 44px", font: `600 48px/1.32 ${DISPLAY}`, color: C.ink }}>Nisa punya pita <b style={{ color: C.blue }}>¾ meter</b>. Pita itu dipotong, masing-masing <b style={{ color: C.blue }}>⅛ meter</b>. Berapa potong yang didapat?</Kartu>
+      <Pilihan isi={OPS} top={1236} mulai={at("l2", "Berapa") - 0.2} /></Scene>
     <Scene win={W(3)}><T1>Cara 1. <Em>Lihat pitanya</Em></T1>
       <div style={{ position: "absolute", left: 90, width: 900, top: 640, height: 8, borderRadius: 4, background: "#C9D3DC" }} />{[0, 1, 2, 3, 4].map((i) => <div key={i} style={{ position: "absolute", left: 90 + i * 225 - 3, top: 616, width: 6, height: 56, borderRadius: 3, background: "#8A99A8" }} />)}
       <div style={{ position: "absolute", left: 760, width: 230, top: 556, textAlign: "right", font: `600 38px/1 ${DISPLAY}`, color: "#5B6470" }}>1 meter</div>
@@ -188,7 +189,7 @@ const Silang: React.FC<{ n: number; a: [number, number]; b: [number, number]; tA
 export const TrikKilat03: React.FC = () => {
   const t = useT(), { at } = TK, W = (i: number) => win(TK, i);
   return <Reel ep="tk03" timing={tk as Timing} tema="C" label="TRIK KILAT #3" hookEnd={W(1)[1]} cta={W(6)[0]} sfx={[...whoosh(TK, [2, 3, 4, 5, 6]), ...snd("pop", 0.3, at("l1", "Bisa"), at("l2", "sepuluh."), at("l2", "sembilan."), at("l3", "satu."), at("l3", "puluh.", 2), at("l4", "tujuh,"), at("l4", "delapan.")), ...snd("ding", 0.3, at("l2", "besar,"), at("l3", "besar."), at("l4", "besar."), at("l6", "follow") + 0.55)]}>
-    <Buka w={W(1)} scene="h-tk03" tema="C" eb="Trik kilat · Matematika SD" size={104}>Mana lebih besar?<br /><Em>Tanpa samakan<br />penyebut!</Em></Buka>
+    <Buka w={W(1)} scene="h-tk03" tema="C" eb="Trik kilat · Pecahan" size={104}>Mana lebih besar?<br /><Em>Tanpa samakan<br />penyebut!</Em></Buka>
     <Silang n={1} w={W(2)} a={[2, 3]} b={[3, 5]} tA={at("l2", "dua")} tB={at("l2", "tiga")} tX={at("l2", "Kali")} t1={at("l2", "sepuluh.")} t2={at("l2", "sembilan.")} menang={0} tM={at("l2", "besar,")} />
     <Silang n={2} w={W(3)} a={[3, 4]} b={[5, 7]} tA={at("l3", "tiga")} tB={at("l3", "lima")} tX={at("l3", "pertujuh.") + 0.5} t1={at("l3", "satu.") - 0.5} t2={at("l3", "puluh.", 2)} menang={0} tM={at("l3", "lebih")} />
     <Silang n={3} w={W(4)} a={[3, 7]} b={[4, 9]} tA={at("l4", "tiga")} tB={at("l4", "empat")} tX={at("l4", "persembilan.") + 0.4} t1={at("l4", "tujuh,") - 0.4} t2={at("l4", "delapan.") - 0.4} menang={1} tM={at("l4", "lebih")} />
