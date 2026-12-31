@@ -41,9 +41,10 @@ Setiap kali menyebut area layanan Jogja, sebutkan juga opsi online untuk yang di
   bingkai brand konsisten (logo atas, tagline/kontak bawah).
 - Adegan still real-life (kamar belajar, teras rumah) untuk post feed: `char/render-scenes-w1.tsx` → `assets/char/scene-*.svg`. Dipakai sebagai tile bersudut bulat (radius 36) di bawah judul. Siku duduk di meja pakai `elbows` manual supaya tidak mekar ke samping.
 
-## Reels 3× seminggu
+## Reels 6× seminggu (mulai 4 Januari 2027)
 
-Senin **Tips Ngajar di Rumah**, Kamis **Bahas Soal**, Sabtu **Trik Kilat**. Detail di `PILAR-REELS.md`; komponen bersama `video/src/kit.tsx`;
+Senin **Tips Ngajar di Rumah**, Selasa **Kenapa, Kak?**, Kamis **Bahas Soal**, Jumat **Siap TKA**, Sabtu **Trik Kilat**, Minggu **Cerita Les**.
+Sejak Januari 2027 Reels memakai karakter 3D buatan kode (`desain-3d/rig3d/reels.py` + `video/src/r3d.tsx` + `Reels3D.tsx`), bukan gambar AI. Detail di `PILAR-REELS.md`; komponen bersama `video/src/kit.tsx`;
 VO lewat `video/vo/make_vo.py`.
 
 ## Template video BAHAS SOAL (Reels + Story) — final, ikuti persis

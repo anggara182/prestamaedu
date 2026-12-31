@@ -1,0 +1,593 @@
+{
+ "satuan": "piksel",
+ "font": "Inter Tight",
+ "berkas": "template-{jenis}-{mode}-{warna}.png",
+ "catatan": "y = tepi atas kotak baris pertama; baseline = garis dasar baris pertama; x = titik tengah kalau rata \"tengah\". Kecilkan font sampai ukuranMin kalau teks melebihi barisMaks.",
+ "ukuran": {
+  "feed": [
+   1080,
+   1350
+  ],
+  "story": [
+   1080,
+   1920
+  ]
+ },
+ "template": {
+  "belajar": {
+   "label": "Dokumentasi belajar",
+   "feed": {
+    "foto": {
+     "x": 56,
+     "y": 156,
+     "lebar": 968,
+     "tinggi": 900,
+     "sudut": 40
+    },
+    "teks": [
+     {
+      "id": "keterangan",
+      "label": "Keterangan",
+      "contoh": "[Mapel, kelas, rumah atau online]",
+      "x": 64,
+      "y": 1090,
+      "lebar": 540,
+      "ukuran": 32,
+      "ukuranMin": 22,
+      "tinggiBaris": 42,
+      "barisMaks": 1,
+      "baseline": 1123,
+      "tebal": 500,
+      "rata": "kiri",
+      "warna": {
+       "cream": "#55555B",
+       "blue": "#E3EFF9",
+       "orange": "#0B2E52"
+      }
+     },
+     {
+      "id": "judul",
+      "label": "Judul",
+      "contoh": "[Judul kegiatan belajar]",
+      "x": 64,
+      "y": 1142,
+      "lebar": 540,
+      "ukuran": 56,
+      "ukuranMin": 39,
+      "tinggiBaris": 62,
+      "barisMaks": 2,
+      "baseline": 1193,
+      "tebal": 700,
+      "rata": "kiri",
+      "warna": {
+       "cream": "#1D1D1F",
+       "blue": "#FFFFFF",
+       "orange": "#0B2E52"
+      }
+     }
+    ]
+   },
+   "story": {
+    "foto": {
+     "x": 56,
+     "y": 372,
+     "lebar": 968,
+     "tinggi": 940,
+     "sudut": 40
+    },
+    "teks": [
+     {
+      "id": "keterangan",
+      "label": "Keterangan",
+      "contoh": "[Mapel, kelas, rumah atau online]",
+      "x": 64,
+      "y": 1350,
+      "lebar": 500,
+      "ukuran": 32,
+      "ukuranMin": 22,
+      "tinggiBaris": 44,
+      "barisMaks": 1,
+      "baseline": 1384,
+      "tebal": 500,
+      "rata": "kiri",
+      "warna": {
+       "cream": "#55555B",
+       "blue": "#E3EFF9",
+       "orange": "#0B2E52"
+      }
+     },
+     {
+      "id": "judul",
+      "label": "Judul",
+      "contoh": "[Judul kegiatan belajar]",
+      "x": 64,
+      "y": 1404,
+      "lebar": 500,
+      "ukuran": 60,
+      "ukuranMin": 42,
+      "tinggiBaris": 66,
+      "barisMaks": 2,
+      "baseline": 1459,
+      "tebal": 700,
+      "rata": "kiri",
+      "warna": {
+       "cream": "#1D1D1F",
+       "blue": "#FFFFFF",
+       "orange": "#0B2E52"
+      }
+     }
+    ]
+   }
+  },
+  "testimoni": {
+   "label": "Testimoni",
+   "feed": {
+    "foto": {
+     "x": 64,
+     "y": 902,
+     "lebar": 384,
+     "tinggi": 384,
+     "sudut": 40
+    },
+    "teks": [
+     {
+      "id": "kutipan",
+      "label": "Kutipan",
+      "contoh": "[Tulis kata-kata asli dari wali murid atau murid di sini. Paling enak dibaca kalau dua sampai tiga kalimat.]",
+      "x": 108,
+      "y": 306,
+      "lebar": 864,
+      "ukuran": 70,
+      "ukuranMin": 49,
+      "tinggiBaris": 82,
+      "barisMaks": 6,
+      "baseline": 372,
+      "tebal": 700,
+      "rata": "kiri",
+      "warna": {
+       "cream": "#1D1D1F",
+       "blue": "#1D1D1F",
+       "orange": "#1D1D1F"
+      }
+     },
+     {
+      "id": "dari",
+      "label": "Dari siapa",
+      "contoh": "[Nama panggilan, wali murid atau kelas]",
+      "x": 488,
+      "y": 1052,
+      "lebar": 528,
+      "ukuran": 44,
+      "ukuranMin": 31,
+      "tinggiBaris": 56,
+      "barisMaks": 2,
+      "baseline": 1096,
+      "tebal": 500,
+      "rata": "kiri",
+      "warna": {
+       "cream": "#1D1D1F",
+       "blue": "#FFFFFF",
+       "orange": "#0B2E52"
+      }
+     }
+    ]
+   },
+   "story": {
+    "foto": {
+     "x": 56,
+     "y": 372,
+     "lebar": 968,
+     "tinggi": 590,
+     "sudut": 40
+    },
+    "teks": [
+     {
+      "id": "kutipan",
+      "label": "Kutipan",
+      "contoh": "[Tulis kata-kata asli dari wali murid atau murid di sini. Paling enak dibaca kalau dua sampai tiga kalimat.]",
+      "x": 108,
+      "y": 1166,
+      "lebar": 864,
+      "ukuran": 56,
+      "ukuranMin": 39,
+      "tinggiBaris": 66,
+      "barisMaks": 5,
+      "baseline": 1219,
+      "tebal": 700,
+      "rata": "kiri",
+      "warna": {
+       "cream": "#1D1D1F",
+       "blue": "#1D1D1F",
+       "orange": "#1D1D1F"
+      }
+     },
+     {
+      "id": "dari",
+      "label": "Dari siapa",
+      "contoh": "[Nama panggilan, wali murid atau kelas]",
+      "x": 108,
+      "y": 1520,
+      "lebar": 864,
+      "ukuran": 36,
+      "ukuranMin": 25,
+      "tinggiBaris": 46,
+      "barisMaks": 1,
+      "baseline": 1556,
+      "tebal": 500,
+      "rata": "kiri",
+      "warna": {
+       "cream": "#55555B",
+       "blue": "#55555B",
+       "orange": "#55555B"
+      }
+     }
+    ]
+   }
+  },
+  "konsultasi": {
+   "label": "Konsultasi dengan Minpres",
+   "feed": {
+    "foto": {
+     "x": 80,
+     "y": 386,
+     "lebar": 628,
+     "tinggi": 964,
+     "sudut": 48
+    },
+    "teks": [
+     {
+      "id": "judul",
+      "label": "Judul",
+      "contoh": "Ngobrol bareng Minpres",
+      "x": 64,
+      "y": 152,
+      "lebar": 952,
+      "ukuran": 80,
+      "ukuranMin": 56,
+      "tinggiBaris": 88,
+      "barisMaks": 1,
+      "baseline": 225,
+      "tebal": 700,
+      "rata": "kiri",
+      "warna": {
+       "cream": "#1D1D1F",
+       "blue": "#FFFFFF",
+       "orange": "#0B2E52"
+      }
+     },
+     {
+      "id": "keterangan",
+      "label": "Keterangan",
+      "contoh": "[Topik yang dikonsultasikan wali murid]",
+      "x": 64,
+      "y": 248,
+      "lebar": 952,
+      "ukuran": 36,
+      "ukuranMin": 25,
+      "tinggiBaris": 46,
+      "barisMaks": 2,
+      "baseline": 284,
+      "tebal": 500,
+      "rata": "kiri",
+      "warna": {
+       "cream": "#55555B",
+       "blue": "#E3EFF9",
+       "orange": "#0B2E52"
+      }
+     }
+    ]
+   },
+   "story": {
+    "foto": {
+     "x": 80,
+     "y": 616,
+     "lebar": 668,
+     "tinggi": 1304,
+     "sudut": 48
+    },
+    "teks": [
+     {
+      "id": "judul",
+      "label": "Judul",
+      "contoh": "Ngobrol bareng Minpres",
+      "x": 64,
+      "y": 358,
+      "lebar": 952,
+      "ukuran": 84,
+      "ukuranMin": 59,
+      "tinggiBaris": 92,
+      "barisMaks": 1,
+      "baseline": 435,
+      "tebal": 700,
+      "rata": "kiri",
+      "warna": {
+       "cream": "#1D1D1F",
+       "blue": "#FFFFFF",
+       "orange": "#0B2E52"
+      }
+     },
+     {
+      "id": "keterangan",
+      "label": "Keterangan",
+      "contoh": "[Topik yang dikonsultasikan wali murid]",
+      "x": 64,
+      "y": 460,
+      "lebar": 952,
+      "ukuran": 38,
+      "ukuranMin": 27,
+      "tinggiBaris": 48,
+      "barisMaks": 2,
+      "baseline": 498,
+      "tebal": 500,
+      "rata": "kiri",
+      "warna": {
+       "cream": "#55555B",
+       "blue": "#E3EFF9",
+       "orange": "#0B2E52"
+      }
+     }
+    ]
+   }
+  },
+  "prestasi": {
+   "label": "Prestasi siswa",
+   "feed": {
+    "foto": {
+     "x": 220,
+     "y": 225,
+     "lebar": 640,
+     "tinggi": 640,
+     "sudut": 0,
+     "lingkaran": [
+      540,
+      545,
+      320
+     ]
+    },
+    "teks": [
+     {
+      "id": "nama",
+      "label": "Nama siswa",
+      "contoh": "[Nama siswa]",
+      "x": 540,
+      "y": 890,
+      "lebar": 560,
+      "ukuran": 48,
+      "ukuranMin": 34,
+      "tinggiBaris": 60,
+      "barisMaks": 1,
+      "baseline": 937,
+      "tebal": 700,
+      "rata": "tengah",
+      "warna": {
+       "cream": "#1D1D1F",
+       "blue": "#1D1D1F",
+       "orange": "#1D1D1F"
+      }
+     },
+     {
+      "id": "pencapaian",
+      "label": "Pencapaian",
+      "contoh": "[Nilai 100]",
+      "x": 540,
+      "y": 1000,
+      "lebar": 952,
+      "ukuran": 124,
+      "ukuranMin": 72,
+      "tinggiBaris": 132,
+      "barisMaks": 1,
+      "baseline": 1111,
+      "tebal": 700,
+      "rata": "tengah",
+      "warna": {
+       "cream": "#1D1D1F",
+       "blue": "#FFFFFF",
+       "orange": "#0B2E52"
+      }
+     },
+     {
+      "id": "keterangan",
+      "label": "Keterangan",
+      "contoh": "[Ulangan, ujian, atau lombanya, dan tingkatnya]",
+      "x": 540,
+      "y": 1146,
+      "lebar": 860,
+      "ukuran": 36,
+      "ukuranMin": 25,
+      "tinggiBaris": 46,
+      "barisMaks": 2,
+      "baseline": 1182,
+      "tebal": 500,
+      "rata": "tengah",
+      "warna": {
+       "cream": "#55555B",
+       "blue": "#E3EFF9",
+       "orange": "#0B2E52"
+      }
+     }
+    ]
+   },
+   "story": {
+    "foto": {
+     "x": 172,
+     "y": 432,
+     "lebar": 736,
+     "tinggi": 736,
+     "sudut": 0,
+     "lingkaran": [
+      540,
+      800,
+      368
+     ]
+    },
+    "teks": [
+     {
+      "id": "nama",
+      "label": "Nama siswa",
+      "contoh": "[Nama siswa]",
+      "x": 540,
+      "y": 1204,
+      "lebar": 600,
+      "ukuran": 54,
+      "ukuranMin": 38,
+      "tinggiBaris": 66,
+      "barisMaks": 1,
+      "baseline": 1257,
+      "tebal": 700,
+      "rata": "tengah",
+      "warna": {
+       "cream": "#1D1D1F",
+       "blue": "#1D1D1F",
+       "orange": "#1D1D1F"
+      }
+     },
+     {
+      "id": "pencapaian",
+      "label": "Pencapaian",
+      "contoh": "[Juara 1]",
+      "x": 540,
+      "y": 1322,
+      "lebar": 952,
+      "ukuran": 146,
+      "ukuranMin": 72,
+      "tinggiBaris": 154,
+      "barisMaks": 1,
+      "baseline": 1452,
+      "tebal": 700,
+      "rata": "tengah",
+      "warna": {
+       "cream": "#1D1D1F",
+       "blue": "#FFFFFF",
+       "orange": "#0B2E52"
+      }
+     },
+     {
+      "id": "keterangan",
+      "label": "Keterangan",
+      "contoh": "[Ulangan, ujian, atau lombanya, dan tingkatnya]",
+      "x": 540,
+      "y": 1488,
+      "lebar": 860,
+      "ukuran": 38,
+      "ukuranMin": 27,
+      "tinggiBaris": 48,
+      "barisMaks": 2,
+      "baseline": 1526,
+      "tebal": 500,
+      "rata": "tengah",
+      "warna": {
+       "cream": "#55555B",
+       "blue": "#E3EFF9",
+       "orange": "#0B2E52"
+      }
+     }
+    ]
+   }
+  },
+  "evaluasi": {
+   "label": "Hasil dan evaluasi belajar",
+   "feed": {
+    "foto": {
+     "x": 56,
+     "y": 262,
+     "lebar": 968,
+     "tinggi": 574,
+     "sudut": 40
+    },
+    "teks": [
+     {
+      "id": "judul",
+      "label": "Judul",
+      "contoh": "[Hasil belajar bulan ini]",
+      "x": 64,
+      "y": 150,
+      "lebar": 952,
+      "ukuran": 74,
+      "ukuranMin": 52,
+      "tinggiBaris": 84,
+      "barisMaks": 1,
+      "baseline": 219,
+      "tebal": 700,
+      "rata": "kiri",
+      "warna": {
+       "cream": "#1D1D1F",
+       "blue": "#FFFFFF",
+       "orange": "#0B2E52"
+      }
+     },
+     {
+      "id": "catatan",
+      "label": "Catatan",
+      "contoh": "[Hasil belajar, masukan orang tua, atau kesan murid]",
+      "x": 100,
+      "y": 862,
+      "lebar": 540,
+      "ukuran": 38,
+      "ukuranMin": 27,
+      "tinggiBaris": 58,
+      "barisMaks": 7,
+      "baseline": 905,
+      "tebal": 500,
+      "rata": "kiri",
+      "warna": {
+       "cream": "#1D1D1F",
+       "blue": "#1D1D1F",
+       "orange": "#1D1D1F"
+      }
+     }
+    ]
+   },
+   "story": {
+    "foto": {
+     "x": 56,
+     "y": 480,
+     "lebar": 968,
+     "tinggi": 636,
+     "sudut": 40
+    },
+    "teks": [
+     {
+      "id": "judul",
+      "label": "Judul",
+      "contoh": "[Hasil belajar bulan ini]",
+      "x": 64,
+      "y": 358,
+      "lebar": 952,
+      "ukuran": 80,
+      "ukuranMin": 56,
+      "tinggiBaris": 90,
+      "barisMaks": 1,
+      "baseline": 432,
+      "tebal": 700,
+      "rata": "kiri",
+      "warna": {
+       "cream": "#1D1D1F",
+       "blue": "#FFFFFF",
+       "orange": "#0B2E52"
+      }
+     },
+     {
+      "id": "catatan",
+      "label": "Catatan",
+      "contoh": "[Hasil belajar, masukan orang tua, atau kesan murid]",
+      "x": 100,
+      "y": 1144,
+      "lebar": 560,
+      "ukuran": 42,
+      "ukuranMin": 29,
+      "tinggiBaris": 62,
+      "barisMaks": 7,
+      "baseline": 1190,
+      "tebal": 500,
+      "rata": "kiri",
+      "warna": {
+       "cream": "#1D1D1F",
+       "blue": "#1D1D1F",
+       "orange": "#1D1D1F"
+      }
+     }
+    ]
+   }
+  }
+ }
+}

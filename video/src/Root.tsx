@@ -12,6 +12,7 @@ import { TrikKilat02 } from "./TrikKilat02";
 import tTk02 from "./timing-tk02.json";
 import tBs04 from "./timing-bs04.json";
 import tTn02 from "./timing-tn02.json";
+import { REELS3D } from "./Reels3D";
 import timing from "./timing.json";
 import timing02 from "./timing02.json";
 import tBs03 from "./timing-bs03.json";
@@ -37,6 +38,7 @@ export const Root: React.FC = () => (
     <Composition id="TipsNgajar02" component={TipsNgajar02} durationInFrames={Math.ceil(tTn02.total * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="BahasSoal04" component={BahasSoal04} durationInFrames={Math.ceil(tBs04.total * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="TrikKilat02" component={TrikKilat02} durationInFrames={Math.ceil(tTk02.total * FPS)} fps={FPS} width={1080} height={1920} />
+    {REELS3D.map(([id, comp, tm]) => <Composition key={id} id={id} component={comp} durationInFrames={Math.ceil(tm.total * FPS)} fps={FPS} width={1080} height={1920} />)}
     {P04.map((sl, i) => <Composition key={`p04-${i}`} id={`Carousel04-${i + 1}`} component={MotionSlide} defaultProps={{ ...sl, ambient: true }} durationInFrames={168} fps={24} width={1080} height={1350} />)}
     {W1.map((sl, i) => <Composition key={`w1-${i}`} id={`CarouselW1-${W1_IDS[i]}`} component={MotionSlide} defaultProps={{ ...sl, ambient: true }} durationInFrames={168} fps={24} width={1080} height={1350} />)}
     {W3.map((sl, i) => <Composition key={`w3-${i}`} id={`Carousel-${W3_IDS[i]}`} component={MotionSlide} defaultProps={{ ...sl, ambient: true }} durationInFrames={168} fps={24} width={1080} height={1350} />)}
