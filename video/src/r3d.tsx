@@ -14,6 +14,9 @@ export const TEMA = {
 } as const;
 const KREM = "radial-gradient(120% 70% at 50% 0%, #FFFFFF 0%, #FBF8F3 55%, #F5EEE3 100%)";
 
+// tepi potongan gambar dilembutkan supaya menyatu dengan latar
+const G = (d: string) => `linear-gradient(${d},transparent 0,#000 36px,#000 calc(100% - 36px),transparent 100%)`;
+const TEPI: React.CSSProperties = { WebkitMaskImage: `${G("90deg")},linear-gradient(180deg,transparent 0,#000 36px,#000 100%)`, WebkitMaskComposite: "source-in", maskComposite: "intersect" };
 /** Tokoh 3D bergerak: 12 gambar/detik bolak-balik, sesekali berkedip. Koordinat = kanvas asli adegan. */
 export const Gerak: React.FC<{ name: string; style?: React.CSSProperties; mulai?: number }> = ({ name, style, mulai = 0 }) => {
   const t = useT(), m = M[name] ?? { w: 1080, h: 1920 }, n = m.n ?? 0, sprite = name.startsWith("t-") || name.startsWith("p-"), ext = sprite ? "webp" : "jpg";
@@ -25,7 +28,7 @@ export const Gerak: React.FC<{ name: string; style?: React.CSSProperties; mulai?
   return (
     <div style={{ position: "relative", width: m.w, height: m.h, ...style }}>
       {!sprite && <Img src={src("bg")} style={{ position: "absolute", left: 0, top: 0, width: m.w, height: m.h }} />}
-      <Img src={src(f)} style={{ position: "absolute", left: m.x, top: m.y, width: m.bw, height: m.bh }} />
+      <Img src={src(f)} style={{ position: "absolute", left: m.x, top: m.y, width: m.bw, height: m.bh, ...(sprite ? {} : TEPI) }} />
     </div>
   );
 };
@@ -84,11 +87,11 @@ export const Ajakan: React.FC<{ win: readonly [number, number]; tema: Tema; judu
   const t = useT(), a = win[0], p = pop(t, a + 0.1), q = pop(t, follow + 0.7), d = pop(t, a + 0.15, { damping: 16, stiffness: 120, mass: 0.9 }), k = pop(t, a + 0.35, { damping: 16, stiffness: 120, mass: 0.9 });
   return <Scene win={win}>
     {atas}
-    <T1 top={400} size={96} color={TEMA[tema].fg} o={Math.min(1, p)} align="center">{judul}</T1>
-    <Ikuti at={follow} top={atas ? 900 : 760} tema={tema} />
-    <div style={{ position: "absolute", left: 90, right: 90, top: atas ? 1035 : 895, textAlign: "center", font: `600 42px/1.25 ${DISPLAY}`, color: TEMA[tema].fg, opacity: Math.min(1, q) }}>{biar}</div>
-    <div style={{ position: "absolute", left: -80, bottom: -70, width: 760, height: 900, transform: `translateY(${(1 - d) * 800}px) scale(1)`, transformOrigin: "50% 100%" }}><Gerak name="t-dinda" mulai={a} /></div>
-    <div style={{ position: "absolute", left: 420, bottom: -70, width: 760, height: 900, transform: `translateY(${(1 - k) * 800}px) scale(.84)`, transformOrigin: "50% 100%" }}><Gerak name={anak} mulai={a + 0.4} /></div>
+    <T1 top={430} size={104} color={TEMA[tema].fg} o={Math.min(1, p)} align="center">{judul}</T1>
+    <Ikuti at={follow} top={atas ? 900 : 800} tema={tema} />
+    <div style={{ position: "absolute", left: 90, right: 90, top: atas ? 1035 : 940, textAlign: "center", font: `600 42px/1.25 ${DISPLAY}`, color: TEMA[tema].fg, opacity: Math.min(1, q) }}>{biar}</div>
+    <div style={{ position: "absolute", left: -38, bottom: -70, width: 760, height: 900, transform: `translateY(${(1 - d) * 800}px) scale(1.1)`, transformOrigin: "50% 100%" }}><Gerak name="t-dinda" mulai={a} /></div>
+    <div style={{ position: "absolute", left: 404, bottom: -70, width: 760, height: 900, transform: `translateY(${(1 - k) * 800}px) scale(1.02)`, transformOrigin: "50% 100%" }}><Gerak name={anak} mulai={a + 0.4} /></div>
   </Scene>;
 };
 

@@ -5,6 +5,8 @@ import sys, os, json; sys.path.insert(0, os.path.dirname(os.path.abspath(__file_
 from PIL import Image
 name = sys.argv[1]; draft = 'draft' in sys.argv; res = .05 if draft else .03; NF = 1 if draft else 10
 OUT = '/tmp/w/draft-' + name if draft else os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../video/public/r3d', name); os.makedirs(OUT, exist_ok=True)
+if not draft and 'ulang' not in sys.argv and os.path.exists(OUT + '/.mulai'): print('sudah/sedang dirender, pakai argumen ulang untuk mengulang'); sys.exit()
+if not draft: open(OUT + '/.mulai', 'w').close()
 SCALE = 50 if draft else 100; SPP = 10 if draft else 20
 CO, CB, CC = '#F39A1E', '#2583CB', '#F7EFE1'; reset(); W, H = 1080, 1920; sprite = False
 def lerp(a, b, u):
@@ -93,6 +95,8 @@ if name.startswith('t-'):  # tokoh transparan untuk ajakan
     if k == 'dinda': CH = [(k, (0, 0, -.3), .95, 6, dict(P0, hands=[(-2.35, -.5, 9.5), (1.25, -.95, 5.2)], poles=[(-1, 0, -.6), (1, .3, -.4)], grip=('buka', 'santai'), palm=((0, -1, 0), (-.6, .8, 0)), head=(2, 5, 6)), dict(hands=[(-3.0, -.5, 9.25), (1.25, -.95, 5.25)], head=(0, -3, 9)))]
     else: CH = [(k, (0, 0, 0), 1., -3, up, ub)]
     camera((0, -26, 7.9), (-.05, 0, 7.75), 118)
+    for l in bpy.data.objects:  # tanpa dinding, cahaya belakang terlalu kuat di tangan dan wajah terlalu redup
+        if l.type == 'LIGHT': l.data.energy *= .3 if l.location.y > 0 else 1.45 if l.location.x > -5 else 1.15
 if name.startswith('p-'):  # properti diam transparan
     W, H, sprite = 800, 800, True; stage('#FFFFFF', 13, amb=.7, key=.9, wall=False); NF = 0; k = name[2:]; c = ((0, -20, 15), (0, 0, 0), 150)
     if k.startswith('roti'): roti((0, 0, 0), 1.7, [int(k[4])], .10)

@@ -56,7 +56,7 @@ export const TipsNgajar03: React.FC = () => {
     <Scene win={W(3)}><T1>2. Minta anak <Em>menyebutkan</Em></T1>
       <Roti x={540} y={830} s={800} buka={1} geser={[[dua * 60, -dua * 24, 1], [0, 0, 1], [0, 0, 1], [dua * 60, dua * 24, 1]]} />
       <Uk x={540} y={1120} s={46} o={pop(t, at("l3", "berapa"))}>“Dua potong, berapa bagiannya?”</Uk>
-      <Eq top={1195}><In at={at("l3", "Dua")}><Pecahan a="2" b="4" s={104} c={C.blueD} /></In><In at={at("l3", "sama")}>=</In><In at={at("l3", "setengah.")}><Pecahan a="1" b="2" s={104} c="#C76A00" /></In></Eq></Scene>
+      <Eq top={1195}><In at={at("l3", "Dua", 2)}><Pecahan a="2" b="4" s={104} c={C.blueD} /></In><In at={at("l3", "sama")}>=</In><In at={at("l3", "setengah.")}><Pecahan a="1" b="2" s={104} c="#C76A00" /></In></Eq></Scene>
     <Scene win={W(4)}><T1>3. Pindahkan <Em>ke kertas</Em></T1>
       <Kertas x={110} y={600} w={600} h={600} n={4} lipat={lp} isi={[0]} warna={wr} col={C.orange} />
       <div style={{ position: "absolute", left: 790, top: 740, opacity: clamp(pop(t, at("l4", "angkanya"))) }}><Pecahan a="1" b="4" s={190} c={C.blueD} /></div></Scene>
@@ -187,15 +187,15 @@ const Silang: React.FC<{ n: number; a: [number, number]; b: [number, number]; tA
 };
 export const TrikKilat03: React.FC = () => {
   const t = useT(), { at } = TK, W = (i: number) => win(TK, i);
-  return <Reel ep="tk03" timing={tk as Timing} tema="C" label="TRIK KILAT #3" hookEnd={W(1)[1]} cta={W(6)[0]} sfx={[...whoosh(TK, [2, 3, 4, 5, 6]), ...snd("pop", 0.3, at("l1", "Bisa"), at("l2", "sepuluh."), at("l2", "sembilan."), at("l3", "satu."), at("l3", "puluh."), at("l4", "tujuh,"), at("l4", "delapan.")), ...snd("ding", 0.3, at("l2", "besar,"), at("l3", "besar."), at("l4", "besar."), at("l6", "follow") + 0.55)]}>
+  return <Reel ep="tk03" timing={tk as Timing} tema="C" label="TRIK KILAT #3" hookEnd={W(1)[1]} cta={W(6)[0]} sfx={[...whoosh(TK, [2, 3, 4, 5, 6]), ...snd("pop", 0.3, at("l1", "Bisa"), at("l2", "sepuluh."), at("l2", "sembilan."), at("l3", "satu."), at("l3", "puluh.", 2), at("l4", "tujuh,"), at("l4", "delapan.")), ...snd("ding", 0.3, at("l2", "besar,"), at("l3", "besar."), at("l4", "besar."), at("l6", "follow") + 0.55)]}>
     <Buka w={W(1)} scene="h-tk03" tema="C" eb="Trik kilat · Matematika SD" size={104}>Mana lebih besar?<br /><Em>Tanpa samakan<br />penyebut!</Em></Buka>
     <Silang n={1} w={W(2)} a={[2, 3]} b={[3, 5]} tA={at("l2", "dua")} tB={at("l2", "tiga")} tX={at("l2", "Kali")} t1={at("l2", "sepuluh.")} t2={at("l2", "sembilan.")} menang={0} tM={at("l2", "besar,")} />
-    <Silang n={2} w={W(3)} a={[3, 4]} b={[5, 7]} tA={at("l3", "tiga")} tB={at("l3", "lima")} tX={at("l3", "pertujuh.") + 0.5} t1={at("l3", "satu.") - 0.5} t2={at("l3", "puluh.")} menang={0} tM={at("l3", "lebih")} />
+    <Silang n={2} w={W(3)} a={[3, 4]} b={[5, 7]} tA={at("l3", "tiga")} tB={at("l3", "lima")} tX={at("l3", "pertujuh.") + 0.5} t1={at("l3", "satu.") - 0.5} t2={at("l3", "puluh.", 2)} menang={0} tM={at("l3", "lebih")} />
     <Silang n={3} w={W(4)} a={[3, 7]} b={[4, 9]} tA={at("l4", "tiga")} tB={at("l4", "empat")} tX={at("l4", "persembilan.") + 0.4} t1={at("l4", "tujuh,") - 0.4} t2={at("l4", "delapan.") - 0.4} menang={1} tM={at("l4", "lebih")} />
     <Scene win={W(5)}><T1>Ingat <Em>letak hasilnya</Em></T1>
       {[[290, "2", "3", "2 × 5"], [790, "3", "5", "3 × 3"]].map(([cx, p, q, h], i) => <React.Fragment key={i}><div style={{ position: "absolute", left: Number(cx) - 200, width: 400, top: 590, textAlign: "center", font: `800 92px/1 ${DISPLAY}`, color: i ? C.blue : "#D9342B", opacity: clamp(pop(t, at("l5", "hasilnya") + i * 0.3)) }}>{h}</div><div style={{ position: "absolute", left: Number(cx) - 190, width: 380, top: 750, height: 480, borderRadius: 44, background: "#fff", boxShadow: "0 26px 60px -18px rgba(60,40,10,.28)", display: "grid", placeItems: "center" }}><Pecahan a={p} b={q} s={160} ca={i ? C.blue : "#D9342B"} /></div></React.Fragment>)}
       <div style={{ position: "absolute", left: 72, right: 72, top: 1290, textAlign: "center", font: `600 46px/1.25 ${DISPLAY}`, color: C.ink, opacity: clamp(pop(t, at("l5", "atas"))) }}>Tulis di atas angka atas yang dikalikan</div></Scene>
-    <Ajakan win={W(6)} tema="C" judul={<>Coba <Em>5/8</Em> dan <Em>3/5</Em>.<br />Besar mana?</>} follow={at("l6", "follow")} biar="Tulis jawabanmu di komentar" anak="t-nisa" />
+    <Ajakan win={W(6)} tema="C" judul={<>5/8 atau 3/5,<br /><Em>mana lebih besar?</Em></>} follow={at("l6", "follow")} biar="Tulis jawabanmu di komentar" anak="t-nisa" />
   </Reel>;
 };
 

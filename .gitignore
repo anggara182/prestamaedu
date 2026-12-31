@@ -15,3 +15,4 @@ char/shape/out/
 char/styles6/pixsrc.*
 __pycache__/
 *.pyc
+video/public/r3d/*/.mulai
