@@ -75,13 +75,14 @@ if name == 'h-tk03':
     CH = [('fajar', (0, 0, 0), 1., 0, dict(P0, hands=[(-2.35, -.8, 7.6), (2.35, -.8, 7.6)], poles=[(-1, .1, -.7), (1, .1, -.7)], grip=('buka', 'buka'), palm=((.2, -1, .2), (-.2, -1, .2)), head=(2, -5, -8), gaze=(-.6, -.4), mouth='grin', brow=.1), dict(hands=[(-2.45, -.8, 7.35), (2.4, -.8, 7.85)], head=(0, 5, 8), gaze=(.6, -.4)))]; cam()
 if name.startswith('h-cl'):   # Dika & Kak Dinda di meja belajar
     stage(CB, 9, amb=.45, key=1.0); D = 4.75; cube((0, -2.3, D - .14), (9, 1.7, .14), mat('kayu', '#D9A56B', rough=.6), .06); cube((0, -3.8, D - 2.6), (9, .06, 2.4), mat('kayu-tua', '#B57B45', rough=.6), .02)
-    wood = mat('rak', '#D9A56B', rough=.6); cube((-2.6, 7.4, 11.3), (2.3, .5, .08), wood, .03); u = -4.6
-    for i in range(10): h = .55 + .13 * ((i * 7) % 4); t = .13 + .03 * (i % 3); c = ['#F39A1E', '#FBF4E6', '#E5544B', '#2EA872', '#F6C64B'][i % 5]; cube((u + t, 7.4, 11.38 + h), (t, .38, h), mat('bk' + c, c, rough=.6), .03); u += 2 * t + .03
+    rak = name != 'h-cl01'  # di pembuka, dinding dikosongkan untuk judul
+    wood = mat('rak', '#D9A56B', rough=.6); rak and cube((-2.6, 7.4, 11.3), (2.3, .5, .08), wood, .03); u = -4.6
+    for i in range(10 * rak): h = .55 + .13 * ((i * 7) % 4); t = .13 + .03 * (i % 3); c = ['#F39A1E', '#FBF4E6', '#E5544B', '#2EA872', '#F6C64B'][i % 5]; cube((u + t, 7.4, 11.38 + h), (t, .38, h), mat('bk' + c, c, rough=.6), .03); u += 2 * t + .03
     dd = dict(P0, poles=[(-1, .1, -.5), (.6, .4, -.8)], grip=('santai', 'tunjuk'), palm=((0, 0, -1), (0, 0, -1)), gaze=(.6, -.5)); dm = dict(P0, poles=[(-1, .2, -.4), (1, .2, -.4)], grip=('santai', 'santai'), palm=((0, 0, -1), (0, 0, -1)), gaze=(-.4, -.7))
     ps, pm = (-1.6, .1, -.35), (1.5, -.1, .55)
     if name == 'h-cl01':
         kertas((.15, -2.6, D + .03), 1.7, .95, 3, (-90, 0, 8))
-        CH = [('dinda', ps, .92, 8, dict(dd, hands=[(-1.1, -1.75, 5.65), (1.55, -1.75, 5.75)], head=(6, 4, 22)), dict(head=(9, 7, 16), hands=[(-1.1, -1.75, 5.65), (1.65, -1.75, 5.72)])), ('dimas', pm, .84, -6, dict(dm, hands=[(-1.15, -1.9, 5.08), (.44, -1.12, 6.98)], poles=[(-1, .2, -.4), (.8, -.5, -1)], grip=('santai', 'pipi'), palm=((0, 0, -1), (-.4, .9, 0)), head=(4, 6, -8), gaze=(-.5, .6), mouth='pikir', brow=.25), dict(head=(1, 0, -2), gaze=(.1, .8)))]
+        CH = [('dinda', ps, .92, 8, dict(dd, hands=[(-1.1, -1.75, 5.65), (1.55, -1.75, 5.75)], head=(6, 4, 22)), dict(head=(9, 7, 16), hands=[(-1.1, -1.75, 5.65), (1.65, -1.75, 5.72)])), ('dimas', pm, .84, -6, dict(dm, hands=[(-1.15, -1.9, 5.08), (.44, -1.12, 6.98)], poles=[(-1, .2, -.4), (.8, -.5, -1)], grip=('santai', 'pipi'), palm=((0, 0, -1), (-.4, .9, 0)), head=(4, 6, -8), gaze=(-.5, .6), mouth='smile', brow=.2), dict(head=(1, 0, -2), gaze=(.1, .8)))]
     if name == 'h-cl02':   # Kak Dinda memegang dua kertas
         A = [(-1.05, -1.75, 6.75), (1.5, -1.9, 6.7)]; B = [(-1.15, -1.75, 6.9), (1.55, -1.9, 6.6)]
         CH = [('dinda', ps, .92, 4, dict(dd, hands=A, poles=[(-1, 0, -.7), (1, 0, -.7)], grip=('genggam', 'genggam'), palm=((0, -1, 0), (0, -1, 0)), head=(4, -3, 14), gaze=(.6, -.1)), dict(hands=B, head=(6, 5, 20))), ('dimas', pm, .84, -8, dict(dm, hands=[(-1.1, -1.8, 5.08), (1.2, -1.8, 5.08)], head=(-2, -6, -20), gaze=(-.8, .1), mouth='smile'), dict(head=(-4, 2, -26)))]
