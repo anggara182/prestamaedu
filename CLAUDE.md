@@ -187,3 +187,10 @@ Aturan teknis:
 - Tantangan → pembahasan Reels selalu keesokan harinya.
 - **Carousel yang punya versi motion WAJIB diupload versi motion** (video 7 dtk per slide, `output/video/carousel-*/`), bukan gambar diam
   (adrian 22 Nov). Carousel tanpa versi motion (05, 08) tetap gambar. Post 04 Gaya belajar terlanjur tayang 22 Nov sebagai gambar diam.
+
+## Post feed 3D (mulai 4 Januari 2027)
+
+- Angga (25 Des 2026): **jangan pakai AI generatif** untuk gambar; karakter 3D dibangun lewat kode dari karakter 2D v7. Gaya dasar tetap v2. Cara kerja di `desain-3d/README.md`.
+- Produksi mingguan: adegan `desain-3d/rig3d/minggu5.py`, layout + caption `desain-3d/minggu5.py`, penjadwal anti-dobel `jadwal/push_feed_jan.py` (log `jadwal/repliz-ids.json`).
+- Adegan memenuhi kanvas, judul di atas, satu kartu putih di bawah bila perlu. Teks tidak menimpa tokoh atau benda. Sisakan slot untuk dokumentasi asli.
+- Konten organik (dokumentasi belajar, testimoni, konsultasi dengan **minpres**, prestasi, hasil dan evaluasi) memakai `desain-3d/template.py`. Isinya wajib asli dan atas izin wali murid.
